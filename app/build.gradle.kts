@@ -39,8 +39,8 @@ android {
 		// 26: Wakey (Sleep tab) uses java.time
 		minSdk = 26
 		targetSdk = 36
-		versionCode = 670
-		versionName = "13.0.0"
+		versionCode = 671
+		versionName = "13.0.1"
 	}
 
 	// Configuration for signing the app on release builds. The keystore.properties file must exist
@@ -130,7 +130,7 @@ android {
 }
 
 // Set output filename
-val outputName = "NFCWakey-${android.defaultConfig.versionName}"
+val outputName = "NFCWakey-${android.defaultConfig.versionName}-phone"
 
 base {
 	archivesName = outputName

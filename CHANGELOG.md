@@ -1,5 +1,10 @@
 # Changelog
 
+## [v13.0.1] : 2026-12-27
+
+- First signed build of NFC Wakey Alarm.
+- Changed: file names are `NFCWakey-<version>-phone` (APK and AAB).
+
 ## [v13.0.0] : 2026-12-27
 
 - Changed: new name **NFC Wakey Alarm**, new icon, new package `com.sudox.nfcwakey`. It is a separate app: Export in the old one, Import in this one.
