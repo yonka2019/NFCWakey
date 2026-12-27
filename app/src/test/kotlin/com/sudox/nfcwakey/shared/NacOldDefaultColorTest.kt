@@ -26,4 +26,14 @@ class NacOldDefaultColorTest
 		assertFalse(isOldDefaultColor("pref_day_button_style", 1))
 	}
 
+	@Test
+	fun onlyGrayDefaultsAreRemovedOnUpdate()
+	{
+		assertTrue(isGrayDefaultColor("pref_name_color", 0xffc9ccd3.toInt()))
+		assertTrue(isGrayDefaultColor("pref_am_color", 0xffa8a8ad.toInt()))
+		assertTrue(isGrayDefaultColor("pref_pm_color", 0xffa8a8ad.toInt()))
+		assertFalse(isGrayDefaultColor("pref_am_color", 0xffffffff.toInt()))
+		assertFalse(isGrayDefaultColor("pref_time_color", 0xffa8a8ad.toInt()))
+	}
+
 }

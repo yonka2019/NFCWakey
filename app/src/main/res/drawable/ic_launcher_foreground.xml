@@ -7,25 +7,33 @@
 	android:viewportWidth="108"
 	android:viewportHeight="108">
 
-	<!-- Fits inside a round icon, moved up to its middle -->
+	<!-- On its side: sun on the right, waves to the left -->
 	<group
 		android:pivotX="54"
-		android:pivotY="74"
-		android:scaleX="0.86"
-		android:scaleY="0.86"
-		android:translateY="-3">
+		android:pivotY="54.4"
+		android:rotation="-90">
 
-		<path
-			android:pathData="M37 74A17 17 0 0 1 71 74Z"
-			android:fillColor="#FFB84D"
-			/>
+		<!-- Fits inside a round icon, moved up to its middle -->
+		<group
+			android:pivotX="54"
+			android:pivotY="74"
+			android:scaleX="0.86"
+			android:scaleY="0.86"
+			android:translateY="-3">
 
-		<path
-			android:pathData="M30.4 63A26 26 0 0 1 77.6 63M20.5 58.4A37 37 0 0 1 87.5 58.4"
-			android:strokeColor="#FFE3A6"
-			android:strokeWidth="5"
-			android:strokeLineCap="round"
-			/>
+			<path
+				android:pathData="M37 74A17 17 0 0 1 71 74Z"
+				android:fillColor="#FFB84D"
+				/>
+
+			<path
+				android:pathData="M30.4 63A26 26 0 0 1 77.6 63M20.5 58.4A37 37 0 0 1 87.5 58.4"
+				android:strokeColor="#FFE3A6"
+				android:strokeWidth="5"
+				android:strokeLineCap="round"
+				/>
+		</group>
+
 	</group>
 
 </vector>

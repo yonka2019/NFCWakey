@@ -290,23 +290,6 @@ class NacShowAlarmsFragment
 	 * Setup the app version if it is not already setup.
 	 */
 	/**
-	 * Add the first alarm, when the app is first run.
-	 */
-	private fun addFirstAlarm()
-	{
-		// Create the alarm
-		val alarm = NacAlarm.build(sharedPreferences)
-
-		alarm.id = 0
-		alarm.hour = 8
-		alarm.minute = 0
-		alarm.name = getString(R.string.example_name)
-
-		// Add the alarm
-		addAlarm(alarm)
-	}
-
-	/**
 	 * Copy an alarm and add it to the database.
 	 *
 	 * @param alarm An alarm.
@@ -1200,9 +1183,6 @@ class NacShowAlarmsFragment
 		// and that statistics does not need to be started, since they have already started
 		sharedPreferences.appFirstRun = false
 		sharedPreferences.appStartStatistics = false
-
-		// Add the first alarm
-		addFirstAlarm()
 	}
 
 	/**

@@ -44,6 +44,9 @@ class NacAppUpdatedBroadcastReceiver
 		val db = NacAlarmDatabase.getInstance(context)
 		val sharedPreferences = NacSharedPreferences(context)
 
+		// Old gray default colors become the new ones
+		sharedPreferences.removeGrayDefaultColors()
+
 		// Get all the alarms
 		val alarmDao = db.alarmDao()
 		val allAlarms = alarmDao.getAllAlarms()

@@ -9,11 +9,11 @@
 
 	<integer name="default_color">0xfff2f2f2</integer>
 	<integer name="default_theme_color">0xff4da3ff</integer>
-	<integer name="default_name_color">0xffc9ccd3</integer>
+	<integer name="default_name_color">0xff54ad90</integer>
 	<integer name="default_days_color">0xff4da3ff</integer>
 	<integer name="default_time_color">0xfff2f2f2</integer>
-	<integer name="default_am_color">0xffa8a8ad</integer>
-	<integer name="default_pm_color">0xffa8a8ad</integer>
+	<integer name="default_am_color">0xff54ad90</integer>
+	<integer name="default_pm_color">0xff54ad90</integer>
 	<integer name="default_delete_alarm_after_dismissed_color">0xffff6b5e</integer>
 	<integer name="default_skip_next_alarm_color">0xffff6b5e</integer>
 	<integer name="default_day_button_style">1</integer>

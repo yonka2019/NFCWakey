@@ -25,11 +25,27 @@ private val OLD_DEFAULT_COLORS = mapOf(
 	"pref_name_color" to listOf(0xffc9ccd3, 0xff00c0fb),
 	"pref_days_color" to listOf(0xfffb8c00),
 	"pref_time_color" to listOf(0xfff4f5f7, 0xffffffff),
-	"pref_am_color" to listOf(0xffa9acb4, 0xffffffff),
-	"pref_pm_color" to listOf(0xffa9acb4, 0xffffffff),
+	"pref_am_color" to listOf(0xffa8a8ad, 0xffa9acb4, 0xffffffff),
+	"pref_pm_color" to listOf(0xffa8a8ad, 0xffa9acb4, 0xffffffff),
 	"pref_delete_after_dismissed_color" to listOf(0xffff5247, 0xffff0000),
 	"pref_skip_next_alarm_color" to listOf(0xffff5247, 0xffff0000),
 	"pref_clock_widget_color_alarm_time" to listOf(0xfffb8c00))
+
+/**
+ * Gray defaults up to 13.0.6, by its shared preference key. Now they are green.
+ */
+private val GRAY_DEFAULT_COLORS = mapOf(
+	"pref_name_color" to 0xffc9ccd3,
+	"pref_am_color" to 0xffa8a8ad,
+	"pref_pm_color" to 0xffa8a8ad)
+
+/**
+ * Check if a saved color is only a gray default, not one the user picked.
+ */
+internal fun isGrayDefaultColor(key: String, value: Int): Boolean
+{
+	return GRAY_DEFAULT_COLORS[key]?.toInt() == value
+}
 
 /**
  * Check if an imported color is only a default of the original app, not one the user
@@ -2584,6 +2600,18 @@ class NacSharedPreferences(context: Context)
 
 			saveBoolean(key, value)
 		}
+
+	/**
+	 * Forget saved gray default colors, so that the new defaults are used.
+	 */
+	fun removeGrayDefaultColors()
+	{
+		instance.edit {
+			GRAY_DEFAULT_COLORS.keys
+				.filter { isGrayDefaultColor(it, instance.getInt(it, 0)) }
+				.forEach { remove(it) }
+		}
+	}
 
 	/**
 	 * Copy shared preferences from a CSV file.

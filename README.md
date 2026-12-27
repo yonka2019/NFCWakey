@@ -81,6 +81,7 @@ A set time before an alarm, the app turns your Sinric Pro switch on for 10 secon
 * Dark only. Pages, tabs and sheets are pure black. Surfaces: `black` (page), `gray_dark` (cards), `gray` (dialogs, menus), `gray_light` (inputs, buttons).
 * One accent: the theme color (default `accent`, blue `#4DA3FF`). The sunrise colors are only on the alarm screen.
 * Clock digits and big numbers, except on the alarm cards: [IBM Plex Sans](https://github.com/IBM/plex) light (SIL Open Font License 1.1, `docs/licenses/IBM-Plex-OFL.txt`). Texts: Roboto.
+* Second color: green `#54AD90`, default of the alarm name, AM and PM (Settings › Appearance).
 * Sleep tab buttons: navy `#1D2238`.
 * Off state of days, icons and buttons: `off`, gray `#8E8E93`.
 * Alarms page: design of NFC Alarm Clock 12.8.1. Surfaces: `card`, `card_open`.

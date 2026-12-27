@@ -1,5 +1,11 @@
 # Changelog
 
+## [v13.0.7] : 2026-12-28
+
+- Changed: default color of the alarm name, AM and PM is green `#54AD90`, not gray. Colors you picked stay.
+- Changed: app icon on its side: sun on the right, waves to the left.
+- Removed: the 8:00 "Work" alarm that was added on first start. The list starts empty.
+
 ## [v13.0.6] : 2026-12-27
 
 - App: same as 13.0.5.
