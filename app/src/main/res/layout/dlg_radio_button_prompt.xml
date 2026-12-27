@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.nfcalarmclock.view.alarmoptionlayout.NacAlarmOptionLayout
+<com.sudox.nfcwakey.view.alarmoptionlayout.NacAlarmOptionLayout
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:tools="http://schemas.android.com/tools"
 	android:layout_width="match_parent"
@@ -31,4 +31,4 @@
 		tools:ignore="RtlSymmetry"
 		/>
 
-</com.nfcalarmclock.view.alarmoptionlayout.NacAlarmOptionLayout>
+</com.sudox.nfcwakey.view.alarmoptionlayout.NacAlarmOptionLayout>

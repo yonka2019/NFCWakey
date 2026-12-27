@@ -2,8 +2,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<!-- App -->
-	<string name="app_name">Revèy Alam NFC</string>
-	<string name="app_developer">Gabe Gonzalez</string>
+	<string name="app_name">NFC Wakey Alarm</string>
+	<string name="app_developer">SudoX</string>
 
 	<!-- Consolidate -->
 	<string name="version">Version</string>
@@ -39,35 +39,13 @@
 	<string name="word_of">nan</string>
 	<string name="word_alarm">Alam</string>
 	<string name="word_alarms">Alam yo</string>
-	<string name="word_timer">Minutè</string>
-	<string name="word_timers">Minutè</string>
 	<string name="word_reminder">Rapèl</string>
-	<string name="word_more">Plis</string>
 	<string name="word_allow">Pèmèt</string>
 	<string name="word_back">Retounen</string>
 	<string name="word_next">Apre</string>
 	<string name="word_finish">Fini</string>
 	<string name="word_once">Yon fwa</string>
 	<string name="word_unlimited">San limit</string>
-	<string name="letter_h">è</string>
-	<string name="letter_m">m</string>
-	<string name="letter_s">s</string>
-	<string name="number00">00</string>
-	<string name="number0">0</string>
-	<string name="number1">1</string>
-	<string name="number2">2</string>
-	<string name="number3">3</string>
-	<string name="number4">4</string>
-	<string name="number5">5</string>
-	<string name="number6">6</string>
-	<string name="number7">7</string>
-	<string name="number8">8</string>
-	<string name="number9">9</string>
-
-	<!-- Timer add time -->
-	<string name="timer_add_1min">+ 1m</string>
-	<string name="timer_add_30sec">+ 30s</string>
-	<string name="timer_add_5sec">+ 5s</string>
 
 	<!-- States -->
 	<string name="state_unknown">Enkoni</string>
@@ -79,9 +57,6 @@
 	<string name="action_alarm_dismiss_early">Ranvwaye bonè</string>
 	<string name="action_alarm_copy">Kopi</string>
 	<string name="action_alarm_delete">Efase</string>
-	<string name="action_timer_pause">Poze</string>
-	<string name="action_timer_resume">Rezime</string>
-	<string name="action_timer_stop">Rete</string>
 	<string name="action_yes">Wi</string>
 	<string name="action_no">Non</string>
 	<string name="action_ok">OK</string>
@@ -130,7 +105,7 @@
 	<string name="label_snoozed_statistic">snoozed</string>
 	<string name="label_created_statistic_header">Tan kreye</string>
 	<string name="label_deleted_statistic_header">Tan efase,Non,Tan alam</string>
-	<string name="label_dismissed_statistic_header">Tan ranvwaye,Non,Tan alam,Itilize NFC</string>
+	<string name="label_dismissed_statistic_header">Tan ranvwaye,Non,Tan alam,Itilize NFC,Time To Get Up (seconds)</string>
 	<string name="label_missed_statistic_header">Tan rate,Non,Tan alam</string>
 	<string name="label_snoozed_statistic_header">Tan snoozed,Non,Tan alam,Dire snooze (segonn)</string>
 	<string name="label_clock_widget">Revèy</string>
@@ -158,22 +133,15 @@
 	<string name="message_no_alarms_scheduled">Pa gen alam pwograme.</string>
 	<string name="message_alarm_repeat_disabled">Pa repete alam</string>
 	<string name="message_alarm_repeat_enabled">Repete alam</string>
-	<string name="message_timer_repeat_disabled">Pa repete revèy la</string>
-	<string name="message_timer_repeat_enabled">Repete revèy la</string>
 	<string name="message_vibrate_disabled">Vibre koupe</string>
 	<string name="message_vibrate_enabled">Vibre sou</string>
 	<string name="message_flashlight_disabled">Pa sèvi ak flach</string>
 	<string name="message_flashlight_enabled">Sèvi ak yon flach</string>
 	<string name="message_alarm_copy">Kopye alam</string>
-	<string name="message_timer_copy">Kontwolè kopye</string>
 	<string name="message_alarm_delete">Alam efase</string>
-	<string name="message_timer_delete">Revèy efase</string>
 	<string name="message_alarm_restore">Alam retabli</string>
-	<string name="message_timer_restore">Revèy retabli</string>
 	<string name="message_alarm_dismiss">Alam ranvwaye</string>
-	<string name="message_timer_dismiss">Revèy ki fèmen</string>
 	<string name="message_alarm_snooze">Alam snoozed</string>
-	<string name="message_statistics_started_on">Estatistik te kòmanse sou</string>
 	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Obligatwa</string>
 	<string name="message_optional">Si ou vle</string>
@@ -182,8 +150,7 @@
 	<string name="message_reset_statistics">Èske ou sèten ou vle reyajiste tout estatistik yo?</string>
 	<string name="message_tts_current_time">Tan aktyèl la</string>
 	<string name="message_tts_alarm_name">Non alam la</string>
-	<string name="message_tts_timer_name">Non revèy la</string>
-	<string name="message_statistics_email_subject">Estatistik Revèy Alam NFC</string>
+	<string name="message_statistics_email_subject">Estatistik NFC Wakey Alarm</string>
 	<string name="message_skip_general_alarm">Alam yo pral sote.</string>
 	<string name="message_skip_named_alarm">Y ap sote &lt;b&gt;%1$s&lt;/b&gt;.</string>
 	<string name="message_skip_airplane_mode_alarm">Alam lan ap sote akòz mòd avyon</string>
@@ -212,7 +179,6 @@
 	<string name="error_message_active_delete">Pa kapab efase yon alam aktif</string>
 	<string name="error_message_active_modify">Pa kapab modifye yon alam aktif</string>
 	<string name="error_message_max_alarms">Max kantite alam kreye</string>
-	<string name="error_message_max_timers">Kantite maksimòm revèy ki kreye</string>
 	<string name="error_message_nfc_mismatch">Tag NFC pa matche ak tag ki te sove a.</string>
 	<string name="error_message_nfc_unsupported">Aparèy ou a pa sipòte NFC</string>
 	<string name="error_message_nfc_name_exists">Non sa deja ap itilize</string>
@@ -226,7 +192,6 @@
 	<string name="error_message_play_audio">Pa kapab jwe odyo</string>
 	<string name="error_message_google_play_billing" tools:keep="@string/error_message_google_play_billing">Erè lè w konekte ak Google Play Store la</string>
 	<string name="error_message_text_to_speech_audio_focus">Pa kapab itilize tèks-a-lapawòl</string>
-	<string name="error_message_enter_timer_duration">Antre yon dire</string>
 	<string name="error_message_unable_to_volume_dismiss_nfc_alarm">Pa ka fèmen alam NFC a avèk bouton volim nan</string>
 	<string name="error_message_unable_to_email">Pa kapab bouyonnen imèl la</string>
 	<string name="error_message_unable_to_email_statistics">Pa kapab voye imèl estatistik</string>
@@ -254,10 +219,6 @@
 	<string name="error_message_out_of_memory">Mwen pa gen memwa ankò — tanpri voye yon imèl ban mwen pou m ka konprann poukisa sa rive.</string>
 
 	<!-- Titles -->
-	<string name="title_timer_main">NFC Timer</string>
-	<string name="title_timer_add">Ajoute yon revèy</string>
-	<string name="title_timer_edit">Modifye revèy la</string>
-	<string name="title_timer_active">Revèy aktif</string>
 	<string name="title_select_media">Chwazi medya</string>
 	<string name="title_settings">Anviwònman</string>
 	<string name="title_options">Opsyon</string>
@@ -266,7 +227,6 @@
 	<string name="title_scan_nfc_tag">Eskane tag NFC</string>
 	<string name="title_select_nfc_tag">Chwazi tag (yo) NFC</string>
 	<string name="title_nfc_tag_dismiss_order">Anile lòd la</string>
-	<string name="title_start_timer_on_nfc_tag_scan">Kòmanse revèy la lè w ap eskane</string>
 	<string name="title_add_or_replace_nfc_tag">Ajoute oswa ranplase…</string>
 	<string name="title_using_nfc_tag">Sèvi ak etikèt NFC a:</string>
 	<string name="title_save_nfc_tag">Sove tag NFC</string>
@@ -277,15 +237,9 @@
 	<string name="title_select_next_alarm_format">Chwazi yon fòma</string>
 	<string name="title_folder_selected">Ou chwazi yon katab</string>
 	<string name="title_active_alarms">Alam aktif</string>
-	<string name="title_active_timers">Minitè aktif yo</string>
 	<string name="title_upcoming_reminders">Rapèl kap vini yo</string>
-	<string name="title_dismissed_alarms">Alam ranvwaye</string>
 	<string name="title_missed_alarm">Alam rate</string>
 	<string name="title_missed_alarms">Rate alam yo</string>
-	<string name="title_snoozed_alarms">Alam snoozed</string>
-	<string name="title_created_alarms">Te kreye alam</string>
-	<string name="title_deleted_alarms">Efase alam yo</string>
-	<string name="title_current_alarms">Kouran</string>
 	<string name="title_set_date">Fikse dat</string>
 	<string name="title_set_time">Fikse lè a</string>
 	<string name="title_select_start_date">Chwazi dat kòmansman an</string>
@@ -386,8 +340,8 @@
 	<string name="description_onboarding_permission_post_notifications_request">Obligatwa pou alam yo ka fonksyone. Pèmèt aplikasyon an kòmanse epi kontinye fonksyone lè li pa deja an fokus.</string>
 	<string name="description_onboarding_permission_system_alert_window_request">Sa a se yon pèmisyon espesyal. Yo itilize li pou asire ke ekran alam lan ap parèt epi ke odyo a ka jwe. Li sèlman obligatwa sou Android 15, oubyen si gen yon pwoblèm espesifik nan aparèy la kote alam yo pa ap mache.</string>
 	<string name="description_onboarding_how_to_use_features">Gen kèk bagay ki ka kache oswa ki ka konfizan. Men kijan pou fè bagay sa yo.</string>
-	<string name="description_onboarding_how_to_copy_and_delete">Glise yon alam oswa yon revèy adwat pou kopye epi agoch ​​pou efase.</string>
-	<string name="description_onboarding_how_to_get_more_options">Peze pandan yon bon bout tan sou prèske nenpòt bouton nan yon alam/minit elaji pou jwenn plis opsyon. Ou ka menm eseye li sou yon kat alam pou jwenn opsyon tankou "Sote pwochen alam lan" ak plis ankò.</string>
+	<string name="description_onboarding_how_to_copy_and_delete">Glise yon alam adwat pou kopye epi agoch ​​pou efase.</string>
+	<string name="description_onboarding_how_to_get_more_options">Peze pandan yon bon bout tan sou prèske nenpòt bouton nan yon alam elaji pou jwenn plis opsyon. Ou ka menm eseye li sou yon kat alam pou jwenn opsyon tankou "Sote pwochen alam lan" ak plis ankò.</string>
 	<string name="description_onboarding_how_to_change_appearance">Ale nan Anviwònman > Aparans pou jwenn tout opsyon pèsonalizasyon yo, epi fè aplikasyon an sanble jan ou vle l la.</string>
 	<string name="description_slide_to_snooze">Glise pou snooze</string>
 	<string name="description_slide_to_dismiss">Glise pou ranvwaye</string>
@@ -395,7 +349,6 @@
 	<string name="description_no_notification">Pa montre notifikasyon.</string>
 	<string name="description_upcoming_reminder">Rapèl pou alam k ap vini yo ki pral aktif.</string>
 	<string name="description_active_alarm">Alam ki aktif kounye a.</string>
-	<string name="description_active_timer">Minitè ki aktif kounye a.</string>
 	<string name="description_missed_alarm">Alam yo otomatikman ranvwaye.</string>
 	<string name="description_skipped_alarm">Alam ki sote.</string>
 	<string name="description_color">Hex koulè</string>
@@ -405,12 +358,8 @@
 	<string name="description_should_show_card_button_labels_false">Bouton yo ap montre sèlman ikòn nan.</string>
 	<string name="description_media">Mizik oswa sonri</string>
 	<string name="description_scan_nfc_tag_alarm">Tag NFC tcheke a pral oblije ranvwaye alam sa a lè li ale.</string>
-	<string name="description_scan_nfc_tag_timer">Etikèt NFC ki eskane a ap nesesè pou fèmen revèy sa a lè li sonnen.</string>
 	<string name="description_select_nfc_tag_alarm">Chwazi yon tag NFC ki pral oblije ranvwaye alam sa a lè li sonnen. Si yo chwazi plis pase youn, li kapab tou itilize pou ranvwaye alam sa a.</string>
-	<string name="description_select_nfc_tag_timer">Chwazi yon etikèt NFC ki pral nesesè pou fèmen revèy sa a lè li sonnen. Si ou chwazi plis pase youn, ou ka itilize li tou pou fèmen revèy sa a.</string>
 	<string name="description_nfc_tag_dismiss_order">Lòd pou yo rejte etikèt NFC ki anwo yo. Si ou aktive sa, sa vle di ou ap bezwen eskane tout etikèt NFC yo chwazi pou yo ka rejte yo.</string>
-	<string name="description_start_timer_on_single_nfc_tag_scan">Lè aplikasyon an ap fonksyone epi yo eskane etikèt NFC a (pa nan ekran sa a), li pral otomatikman kòmanse revèy sa a.</string>
-	<string name="description_start_timer_on_multiple_nfc_tag_scan">Lè aplikasyon an ap fonksyone epi yo eskane youn nan etikèt NFC yo chwazi yo (pa nan ekran sa a), li pral otomatikman kòmanse revèy sa a.</string>
 	<string name="description_add_or_replace_nfc_tag">Èske yo ta dwe ajoute etikèt NFC a nan lis etikèt NFC ki ka inyore alam sa a, oubyen èske li ta dwe ranplase nenpòt etikèt NFC ke alam sa a ap itilize?</string>
 	<string name="description_save_nfc_tag">Ou ka reitilize tag NFC sa a, san ou pa bezwen eskane li ankò, lè w ba li yon non.</string>
 	<string name="description_repeat_frequency">Repete alam lan nan yon frekans bay (chak X kantite tan). Remak: Lè w chwazi minit, èdtan, oswa jou, tout jou alam lan ap efase.</string>
@@ -421,21 +370,15 @@
 	<string name="description_flashlight_brightness_level">Nivo klète flach la.</string>
 	<string name="description_flashlight_blink_on_off">Klike flach la limen ak etenn nan dire yo fikse.</string>
 	<string name="description_text_to_speech_what_to_say_alarm">Kisa pou w di ak tèks-a-lapawòl lè alam la aktif.</string>
-	<string name="description_text_to_speech_what_to_say_timer">Kisa pou di ak tèks-a-pale lè revèy la aktif.</string>
 	<string name="description_text_to_speech_speak_frequency">Konbyen fwa yo di atik yo chwazi pi wo a.</string>
 	<string name="description_text_to_speech_speech_rate">Ki jan vit tèks-a-lapawòl ta dwe pale.</string>
 	<string name="description_volume_gradually_increase_volume_alarm">Ogmante volim alam la nan yon frekans fikse.</string>
-	<string name="description_volume_gradually_increase_volume_timer">Ogmante volim revèy la nan yon frekans fiks.</string>
 	<string name="description_volume_restrict_volume_alarm">Ou pa ka bese volim nan lè alam lan sonnen.</string>
-	<string name="description_volume_restrict_volume_timer">Ou pa ka diminye volim nan lè revèy la sonnen.</string>
 	<string name="description_dismiss_options_auto_dismiss_alarm">Fèmen alam lan otomatikman apre yon dire defini.</string>
-	<string name="description_dismiss_options_auto_dismiss_timer">Fèmen revèy la otomatikman apre yon dire defini.</string>
 	<string name="description_dismiss_options_dismiss_early">Ranvwaye alam la bonè, anvan li aktif.</string>
 	<string name="description_dismiss_options_dismiss_early_notification">Montre yon notifikasyon lè yo ka fèmen alam lan pi bonè.</string>
 	<string name="description_dismiss_options_delete_after_dismissed_alarm">Alam la pral efase apre li fin ranvwaye.</string>
-	<string name="description_dismiss_options_delete_after_dismissed_timer">Revèy la ap efase apre yo fin fèmen l.</string>
 	<string name="description_dismiss_options_volume_dismiss_alarm">Fèmen alam lan lè w peze bouton pou monte oswa desann volim nan.</string>
-	<string name="description_dismiss_options_volume_dismiss_timer">Fèmen revèy la lè w peze bouton pou monte oswa desann volim nan.</string>
 	<string name="description_snooze_options_auto_snooze">Ranpli alam la otomatikman apre yon dire.</string>
 	<string name="description_snooze_options_max_snooze">Maksimòm kantite fwa alam la ka snoozed.</string>
 	<string name="description_snooze_options_snooze_duration">Kantite tan pou snooze alam la pou.</string>
@@ -450,7 +393,6 @@
 	<string name="description_setting_appearance">Pèsonalize ki jan app a sanble</string>
 	<string name="description_setting_about">Enfòmasyon sou aplikasyon an</string>
 	<string name="description_setting_help">Fè m konnen si gen nenpòt pwoblèm oswa sijesyon.</string>
-	<string name="description_setting_statistics">Gade konbyen tan ou te snoozed pou, ak plis ankò</string>
 	<string name="description_setting_manage_nfc_tags">Efase oswa chanje non tag NFC ki te sove yo</string>
 	<string name="description_setting_support">Sipò ta ap apresye anpil, men pa gen presyon! Aplikasyon sa a ap toujou gratis</string>
 	<string name="description_setting_import_export">Enpòte oswa ekspòte tout done ou sove yo</string>
@@ -506,7 +448,6 @@
 	<string name="message_share_logs_with_developer">Voye jounal yo ban mwen pa imèl pou m ka konnen poukisa pwoblèm nan te rive.</string>
 	<string name="message_send_email">Ou lib pou voye yon imèl ban mwen si ou gen nenpòt pwoblèm, kesyon, oswa sijesyon.</string>
 	<string name="description_audio_sources_alarm">Chanèl odyo pou jwe alam la.</string>
-	<string name="description_audio_sources_timer">Chanèl odyo a pou jwe revèy la.</string>
 	<string name="description_widget_alarm_example">Alam yo montre nan preview la se jis yon egzanp.</string>
 	<string name="description_text_to_speech_voice">Vwa pou itilize pou tèks-a-lapawòl.</string>
 	<string name="description_only_show_app_alarms">Sèlman alam ki soti nan aplikasyon sa a pral montre nan widget la.</string>
@@ -514,7 +455,6 @@
 
 	<!-- Content descriptions -->
 	<string name="cd_alarm_list">Lis alam yo pral montre isit la.</string>
-	<string name="cd_timer_list">Lis revèy yo ap parèt isit la.</string>
 	<string name="cd_nfc_tag_list">Lis tags NFC yo pral montre isit la.</string>
 	<string name="cd_fab_add_alarm">Ajoute yon nouvo alam.</string>
 	<string name="cd_fab_launch_system_file_browser">Lanse navigatè dosye sistèm lan.</string>
@@ -531,7 +471,6 @@
 	<string name="cd_request_permission_schedule_exact_alarm">Mande pou pwograme alam egzak.</string>
 	<string name="cd_request_permission_system_alert_window">Mande pèmisyon pou montre aplikasyon an sou lòt aplikasyon yo.</string>
 	<string name="cd_whats_new">Lis atik ki nouvo nan vèsyon sa a nan aplikasyon an.</string>
-	<string name="cd_scan_nfc">Eskane yon tag NFC.</string>
 	<string name="cd_alarm_slider_arrow">Direksyon pou glise dwèt ou.</string>
 	<string name="cd_dismiss_alarm">Rejte alam la.</string>
 	<string name="cd_snooze_alarm">Ranpli alam la.</string>
@@ -640,8 +579,8 @@
 
 	<!-- Plural misc -->
 	<plurals name="import_cleared_media_due_to_not_found">
-		<item quantity="one">Medya efase nan %1$d alam/minit paske medya a pa jwenn.</item>
-		<item quantity="other">Medya efase nan %1$d alam/minitè paske medya a pa jwenn.</item>
+		<item quantity="one">Medya efase nan %1$d alam paske medya a pa jwenn.</item>
+		<item quantity="other">Medya efase nan %1$d alam paske medya a pa jwenn.</item>
 	</plurals>
 
 	<string name="float_duration_seconds">{count, plural, one{{count} segonn} other{{count} segonn}}</string>

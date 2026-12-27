@@ -2,5 +2,5 @@
 <!-- Text of a dialog button. The theme color the user picks is applied in code -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
 	<item android:state_enabled="false" android:color="@color/white_duller" />
-	<item android:color="@color/orange" />
+	<item android:color="@color/accent" />
 </selector>

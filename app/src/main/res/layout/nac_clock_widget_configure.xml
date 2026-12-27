@@ -30,7 +30,7 @@
 		android:id="@+id/widget_preview_separator"
 		android:layout_width="match_parent"
 		android:layout_height="@dimen/line"
-		android:background="@color/orange"
+		android:background="@color/accent"
 		/>
 
 	<!-- Options -->
@@ -129,7 +129,7 @@
 				<View
 					style="@style/Widget.ClockWidget.Separator"
 					android:id="@+id/general_layout_alignment_separator"
-					android:background="@color/orange"
+					android:background="@color/accent"
 					android:visibility="gone"
 					/>
 			</LinearLayout>
@@ -170,9 +170,9 @@
 					android:text="@string/show"
 					/>
 
-				<androidx.appcompat.widget.SwitchCompat
+				<com.google.android.material.materialswitch.MaterialSwitch
 					android:id="@+id/time_layout_show_switch"
-					android:layout_width="@dimen/touch"
+					android:layout_width="wrap_content"
 					android:layout_height="@dimen/xlarge"
 					android:clickable="false"
 					/>
@@ -228,9 +228,9 @@
 						android:text="@string/hour"
 						/>
 
-					<androidx.appcompat.widget.SwitchCompat
+					<com.google.android.material.materialswitch.MaterialSwitch
 						android:id="@+id/time_layout_bold_hour_switch"
-						android:layout_width="@dimen/touch"
+						android:layout_width="wrap_content"
 						android:layout_height="@dimen/xlarge"
 						android:clickable="false"
 						/>
@@ -251,9 +251,9 @@
 						android:text="@string/minutes"
 						/>
 
-					<androidx.appcompat.widget.SwitchCompat
+					<com.google.android.material.materialswitch.MaterialSwitch
 						android:id="@+id/time_layout_bold_minute_switch"
-						android:layout_width="@dimen/touch"
+						android:layout_width="wrap_content"
 						android:layout_height="@dimen/xlarge"
 						android:clickable="false"
 						/>
@@ -274,9 +274,9 @@
 						android:text="@string/am_pm"
 						/>
 
-					<androidx.appcompat.widget.SwitchCompat
+					<com.google.android.material.materialswitch.MaterialSwitch
 						android:id="@+id/time_layout_bold_am_pm_switch"
-						android:layout_width="@dimen/touch"
+						android:layout_width="wrap_content"
 						android:layout_height="@dimen/xlarge"
 						android:clickable="false"
 						/>
@@ -286,7 +286,7 @@
 				<View
 					style="@style/Widget.ClockWidget.Separator"
 					android:id="@+id/time_layout_bold_separator"
-					android:background="@color/orange"
+					android:background="@color/accent"
 					/>
 			</LinearLayout>
 
@@ -401,7 +401,7 @@
 				<View
 					style="@style/Widget.ClockWidget.Separator"
 					android:id="@+id/time_layout_color_separator"
-					android:background="@color/orange"
+					android:background="@color/accent"
 					/>
 			</LinearLayout>
 
@@ -516,9 +516,9 @@
 					android:text="@string/show"
 					/>
 
-				<androidx.appcompat.widget.SwitchCompat
+				<com.google.android.material.materialswitch.MaterialSwitch
 					android:id="@+id/date_layout_show_switch"
-					android:layout_width="@dimen/touch"
+					android:layout_width="wrap_content"
 					android:layout_height="@dimen/xlarge"
 					android:clickable="false"
 					/>
@@ -547,9 +547,9 @@
 					android:text="@string/bold"
 					/>
 
-				<androidx.appcompat.widget.SwitchCompat
+				<com.google.android.material.materialswitch.MaterialSwitch
 					android:id="@+id/date_layout_bold_switch"
-					android:layout_width="@dimen/touch"
+					android:layout_width="wrap_content"
 					android:layout_height="@dimen/xlarge"
 					android:clickable="false"
 					/>
@@ -670,9 +670,9 @@
 					android:text="@string/show"
 					/>
 
-				<androidx.appcompat.widget.SwitchCompat
+				<com.google.android.material.materialswitch.MaterialSwitch
 					android:id="@+id/alarm_layout_show_switch"
-					android:layout_width="@dimen/touch"
+					android:layout_width="wrap_content"
 					android:layout_height="@dimen/xlarge"
 					android:clickable="false"
 					/>
@@ -701,9 +701,9 @@
 					android:text="@string/bold"
 					/>
 
-				<androidx.appcompat.widget.SwitchCompat
+				<com.google.android.material.materialswitch.MaterialSwitch
 					android:id="@+id/alarm_layout_bold_switch"
-					android:layout_width="@dimen/touch"
+					android:layout_width="wrap_content"
 					android:layout_height="@dimen/xlarge"
 					android:clickable="false"
 					/>
@@ -732,9 +732,9 @@
 					android:text="@string/title_show_day"
 					/>
 
-				<androidx.appcompat.widget.SwitchCompat
+				<com.google.android.material.materialswitch.MaterialSwitch
 					android:id="@+id/alarm_layout_show_day_switch"
-					android:layout_width="@dimen/touch"
+					android:layout_width="wrap_content"
 					android:layout_height="@dimen/xlarge"
 					android:clickable="false"
 					/>
@@ -827,7 +827,7 @@
 				<View
 					style="@style/Widget.ClockWidget.Separator"
 					android:id="@+id/alarm_layout_color_separator"
-					android:background="@color/orange"
+					android:background="@color/accent"
 					/>
 			</LinearLayout>
 
@@ -902,7 +902,7 @@
 				<View
 					style="@style/Widget.ClockWidget.Separator"
 					android:id="@+id/alarm_layout_position_separator"
-					android:background="@color/orange"
+					android:background="@color/accent"
 					/>
 			</LinearLayout>
 
@@ -979,9 +979,9 @@
 						/>
 				</LinearLayout>
 
-				<androidx.appcompat.widget.SwitchCompat
+				<com.google.android.material.materialswitch.MaterialSwitch
 					android:id="@+id/alarm_layout_show_app_specific_switch"
-					android:layout_width="@dimen/touch"
+					android:layout_width="wrap_content"
 					android:layout_height="@dimen/xlarge"
 					android:clickable="false"
 					/>
@@ -1076,6 +1076,6 @@
 		android:layout_height="@dimen/touch"
 		android:layout_margin="@dimen/normal"
 		android:text="@string/action_done"
-		app:backgroundTint="@color/orange"
+		app:backgroundTint="@color/accent"
 		/>
 </LinearLayout>

@@ -83,17 +83,7 @@
 			</intent-filter>
 
 			<intent-filter>
-				<action android:name="android.intent.action.SET_TIMER" />
-				<category android:name="android.intent.category.DEFAULT" />
-			</intent-filter>
-
-			<intent-filter>
 				<action android:name="android.intent.action.SHOW_ALARMS" />
-				<category android:name="android.intent.category.DEFAULT" />
-			</intent-filter>
-
-			<intent-filter>
-				<action android:name="android.intent.action.SHOW_TIMERS" />
 				<category android:name="android.intent.category.DEFAULT" />
 			</intent-filter>
 		</activity>
@@ -143,13 +133,6 @@
 			android:name=".alarm.activealarm.NacActiveAlarmService"
 			android:foregroundServiceType="systemExempted"
 			android:directBootAware="true"
-			android:exported="false"
-			/>
-
-		<!-- Active timer service (show notification and call timer fragment) -->
-		<service
-			android:name=".timer.active.NacActiveTimerService"
-			android:foregroundServiceType="systemExempted"
 			android:exported="false"
 			/>
 
@@ -264,7 +247,7 @@
 		<!-- File provider to email statistics files -->
 		<provider
 			android:name="androidx.core.content.FileProvider"
-			android:authorities="com.nfcalarmclock.fileprovider"
+			android:authorities="com.sudox.nfcwakey.fileprovider"
 			android:exported="false"
 			android:grantUriPermissions="true">
 

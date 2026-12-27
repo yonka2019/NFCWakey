@@ -2,8 +2,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<!-- App -->
-	<string name="app_name">NFC対応目覚まし時計</string>
-	<string name="app_developer">ゲイブ・ゴンザレス</string>
+	<string name="app_name">NFC Wakey Alarm</string>
+	<string name="app_developer">SudoX</string>
 
 	<!-- Consolidate -->
 	<string name="version">バージョン</string>
@@ -39,35 +39,13 @@
 	<string name="word_of">の</string>
 	<string name="word_alarm">アラーム</string>
 	<string name="word_alarms">アラーム</string>
-	<string name="word_timer">タイマー</string>
-	<string name="word_timers">タイマー</string>
 	<string name="word_reminder">リマインダー</string>
-	<string name="word_more">もっと</string>
 	<string name="word_allow">許可する</string>
 	<string name="word_back">戻る</string>
 	<string name="word_next">次</string>
 	<string name="word_finish">仕上げる</string>
 	<string name="word_once">一度</string>
 	<string name="word_unlimited">無制限</string>
-	<string name="letter_h">時</string>
-	<string name="letter_m">分</string>
-	<string name="letter_s">秒</string>
-	<string name="number00">00</string>
-	<string name="number0">0</string>
-	<string name="number1">1</string>
-	<string name="number2">2</string>
-	<string name="number3">3</string>
-	<string name="number4">4</string>
-	<string name="number5">5</string>
-	<string name="number6">6</string>
-	<string name="number7">7</string>
-	<string name="number8">8</string>
-	<string name="number9">9</string>
-
-	<!-- Timer add time -->
-	<string name="timer_add_1min">+ 1分</string>
-	<string name="timer_add_30sec">+ 30秒</string>
-	<string name="timer_add_5sec">+ 5秒</string>
 
 	<!-- States -->
 	<string name="state_unknown">未知</string>
@@ -79,9 +57,6 @@
 	<string name="action_alarm_dismiss_early">早めに解雇する</string>
 	<string name="action_alarm_copy">コピー</string>
 	<string name="action_alarm_delete">消去</string>
-	<string name="action_timer_pause">一時停止</string>
-	<string name="action_timer_resume">再開する</string>
-	<string name="action_timer_stop">停止</string>
 	<string name="action_yes">はい</string>
 	<string name="action_no">いいえ</string>
 	<string name="action_ok">OK</string>
@@ -130,7 +105,7 @@
 	<string name="label_snoozed_statistic">うたた寝をした</string>
 	<string name="label_created_statistic_header">作成時間</string>
 	<string name="label_deleted_statistic_header">削除時刻、名前、アラーム時刻</string>
-	<string name="label_dismissed_statistic_header">解除時刻、名前、アラーム時刻、NFC使用</string>
+	<string name="label_dismissed_statistic_header">解除時刻、名前、アラーム時刻、NFC使用、Time To Get Up (seconds)</string>
 	<string name="label_missed_statistic_header">欠席時間、名前、アラーム時刻</string>
 	<string name="label_snoozed_statistic_header">スヌーズ時間、名前、アラーム時刻、スヌーズ時間（秒）</string>
 	<string name="label_clock_widget">クロック</string>
@@ -158,22 +133,15 @@
 	<string name="message_no_alarms_scheduled">アラームは設定されていません。</string>
 	<string name="message_alarm_repeat_disabled">アラームを繰り返さない</string>
 	<string name="message_alarm_repeat_enabled">アラームを繰り返す</string>
-	<string name="message_timer_repeat_disabled">タイマーを繰り返さない</string>
-	<string name="message_timer_repeat_enabled">タイマーを繰り返す</string>
 	<string name="message_vibrate_disabled">振動をオフにする</string>
 	<string name="message_vibrate_enabled">振動オン</string>
 	<string name="message_flashlight_disabled">懐中電灯は使用しないでください</string>
 	<string name="message_flashlight_enabled">懐中電灯を使う</string>
 	<string name="message_alarm_copy">アラームをコピーしました</string>
-	<string name="message_timer_copy">タイマーをコピーしました</string>
 	<string name="message_alarm_delete">アラームを削除しました</string>
-	<string name="message_timer_delete">タイマーを削除しました</string>
 	<string name="message_alarm_restore">アラームを復旧しました</string>
-	<string name="message_timer_restore">タイマーを復元しました</string>
 	<string name="message_alarm_dismiss">警報を解除しました</string>
 	<string name="message_alarm_snooze">アラームをスヌーズしました</string>
-	<string name="message_timer_dismiss">タイマーを解除しました</string>
-	<string name="message_statistics_started_on">統計は</string>
 	<string name="message_bullet">\u2022</string>
 	<string name="message_required">必須</string>
 	<string name="message_optional">オプション</string>
@@ -182,8 +150,7 @@
 	<string name="message_reset_statistics">統計情報をすべてリセットしてもよろしいですか？</string>
 	<string name="message_tts_current_time">現在時刻</string>
 	<string name="message_tts_alarm_name">アラーム名</string>
-	<string name="message_tts_timer_name">タイマーの名前</string>
-	<string name="message_statistics_email_subject">NFCアラームクロックの統計情報</string>
+	<string name="message_statistics_email_subject">NFC Wakey Alarmの統計情報</string>
 	<string name="message_skip_general_alarm">アラームはスキップされます。</string>
 	<string name="message_skip_named_alarm">&lt;b>%1$s&lt;/b>はスキップされます。</string>
 	<string name="message_skip_airplane_mode_alarm">機内モードのためアラームをスキップします</string>
@@ -212,7 +179,6 @@
 	<string name="error_message_active_delete">アクティブなアラームを削除できません</string>
 	<string name="error_message_active_modify">アクティブなアラームを変更できません</string>
 	<string name="error_message_max_alarms">作成可能なアラームの最大数</string>
-	<string name="error_message_max_timers">作成可能なタイマーの最大数</string>
 	<string name="error_message_nfc_mismatch">NFCタグが保存されているタグと一致しません。</string>
 	<string name="error_message_nfc_unsupported">お使いのデバイスはNFCに対応していません</string>
 	<string name="error_message_nfc_name_exists">この名前は既に使用されています</string>
@@ -226,7 +192,6 @@
 	<string name="error_message_play_audio">音声を再生できません</string>
 	<string name="error_message_google_play_billing">Google Playストアへの接続時にエラーが発生しました。</string>
 	<string name="error_message_text_to_speech_audio_focus">テキスト読み上げ機能が使えません</string>
-	<string name="error_message_enter_timer_duration">期間を入力してください</string>
 	<string name="error_message_unable_to_volume_dismiss_nfc_alarm">音量ボタンでNFCアラームを解除できません</string>
 	<string name="error_message_unable_to_email">メールを作成できません</string>
 	<string name="error_message_unable_to_email_statistics">統計情報をメールで送信できません</string>
@@ -254,10 +219,6 @@
 	<string name="error_message_out_of_memory">メモリ不足です。原因を突き止めるため、メールでご連絡ください。</string>
 
 	<!-- Titles -->
-	<string name="title_timer_main">NFCタイマー</string>
-	<string name="title_timer_add">タイマーを追加</string>
-	<string name="title_timer_edit">タイマーを編集</string>
-	<string name="title_timer_active">アクティブタイマー</string>
 	<string name="title_select_media">メディアを選択</string>
 	<string name="title_settings">設定</string>
 	<string name="title_options">オプション</string>
@@ -266,7 +227,6 @@
 	<string name="title_scan_nfc_tag">NFCタグをスキャン</string>
 	<string name="title_select_nfc_tag">NFCタグを選択してください</string>
 	<string name="title_nfc_tag_dismiss_order">命令を却下する</string>
-	<string name="title_start_timer_on_nfc_tag_scan">スキャン開始時にタイマーをスタート</string>
 	<string name="title_add_or_replace_nfc_tag">追加または置換…</string>
 	<string name="title_using_nfc_tag">NFCタグを使用する：</string>
 	<string name="title_save_nfc_tag">NFCタグを保存</string>
@@ -277,15 +237,9 @@
 	<string name="title_select_next_alarm_format">フォーマットを選択してください</string>
 	<string name="title_folder_selected">フォルダを選択しました</string>
 	<string name="title_active_alarms">アクティブなアラーム</string>
-	<string name="title_active_timers">アクティブなタイマー</string>
 	<string name="title_upcoming_reminders">今後のリマインダー</string>
-	<string name="title_dismissed_alarms">警報を解除しました</string>
 	<string name="title_missed_alarm">アラームを見逃しました</string>
 	<string name="title_missed_alarms">見逃したアラーム</string>
-	<string name="title_snoozed_alarms">スヌーズしたアラーム</string>
-	<string name="title_created_alarms">アラームを作成しました</string>
-	<string name="title_deleted_alarms">削除されたアラーム</string>
-	<string name="title_current_alarms">現在</string>
 	<string name="title_set_date">日付を設定</string>
 	<string name="title_set_time">設定時間</string>
 	<string name="title_select_start_date">開始日を選択してください</string>
@@ -386,8 +340,8 @@
 	<string name="description_onboarding_permission_post_notifications_request">アラームの動作に必要です。アプリが起動し、アクティブでない状態でも動作し続けることを可能にします。</string>
 	<string name="description_onboarding_permission_system_alert_window_request">これは特別な権限です。アラーム画面が表示され、音声が再生されるようにするために使用されます。Android 15以降、またはアラームが作動しないなど端末固有の問題が発生している場合にのみ必要です。</string>
 	<string name="description_onboarding_how_to_use_features">隠されていたり、分かりにくかったりするものもあります。それらの対処法は以下のとおりです。</string>
-	<string name="description_onboarding_how_to_copy_and_delete">アラームやタイマーを右にスワイプするとコピー、左にスワイプすると削除できます。</string>
-	<string name="description_onboarding_how_to_get_more_options">拡張アラーム／タイマーのほぼすべてのボタンを長押しすると、より多くのオプションにアクセスできます。アラームカードで試してみると、「次のアラームをスキップ」などのオプションが表示されます。</string>
+	<string name="description_onboarding_how_to_copy_and_delete">アラームを右にスワイプするとコピー、左にスワイプすると削除できます。</string>
+	<string name="description_onboarding_how_to_get_more_options">拡張アラームのほぼすべてのボタンを長押しすると、より多くのオプションにアクセスできます。アラームカードで試してみると、「次のアラームをスキップ」などのオプションが表示されます。</string>
 	<string name="description_onboarding_how_to_change_appearance">設定＞外観に移動すると、すべてのカスタマイズオプションが表示され、アプリを思い通りに表示させることができます。</string>
 	<string name="description_slide_to_snooze">スワイプしてスヌーズ</string>
 	<string name="description_slide_to_dismiss">スライドして閉じる</string>
@@ -395,7 +349,6 @@
 	<string name="description_no_notification">通知を表示しない。</string>
 	<string name="description_upcoming_reminder">まもなく作動するアラームに関するリマインダーです。</string>
 	<string name="description_active_alarm">現在作動中のアラーム。</string>
-	<string name="description_active_timer">現在アクティブなタイマー。</string>
 	<string name="description_missed_alarm">自動的に解除されるアラーム。</string>
 	<string name="description_skipped_alarm">スキップされたアラーム。</string>
 	<string name="description_color">16進数カラー</string>
@@ -405,12 +358,8 @@
 	<string name="description_should_show_card_button_labels_false">ボタンにはアイコンのみが表示されます。</string>
 	<string name="description_media">音楽または着信音</string>
 	<string name="description_scan_nfc_tag_alarm">アラームが鳴った場合、スキャンされたNFCタグを使ってアラームを解除する必要があります。</string>
-	<string name="description_scan_nfc_tag_timer">タイマーが作動した際に解除するには、スキャンされたNFCタグが必要になります。</string>
 	<string name="description_select_nfc_tag_alarm">アラームが鳴った際に解除するために使用するNFCタグを選択してください。複数選択した場合、それらのタグもアラーム解除に使用できます。</string>
-	<string name="description_select_nfc_tag_timer">タイマーが作動した際に解除するために使用するNFCタグを選択してください。複数選択した場合、それらのタグもタイマー解除に使用できます。</string>
 	<string name="description_nfc_tag_dismiss_order">上記のNFCタグを解除する順序を指定します。これを有効にすると、選択したすべてのNFCタグをスキャンしてからでないと解除できなくなります。</string>
-	<string name="description_start_timer_on_single_nfc_tag_scan">アプリが実行中で、NFCタグがスキャンされると（この画面ではスキャンされません）、このタイマーが自動的に開始されます。</string>
-	<string name="description_start_timer_on_multiple_nfc_tag_scan">アプリが実行中で、選択されたNFCタグのいずれかがスキャンされると（この画面には表示されません）、このタイマーが自動的に開始されます。</string>
 	<string name="description_add_or_replace_nfc_tag">このNFCタグを、このアラームを解除できるNFCタグのリストに追加すべきでしょうか、それとも、このアラームで使用されている既存のNFCタグと置き換えるべきでしょうか？</string>
 	<string name="description_save_nfc_tag">このNFCタグに名前を付けることで、再度スキャンすることなく再利用できます。</string>
 	<string name="description_repeat_frequency">指定した間隔（X時間ごと）でアラームを繰り返します。注：分、時間、または日を選択すると、アラームに登録されているすべての日数がリセットされます。</string>
@@ -421,21 +370,15 @@
 	<string name="description_flashlight_brightness_level">懐中電灯の明るさレベル。</string>
 	<string name="description_flashlight_blink_on_off">懐中電灯を一定の間隔で点滅させる。</string>
 	<string name="description_text_to_speech_what_to_say_alarm">アラームが作動しているときに、テキスト読み上げ機能で何と言うべきか。</string>
-	<string name="description_text_to_speech_what_to_say_timer">タイマーが作動しているときに、テキスト読み上げ機能で何を言うべきか。</string>
 	<string name="description_text_to_speech_speak_frequency">上記で選択した項目をどのくらいの頻度で言うべきか。</string>
 	<string name="description_text_to_speech_speech_rate">テキスト読み上げ機能はどのくらいの速さで読み上げるべきか。</string>
 	<string name="description_volume_gradually_increase_volume_alarm">設定した間隔でアラームの音量を上げる。</string>
-	<string name="description_volume_gradually_increase_volume_timer">タイマーの音量を一定の間隔で上げてください。</string>
 	<string name="description_volume_restrict_volume_alarm">アラームが鳴っている間は音量を下げることはできません。</string>
-	<string name="description_volume_restrict_volume_timer">タイマーが鳴ると音量を下げることはできません。</string>
 	<string name="description_dismiss_options_auto_dismiss_alarm">設定した時間が経過したら、アラームを自動的に解除する。</string>
-	<string name="description_dismiss_options_auto_dismiss_timer">設定した時間が経過したら、タイマーを自動的に解除します。</string>
 	<string name="description_dismiss_options_dismiss_early">アラームが作動する前に、早めに解除してください。</string>
 	<string name="description_dismiss_options_dismiss_early_notification">アラームを早期に解除できる場合は、通知を表示します。</string>
 	<string name="description_dismiss_options_delete_after_dismissed_alarm">アラームは解除されると削除されます。</string>
-	<string name="description_dismiss_options_delete_after_dismissed_timer">タイマーは解除されると削除されます。</string>
 	<string name="description_dismiss_options_volume_dismiss_alarm">音量アップまたはダウンボタンを押してアラームを解除してください。</string>
-	<string name="description_dismiss_options_volume_dismiss_timer">音量アップまたはダウンボタンを押してタイマーを解除してください。</string>
 	<string name="description_snooze_options_auto_snooze">設定した時間が経過すると、アラームを自動的にスヌーズします。</string>
 	<string name="description_snooze_options_max_snooze">アラームをスヌーズできる最大回数。</string>
 	<string name="description_snooze_options_snooze_duration">アラームをスヌーズする時間。</string>
@@ -450,7 +393,6 @@
 	<string name="description_setting_appearance">アプリの外観をカスタマイズする</string>
 	<string name="description_setting_about">アプリに関する情報</string>
 	<string name="description_setting_help">何か問題やご提案がありましたらお知らせください。</string>
-	<string name="description_setting_statistics">どれくらいスヌーズしたかなどを確認しましょう</string>
 	<string name="description_setting_manage_nfc_tags">保存済みのNFCタグを削除または名前変更する</string>
 	<string name="description_setting_support">ご支援いただければ大変ありがたいですが、無理強いはいたしません！このアプリは今後もずっと無料です。</string>
 	<string name="description_setting_import_export">保存したすべてのデータをインポートまたはエクスポートする</string>
@@ -506,7 +448,6 @@
 	<string name="message_share_logs_with_developer">問題が発生した原因を特定するために、ログファイルをメールで送ってください。</string>
 	<string name="message_send_email">何か問題、質問、提案などがありましたら、お気軽にメールでご連絡ください。</string>
 	<string name="description_audio_sources_alarm">アラームを再生するオーディオチャンネル。</string>
-	<string name="description_audio_sources_timer">タイマーを再生するオーディオチャンネル。</string>
 	<string name="description_widget_alarm_example">プレビューに表示されているアラームはあくまで一例です。</string>
 	<string name="description_text_to_speech_voice">テキスト読み上げに使用する音声。</string>
 	<string name="description_only_show_app_alarms">このウィジェットには、このアプリからのアラームのみが表示されます。</string>
@@ -514,7 +455,6 @@
 
 	<!-- Content descriptions -->
 	<string name="cd_alarm_list">アラームの一覧がここに表示されます。</string>
-	<string name="cd_timer_list">タイマーの一覧がここに表示されます。</string>
 	<string name="cd_nfc_tag_list">NFCタグの一覧がここに表示されます。</string>
 	<string name="cd_fab_add_alarm">新しいアラームを追加します。</string>
 	<string name="cd_fab_launch_system_file_browser">システムファイルブラウザを起動します。</string>
@@ -531,7 +471,6 @@
 	<string name="cd_request_permission_schedule_exact_alarm">正確なアラーム時刻を設定するようリクエストします。</string>
 	<string name="cd_request_permission_system_alert_window">他のアプリの上にアプリを表示する許可を要求します。</string>
 	<string name="cd_whats_new">このバージョンのアプリで新しく追加されたアイテムの一覧です。</string>
-	<string name="cd_scan_nfc">NFCタグをスキャンしてください。</string>
 	<string name="cd_alarm_slider_arrow">指をスワイプする方向。</string>
 	<string name="cd_dismiss_alarm">警報を解除してください。</string>
 	<string name="cd_snooze_alarm">アラームをスヌーズする。</string>
@@ -623,7 +562,7 @@
 
 	<!-- Plural misc -->
 	<plurals name="import_cleared_media_due_to_not_found">
-		<item quantity="other">メディアが見つからなかったため、%1$d アラーム/タイマーのメディアをクリアしました。</item>
+		<item quantity="other">メディアが見つからなかったため、%1$d アラームのメディアをクリアしました。</item>
 	</plurals>
 
 	<string name="float_duration_seconds">{count, plural, one{{count}秒} other{{count}秒}}</string>

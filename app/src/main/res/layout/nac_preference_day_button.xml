@@ -1,23 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
 	xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:tools="http://schemas.android.com/tools"
-	android:layout_width="match_parent"
-	android:layout_height="wrap_content"
-	android:padding="?android:attr/listPreferredItemPaddingLeft"
-	android:minHeight="?android:attr/listPreferredItemHeight"
-	android:gravity="center_vertical"
-	android:baselineAligned="false"
-	tools:ignore="UselessParent">
+	style="@style/PreferenceRow">
 
 	<!-- Text -->
 	<include layout="@layout/nac_preference_text" />
 
 	<!-- Button -->
-	<com.nfcalarmclock.view.dayofweek.NacDayButton
+	<com.sudox.nfcwakey.view.dayofweek.NacDayButton
 		android:id="@+id/widget"
-		android:layout_width="@dimen/isz_large"
-		android:layout_height="@dimen/isz_large"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
 		android:layout_marginEnd="@dimen/tiny"
 		android:gravity="center"
 		android:text=""

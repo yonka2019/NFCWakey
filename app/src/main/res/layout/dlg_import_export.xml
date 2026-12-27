@@ -14,7 +14,7 @@
 		android:id="@+id/export_data"
 		android:layout_width="match_parent"
 		android:layout_height="@dimen/touch"
-		android:backgroundTint="@color/orange"
+		android:backgroundTint="@color/accent"
 		android:textColor="@color/white"
 		android:text="@string/action_export"
 		/>

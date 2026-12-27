@@ -4,7 +4,7 @@
 	xmlns:app="http://schemas.android.com/apk/res-auto">
 
 	<!-- App -->
-	<com.nfcalarmclock.settings.preference.NacPreferenceCategory
+	<com.sudox.nfcwakey.settings.preference.NacPreferenceCategory
 		android:title="@string/word_app">
 
 		<Preference
@@ -24,13 +24,13 @@
 			app:allowDividerAbove="true"
 			/>
 
-	</com.nfcalarmclock.settings.preference.NacPreferenceCategory>
+	</com.sudox.nfcwakey.settings.preference.NacPreferenceCategory>
 
 	<!-- Permissions -->
-	<com.nfcalarmclock.settings.preference.NacPreferenceCategory
+	<com.sudox.nfcwakey.settings.preference.NacPreferenceCategory
 		android:title="@string/title_permissions">
 
-		<com.nfcalarmclock.system.permission.NacOptionalPermissionPreference
+		<com.sudox.nfcwakey.system.permission.NacOptionalPermissionPreference
 			android:key="@string/key_settings_about_ignore_battery_optimization"
 			android:title="@string/title_permission_disable_battery_optimization"
 			android:summary="@string/description_permission_disable_battery_optimization"
@@ -39,7 +39,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.system.permission.NacOptionalPermissionPreference
+		<com.sudox.nfcwakey.system.permission.NacOptionalPermissionPreference
 			android:key="@string/key_settings_about_nfc"
 			android:title="@string/title_alarm_nfc"
 			android:summary="@string/description_permission_nfc"
@@ -48,7 +48,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.system.permission.NacOptionalPermissionPreference
+		<com.sudox.nfcwakey.system.permission.NacOptionalPermissionPreference
 			android:key="@string/key_settings_about_storage"
 			android:title="@string/title_permission_storage"
 			android:summary="@string/description_permission_storage"
@@ -56,7 +56,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.system.permission.NacOptionalPermissionPreference
+		<com.sudox.nfcwakey.system.permission.NacOptionalPermissionPreference
 			android:key="@string/key_settings_about_vibrate"
 			android:title="@string/title_alarm_vibrate"
 			android:summary="@string/description_permission_vibrate"
@@ -64,7 +64,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.system.permission.NacRequiredPermissionPreference
+		<com.sudox.nfcwakey.system.permission.NacRequiredPermissionPreference
 			android:key="@string/key_settings_about_foreground_service"
 			android:title="@string/title_permission_foreground_service"
 			android:summary="@string/description_permission_foreground_service"
@@ -72,7 +72,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.system.permission.NacRequiredPermissionPreference
+		<com.sudox.nfcwakey.system.permission.NacRequiredPermissionPreference
 			android:key="@string/key_settings_about_full_screen_intent"
 			android:title="@string/title_permission_full_screen_intent"
 			android:summary="@string/description_permission_full_screen_intent"
@@ -80,7 +80,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.system.permission.NacRequiredPermissionPreference
+		<com.sudox.nfcwakey.system.permission.NacRequiredPermissionPreference
 			android:key="@string/key_settings_about_schedule_alarm"
 			android:title="@string/title_permission_schedule_exact_alarm"
 			android:summary="@string/description_permission_schedule_alarm"
@@ -88,7 +88,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.system.permission.NacRequiredPermissionPreference
+		<com.sudox.nfcwakey.system.permission.NacRequiredPermissionPreference
 			android:key="@string/key_settings_about_set_alarm"
 			android:title="@string/title_permission_set_alarm"
 			android:summary="@string/description_permission_set_alarm"
@@ -96,7 +96,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.system.permission.NacRequiredPermissionPreference
+		<com.sudox.nfcwakey.system.permission.NacRequiredPermissionPreference
 			android:key="@string/key_settings_about_post_notifications"
 			android:title="@string/title_permission_show_notifications"
 			android:summary="@string/description_permission_post_notifications"
@@ -104,7 +104,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.system.permission.NacRequiredPermissionPreference
+		<com.sudox.nfcwakey.system.permission.NacRequiredPermissionPreference
 			android:key="@string/key_settings_about_system_alert_window"
 			android:title="@string/title_permission_system_alert_window"
 			android:summary="@string/description_permission_system_alert_window"
@@ -112,7 +112,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.system.permission.NacRequiredPermissionPreference
+		<com.sudox.nfcwakey.system.permission.NacRequiredPermissionPreference
 			android:key="@string/key_settings_about_boot"
 			android:title="@string/title_permission_boot"
 			android:summary="@string/description_permission_boot"
@@ -120,7 +120,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.system.permission.NacRequiredPermissionPreference
+		<com.sudox.nfcwakey.system.permission.NacRequiredPermissionPreference
 			android:key="@string/key_settings_about_wakelock"
 			android:title="@string/title_permission_wakelock"
 			android:summary="@string/description_permission_wakelock"
@@ -128,6 +128,6 @@
 			app:allowDividerBelow="true"
 			/>
 
-	</com.nfcalarmclock.settings.preference.NacPreferenceCategory>
+	</com.sudox.nfcwakey.settings.preference.NacPreferenceCategory>
 
 </PreferenceScreen>

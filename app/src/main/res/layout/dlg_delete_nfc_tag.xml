@@ -37,7 +37,7 @@
 		android:id="@+id/delete_nfc_tag"
 		android:layout_width="match_parent"
 		android:layout_height="@dimen/touch"
-		android:backgroundTint="@color/orange"
+		android:backgroundTint="@color/accent"
 		android:textColor="@color/white"
 		android:text="@string/action_alarm_delete"
 		/>

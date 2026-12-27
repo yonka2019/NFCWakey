@@ -9,7 +9,7 @@
 	android:layout_marginHorizontal="@dimen/card_margin_horizontal"
 	android:layout_marginVertical="@dimen/card_margin_vertical"
 	app:contentPaddingLeft="@dimen/card_padding"
-	app:contentPaddingRight="@dimen/normal"
+	app:contentPaddingRight="@dimen/nudge"
 	app:cardBackgroundColor="?attr/colorCard"
 	app:cardCornerRadius="@dimen/radius_card"
 	app:cardElevation="@dimen/zero"
@@ -20,279 +20,203 @@
 		android:layout_height="wrap_content"
 		android:orientation="vertical">
 
-		<!-- Collapsed alarm -->
+		<!-- Header. Always visible -->
 		<LinearLayout
 			android:id="@+id/nac_collapsed_alarm"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:paddingTop="@dimen/small"
+			android:paddingTop="@dimen/tiny"
+			android:paddingBottom="@dimen/tiny"
 			android:gravity="center_vertical"
 			android:orientation="horizontal">
 
-			<!-- Time -->
+			<!-- Time and summary -->
 			<LinearLayout
-				android:id="@+id/nac_time_parent"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:paddingStart="@dimen/zero"
-				android:paddingEnd="@dimen/large"
-				android:baselineAligned="true"
-				android:orientation="horizontal">
-
-				<TextView
-					style="@style/Widget.TextView.Digits"
-					android:id="@+id/nac_time"
-					android:layout_width="wrap_content"
-					android:layout_height="wrap_content"
-					android:textSize="@dimen/tsz_time"
-					/>
-
-				<TextView
-					style="@style/Widget.TextView.Primary"
-					android:id="@+id/nac_meridian"
-					android:layout_width="wrap_content"
-					android:layout_height="wrap_content"
-					android:layout_marginStart="@dimen/nudge"
-					android:fontFamily="sans-serif-medium"
-					android:textSize="@dimen/tsz_normal"
-					/>
-			</LinearLayout> <!-- Time -->
-
-			<Space
 				android:layout_width="0dp"
-				android:layout_height="0dp"
+				android:layout_height="wrap_content"
 				android:layout_weight="1"
+				android:orientation="vertical">
+
+				<!-- Time -->
+				<LinearLayout
+					android:id="@+id/nac_time_parent"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:paddingStart="@dimen/zero"
+					android:paddingEnd="@dimen/tiny"
+					android:baselineAligned="true"
+					android:orientation="horizontal">
+
+					<TextView
+						style="@style/Widget.TextView.Digits"
+						android:id="@+id/nac_time"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:maxLines="1"
+						android:textSize="@dimen/tsz_time"
+						/>
+
+					<TextView
+						style="@style/Widget.TextView.Primary"
+						android:id="@+id/nac_meridian"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_marginStart="@dimen/nudge"
+						android:maxLines="1"
+						android:textSize="@dimen/tsz_normal"
+						/>
+				</LinearLayout> <!-- Time -->
+
+				<!-- Summary -->
+				<LinearLayout
+					android:id="@+id/nac_summary"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:minHeight="@dimen/isz_normal"
+					android:gravity="center_vertical"
+					android:orientation="horizontal">
+
+					<!-- Days -->
+					<TextView
+						style="@style/Widget.TextView.Summary"
+						android:id="@+id/nac_summary_days"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_marginEnd="@dimen/nudge"
+						android:ellipsize="end"
+						android:focusable="false"
+						android:maxLines="1"
+						android:singleLine="true"
+						android:text=""
+						/>
+
+					<!-- Name -->
+					<TextView
+						style="@style/Widget.TextView.Summary"
+						android:id="@+id/nac_summary_name"
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:layout_weight="1"
+						android:minWidth="0dp"
+						android:ellipsize="end"
+						android:focusable="false"
+						android:maxLines="1"
+						android:singleLine="true"
+						android:text=""
+						/>
+				</LinearLayout> <!-- Summary -->
+			</LinearLayout> <!-- Time and summary -->
+
+			<!-- Skip next alarm -->
+			<ImageView
+				android:id="@+id/nac_skip_next_alarm"
+				android:contentDescription="@string/cd_skip_next_alarm"
+				android:layout_width="@dimen/isz_small"
+				android:layout_height="@dimen/isz_small"
+				android:layout_marginStart="@dimen/nudge"
+				android:layout_marginEnd="@dimen/nudge"
+				android:src="@drawable/cancel"
+				android:visibility="gone"
+				app:tint="@color/red"
+				/>
+
+			<!-- Delete alarm after dismissed -->
+			<ImageView
+				android:id="@+id/nac_delete_alarm_after_dismissed"
+				android:contentDescription="@string/cd_delete_alarm_after_dismissed"
+				android:layout_width="@dimen/isz_xsmall"
+				android:layout_height="@dimen/isz_xsmall"
+				android:layout_marginStart="@dimen/nudge"
+				android:layout_marginEnd="@dimen/nudge"
+				android:textSize="@dimen/tsz_small"
+				android:textStyle="italic"
+				android:src="@drawable/auto_delete"
+				android:visibility="gone"
+				app:tint="@color/red"
+				/>
+
+			<!-- Sinric Pro on/off. Hidden when the Sinric Pro keys are not set -->
+			<com.google.android.material.button.MaterialButton
+				style="@style/Widget.Button.Icon"
+				android:id="@+id/nac_sinric"
+				android:contentDescription="@string/cd_sinric_toggle"
+				android:layout_width="@dimen/touch"
+				android:layout_height="@dimen/touch"
+				android:checkable="true"
+				android:visibility="gone"
+				app:icon="@drawable/sinric"
+				app:iconSize="@dimen/isz_normal"
 				/>
 
 			<!-- Enable/disable switch -->
-			<androidx.appcompat.widget.SwitchCompat
+			<com.google.android.material.materialswitch.MaterialSwitch
 				android:id="@+id/nac_switch"
 				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:paddingTop="@dimen/normal"
-				android:paddingBottom="@dimen/normal"
-				android:paddingEnd="@dimen/nudge"
-				app:switchMinWidth="@dimen/isz_attention"
+				android:layout_height="@dimen/touch"
 				/>
-		</LinearLayout> <!-- Collapsed alarm -->
 
-		<!-- Summary -->
+			<!-- Expand button -->
+			<com.google.android.material.button.MaterialButton
+				style="@style/Widget.Button.Icon"
+				android:id="@+id/nac_expand"
+				android:contentDescription="@string/cd_expand_alarm"
+				android:layout_width="@dimen/touch"
+				android:layout_height="@dimen/touch"
+				app:icon="@drawable/expand"
+				app:iconSize="@dimen/isz_normal"
+				app:iconTint="@color/white_dull"
+				/>
+		</LinearLayout> <!-- Header -->
+
+		<!-- Extra info beneath the header -->
 		<LinearLayout
-			android:id="@+id/nac_summary"
+			android:id="@+id/nac_extra_below_summary"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:paddingBottom="@dimen/small"
-			android:orientation="vertical">
+			android:paddingBottom="@dimen/tiny"
+			android:orientation="horizontal"
+			android:gravity="center_vertical"
+			android:visibility="gone">
 
-			<!-- Day and name -->
-			<LinearLayout
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-				android:gravity="center_vertical"
-				android:orientation="horizontal">
+			<!-- Dismiss snoozed alarm -->
+			<com.google.android.material.button.MaterialButton
+				style="@style/My.Alarm.OptionButtons"
+				android:id="@+id/nac_dismiss"
+				android:layout_width="wrap_content"
+				android:layout_height="@dimen/touch"
+				android:paddingStart="@dimen/normal"
+				android:paddingEnd="@dimen/medium"
+				android:text="@string/action_alarm_dismiss"
+				android:visibility="visible"
+				app:iconPadding="@dimen/tiny"
+				app:iconSize="@dimen/isz_small"
+				app:icon="@drawable/dismiss"
+				/>
 
-				<!-- Skip next alarm -->
-				<ImageView
-					android:id="@+id/nac_skip_next_alarm"
-					android:contentDescription="@string/cd_skip_next_alarm"
-					android:layout_width="@dimen/isz_small"
-					android:layout_height="@dimen/isz_small"
-					android:layout_marginStart="@dimen/nudge"
-					android:layout_marginEnd="@dimen/nudge"
-					android:src="@drawable/cancel"
-					android:visibility="gone"
-					app:tint="@color/red"
-					/>
-
-				<!-- Delete alarm after dismissed -->
-				<ImageView
-					android:id="@+id/nac_delete_alarm_after_dismissed"
-					android:contentDescription="@string/cd_delete_alarm_after_dismissed"
-					android:layout_width="@dimen/isz_xsmall"
-					android:layout_height="@dimen/isz_xsmall"
-					android:layout_marginStart="@dimen/nudge"
-					android:layout_marginEnd="@dimen/nudge"
-					android:textSize="@dimen/tsz_small"
-					android:textStyle="italic"
-					android:src="@drawable/auto_delete"
-					android:visibility="gone"
-					app:tint="@color/red"
-					/>
-
-				<LinearLayout
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:layout_weight="1"
-					android:orientation="horizontal">
-
-				<!-- Days -->
-				<TextView
-					style="@style/Widget.TextView.Summary"
-					android:id="@+id/nac_summary_days"
-					android:layout_width="wrap_content"
-					android:layout_height="wrap_content"
-					android:layout_marginStart="@dimen/zero"
-					android:layout_marginEnd="@dimen/tiny"
-					android:ellipsize="end"
-					android:focusable="false"
-					android:maxLines="1"
-					android:singleLine="true"
-					android:textColor="?attr/colorAccent"
-					android:text=""
-					/>
-
-				<!-- Name -->
-				<TextView
-					style="@style/Widget.TextView.Summary"
-					android:id="@+id/nac_summary_name"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:layout_weight="1"
-					android:minWidth="0dp"
-					android:ellipsize="end"
-					android:focusable="false"
-					android:maxLines="1"
-					android:singleLine="true"
-					android:textColor="@color/white_dull"
-					android:text=""
-					/>
-
-					<!--
-						android:focusable="true"
-						android:focusableInTouchMode="true"
-						android:singleLine="true"
-						android:scrollHorizontally="true"
-						android:ellipsize="marquee"
-						android:marqueeRepeatLimit ="marquee_forever"
-						android:ellipsize="end"
-						android:focusable="false"
-					-->
-				</LinearLayout>
-
-				<!-- Sinric Pro on/off. Hidden when the Sinric Pro keys are not set -->
-				<com.google.android.material.button.MaterialButton
-					style="@style/Widget.Button.Icon"
-					android:id="@+id/nac_sinric"
-					android:contentDescription="@string/cd_sinric_toggle"
-					android:layout_width="@dimen/touch"
-					android:layout_height="@dimen/isz_large"
-					android:checkable="true"
-					android:visibility="gone"
-					app:icon="@drawable/sinric"
-					app:iconSize="@dimen/isz_small"
-					app:iconTint="@color/card_sinric_button"
-					/>
-
-				<!-- Expand button -->
-				<com.google.android.material.button.MaterialButton
-					style="@style/Widget.Button.Icon"
-					android:id="@+id/nac_expand"
-					android:contentDescription="@string/cd_expand_alarm"
-					android:layout_width="@dimen/touch"
-					android:layout_height="@dimen/isz_large"
-					app:icon="@drawable/expand"
-					/>
-			</LinearLayout> <!-- Day and name -->
-
-			<!-- Extra info beneath summary -->
-			<LinearLayout
-				android:id="@+id/nac_extra_below_summary"
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-				android:orientation="horizontal"
-				android:gravity="center_vertical"
-				android:visibility="gone">
-
-				<!-- Dismiss snoozed alarm -->
-				<com.google.android.material.button.MaterialButton
-					style="@style/Widget.Button.Text.Row"
-					android:id="@+id/nac_dismiss"
-					android:layout_width="wrap_content"
-					android:layout_height="wrap_content"
-					android:minWidth="@dimen/zero"
-					android:minHeight="@dimen/zero"
-					android:layout_marginStart="@dimen/nudge"
-					android:alpha="0.8"
-					android:textSize="@dimen/tsz_small"
-					android:text="@string/action_alarm_dismiss"
-					android:visibility="visible"
-					app:iconSize="@dimen/isz_small"
-					app:icon="@drawable/dismiss"
-					/>
-
-				<!-- Dismiss early -->
-				<com.google.android.material.button.MaterialButton
-					style="@style/Widget.Button.Text.Row"
-					android:id="@+id/nac_dismiss_early"
-					android:layout_width="wrap_content"
-					android:layout_height="wrap_content"
-					android:minWidth="@dimen/zero"
-					android:minHeight="@dimen/zero"
-					android:layout_marginStart="@dimen/nudge"
-					android:alpha="0.8"
-					android:textSize="@dimen/tsz_small"
-					android:text="@string/action_alarm_dismiss_early"
-					android:visibility="gone"
-					app:iconSize="@dimen/isz_small"
-					app:icon="@drawable/dismiss"
-					/>
-
-				<Space
-					android:layout_width="0dp"
-					android:layout_height="0dp"
-					android:layout_weight="1"
-					/>
-
-				<com.google.android.material.button.MaterialButton
-					style="@style/Widget.Button.Icon"
-					android:id="@+id/nac_expand_other"
-					android:contentDescription="@string/cd_expand_alarm"
-					android:layout_width="@dimen/touch"
-					android:layout_height="@dimen/isz_large"
-					app:icon="@drawable/expand"
-					/>
-			</LinearLayout> <!-- Extra info -->
-		</LinearLayout> <!-- Summary -->
+			<!-- Dismiss early -->
+			<com.google.android.material.button.MaterialButton
+				style="@style/My.Alarm.OptionButtons"
+				android:id="@+id/nac_dismiss_early"
+				android:layout_width="wrap_content"
+				android:layout_height="@dimen/touch"
+				android:paddingStart="@dimen/normal"
+				android:paddingEnd="@dimen/medium"
+				android:text="@string/action_alarm_dismiss_early"
+				android:visibility="gone"
+				app:iconPadding="@dimen/tiny"
+				app:iconSize="@dimen/isz_small"
+				app:icon="@drawable/dismiss"
+				/>
+		</LinearLayout> <!-- Extra info -->
 
 		<!-- Expanded alarm -->
 		<LinearLayout
 			android:id="@+id/nac_expanded_alarm"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
+			android:paddingEnd="@dimen/tiny"
 			android:orientation="vertical"
 			android:visibility="gone">
-
-			<!-- Header divider -->
-			<LinearLayout
-				android:id="@+id/nac_divider_header"
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-				android:paddingTop="@dimen/tiny"
-				android:paddingBottom="@dimen/tiny"
-				android:gravity="center"
-				android:visibility="gone"
-				android:orientation="horizontal">
-
-				<View
-					android:layout_width="@dimen/nudge"
-					android:layout_height="@dimen/nudge"
-					android:background="@drawable/color_selector"
-					/>
-
-				<View
-					android:layout_width="@dimen/tiny"
-					android:layout_height="@dimen/tiny"
-					android:layout_marginStart="@dimen/tiny"
-					android:layout_marginEnd="@dimen/tiny"
-					android:background="@drawable/color_selector"
-					/>
-
-				<View
-					android:layout_width="@dimen/nudge"
-					android:layout_height="@dimen/nudge"
-					android:background="@drawable/color_selector"
-					/>
-			</LinearLayout> <!-- Header divider -->
 
 			<!-- Days -->
 			<LinearLayout
@@ -310,17 +234,19 @@
 			<LinearLayout
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
-				android:paddingTop="@dimen/tiny"
+				android:paddingTop="@dimen/small"
 				android:paddingBottom="@dimen/tiny"
-				android:gravity="center"
+				android:divider="@drawable/space_8"
+				android:showDividers="middle"
 				android:orientation="horizontal">
 
 				<!-- Repeat -->
 				<com.google.android.material.button.MaterialButton
 					style="@style/My.Alarm.ToggleButtons"
 					android:id="@+id/nac_repeat"
-					android:layout_width="wrap_content"
-					android:layout_height="wrap_content"
+					android:contentDescription="@string/title_alarm_repeat"
+					android:layout_width="0dp"
+					android:layout_height="@dimen/tile_height"
 					android:layout_weight="1"
 					android:text="@string/title_alarm_repeat"
 					app:icon="@drawable/repeat"
@@ -330,8 +256,9 @@
 				<com.google.android.material.button.MaterialButton
 					style="@style/My.Alarm.ToggleButtons"
 					android:id="@+id/nac_vibrate"
-					android:layout_width="wrap_content"
-					android:layout_height="wrap_content"
+					android:contentDescription="@string/title_alarm_vibrate"
+					android:layout_width="0dp"
+					android:layout_height="@dimen/tile_height"
 					android:layout_weight="1"
 					android:text="@string/title_alarm_vibrate"
 					app:icon="@drawable/vibrate"
@@ -341,8 +268,9 @@
 				<com.google.android.material.button.MaterialButton
 					style="@style/My.Alarm.ToggleButtons"
 					android:id="@+id/nac_nfc"
-					android:layout_width="wrap_content"
-					android:layout_height="wrap_content"
+					android:contentDescription="@string/title_alarm_nfc"
+					android:layout_width="0dp"
+					android:layout_height="@dimen/tile_height"
 					android:layout_weight="1"
 					android:text="@string/title_alarm_nfc"
 					app:icon="@drawable/nfc_32"
@@ -352,8 +280,9 @@
 				<com.google.android.material.button.MaterialButton
 					style="@style/My.Alarm.ToggleButtons"
 					android:id="@+id/nac_flashlight"
-					android:layout_width="wrap_content"
-					android:layout_height="wrap_content"
+					android:contentDescription="@string/action_alarm_option_flashlight"
+					android:layout_width="0dp"
+					android:layout_height="@dimen/tile_height"
 					android:layout_weight="1"
 					android:text="@string/action_alarm_option_flashlight"
 					app:icon="@drawable/flashlight_on_32"
@@ -362,7 +291,7 @@
 
 			<!-- Media -->
 			<com.google.android.material.button.MaterialButton
-				style="@style/Widget.Button.Text.Row"
+				style="@style/My.Alarm.RowButtons"
 				android:id="@+id/nac_media"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
@@ -373,7 +302,7 @@
 			<!-- Volume -->
 			<LinearLayout
 				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
+				android:layout_height="@dimen/touch"
 				android:gravity="center_vertical"
 				android:orientation="horizontal">
 
@@ -383,6 +312,7 @@
 					android:layout_width="@dimen/isz_normal"
 					android:layout_height="@dimen/isz_normal"
 					android:src="@drawable/volume_high"
+					app:tint="@color/white_dull"
 					/>
 
 				<SeekBar
@@ -403,7 +333,7 @@
 
 			<!-- Name -->
 			<com.google.android.material.button.MaterialButton
-				style="@style/Widget.Button.Text.Row"
+				style="@style/My.Alarm.RowButtons"
 				android:id="@+id/nac_name"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
@@ -411,59 +341,31 @@
 				app:icon="@drawable/label"
 				/>
 
-			<!-- Options divider -->
-			<LinearLayout
+			<!-- Options title -->
+			<TextView
+				style="@style/Widget.TextView.Secondary"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
-				android:gravity="center_vertical">
-
-					<!-- Divider -->
-					<View
-						android:id="@+id/nac_options_divider"
-						android:layout_width="0dp"
-						android:layout_height="@dimen/line"
-						android:layout_weight="1"
-						android:alpha="0.35"
-						android:background="?attr/colorAccent"
-						/>
-
-					<!-- Title -->
-					<TextView
-						android:layout_width="wrap_content"
-						android:layout_height="wrap_content"
-						android:layout_marginHorizontal="@dimen/tiny"
-						android:fontFamily="sans-serif-medium"
-						android:textColor="@color/white_dull"
-						android:textSize="@dimen/tsz_caption"
-						android:text="@string/title_options"
-						/>
-
-					<!-- Divider -->
-					<View
-						android:id="@+id/nac_options_divider2"
-						android:layout_width="0dp"
-						android:layout_height="@dimen/line"
-						android:layout_weight="1"
-						android:alpha="0.35"
-						android:background="?attr/colorAccent"
-						/>
-			</LinearLayout>
+				android:layout_marginTop="@dimen/nudge"
+				android:text="@string/title_options"
+				/>
 
 			<!-- Options -->
 			<LinearLayout
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
 				android:paddingTop="@dimen/tiny"
-				android:paddingBottom="@dimen/tiny"
-				android:gravity="center_horizontal"
+				android:divider="@drawable/space_8"
+				android:showDividers="middle"
 				android:orientation="horizontal">
 
 				<!-- Dismiss -->
 				<com.google.android.material.button.MaterialButton
 					style="@style/My.Alarm.OptionButtons"
 					android:id="@+id/nac_dismiss_options"
-					android:layout_width="wrap_content"
-					android:layout_height="wrap_content"
+					android:contentDescription="@string/action_alarm_dismiss"
+					android:layout_width="0dp"
+					android:layout_height="@dimen/pill_height"
 					android:layout_weight="1"
 					android:text="@string/action_alarm_dismiss"
 					app:icon="@drawable/dismiss"
@@ -473,8 +375,9 @@
 				<com.google.android.material.button.MaterialButton
 					style="@style/My.Alarm.OptionButtons"
 					android:id="@+id/nac_snooze_options"
-					android:layout_width="wrap_content"
-					android:layout_height="wrap_content"
+					android:contentDescription="@string/action_alarm_snooze"
+					android:layout_width="0dp"
+					android:layout_height="@dimen/pill_height"
 					android:layout_weight="1"
 					android:text="@string/action_alarm_snooze"
 					app:icon="@drawable/snooze"
@@ -483,15 +386,28 @@
 				<!-- More -->
 				<com.google.android.material.button.MaterialButton
 					style="@style/My.Alarm.OptionButtons"
-					android:contentDescription="@string/cd_alarm_options"
 					android:id="@+id/nac_alarm_options"
-					android:layout_width="wrap_content"
-					android:layout_height="wrap_content"
+					android:contentDescription="@string/cd_alarm_options"
+					android:layout_width="0dp"
+					android:layout_height="@dimen/pill_height"
 					android:layout_weight="1"
 					android:text="@string/title_settings"
 					app:icon="@drawable/settings"
 					/>
 			</LinearLayout> <!-- Options -->
+
+			<!-- Collapse button -->
+			<com.google.android.material.button.MaterialButton
+				style="@style/Widget.Button.Icon"
+				android:id="@+id/nac_collapse"
+				android:contentDescription="@string/cd_collapse_alarm"
+				android:layout_width="match_parent"
+				android:layout_height="@dimen/touch"
+				android:layout_marginBottom="@dimen/nudge"
+				app:icon="@drawable/collapse"
+				app:iconSize="@dimen/isz_normal"
+				app:iconTint="@color/white_dull"
+				/>
 		</LinearLayout> <!-- Expanded alarm -->
 
 	</LinearLayout> <!-- Content -->

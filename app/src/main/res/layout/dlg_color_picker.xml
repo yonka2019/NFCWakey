@@ -10,7 +10,7 @@
 	android:clipChildren="false">
 
 	<!-- Color picker -->
-	<com.nfcalarmclock.view.colorpicker.NacColorPicker
+	<com.sudox.nfcwakey.view.colorpicker.NacColorPicker
 		android:id="@+id/color_picker"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"

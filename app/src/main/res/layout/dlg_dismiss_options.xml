@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.nfcalarmclock.view.alarmoptionlayout.NacAlarmOptionLayout
+<com.sudox.nfcwakey.view.alarmoptionlayout.NacAlarmOptionLayout
 	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
 	android:layout_width="match_parent"
-	android:layout_height="wrap_content">
+	android:layout_height="wrap_content"
+	app:sheetTitle="@string/action_alarm_dismiss">
 
 	<!-- Auto dismiss title, description, and switch -->
 	<RelativeLayout
@@ -32,9 +34,9 @@
 			/>
 
 		<!-- Switch -->
-		<androidx.appcompat.widget.SwitchCompat
+		<com.google.android.material.materialswitch.MaterialSwitch
 			android:id="@+id/auto_dismiss_switch"
-			android:layout_width="@dimen/touch"
+			android:layout_width="wrap_content"
 			android:layout_height="@dimen/touch"
 			android:layout_alignParentEnd="true"
 			android:layout_centerVertical="true"
@@ -118,9 +120,9 @@
 			/>
 
 		<!-- Switch -->
-		<androidx.appcompat.widget.SwitchCompat
+		<com.google.android.material.materialswitch.MaterialSwitch
 			android:id="@+id/dismiss_early_switch"
-			android:layout_width="@dimen/touch"
+			android:layout_width="wrap_content"
 			android:layout_height="@dimen/touch"
 			android:layout_alignParentEnd="true"
 			android:layout_centerVertical="true"
@@ -177,9 +179,9 @@
 			/>
 
 		<!-- Switch -->
-		<androidx.appcompat.widget.SwitchCompat
+		<com.google.android.material.materialswitch.MaterialSwitch
 			android:id="@+id/dismiss_early_notification_switch"
-			android:layout_width="@dimen/touch"
+			android:layout_width="wrap_content"
 			android:layout_height="@dimen/touch"
 			android:layout_alignParentEnd="true"
 			android:layout_centerVertical="true"
@@ -225,9 +227,9 @@
 			/>
 
 		<!-- Switch -->
-		<androidx.appcompat.widget.SwitchCompat
+		<com.google.android.material.materialswitch.MaterialSwitch
 			android:id="@+id/delete_after_dismissed_switch"
-			android:layout_width="@dimen/touch"
+			android:layout_width="wrap_content"
 			android:layout_height="@dimen/touch"
 			android:layout_alignParentEnd="true"
 			android:layout_centerVertical="true"
@@ -272,9 +274,9 @@
 			/>
 
 		<!-- Switch -->
-		<androidx.appcompat.widget.SwitchCompat
+		<com.google.android.material.materialswitch.MaterialSwitch
 			android:id="@+id/volume_dismiss_switch"
-			android:layout_width="@dimen/touch"
+			android:layout_width="wrap_content"
 			android:layout_height="@dimen/touch"
 			android:layout_alignParentEnd="true"
 			android:layout_centerVertical="true"
@@ -285,4 +287,4 @@
 	<!-- Separator -->
 	<Space style="@style/Widget.AlarmOptionDialog.Separator" />
 
-</com.nfcalarmclock.view.alarmoptionlayout.NacAlarmOptionLayout>
+</com.sudox.nfcwakey.view.alarmoptionlayout.NacAlarmOptionLayout>

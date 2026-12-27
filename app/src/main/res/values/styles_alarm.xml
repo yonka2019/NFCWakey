@@ -3,178 +3,138 @@
 
 	<!-- Days -->
 	<style name="My.Alarm.Days" parent="">
-		<item name="android:layout_marginTop">@dimen/nudge</item>
-		<item name="android:layout_marginBottom">@dimen/nudge</item>
-		<item name="android:layout_marginStart">@dimen/small</item>
-		<item name="android:layout_marginEnd">@dimen/small</item>
+		<item name="android:layout_marginTop">@dimen/tiny</item>
 	</style>
 
 	<!-- Toggle buttons -->
-	<style name="My.Alarm.ToggleButtons" parent="Widget.Button.Icon">
+	<style name="My.Alarm.ToggleButtons" parent="Widget.Material3.Button.UnelevatedButton">
 		<item name="android:checkable">true</item>
-		<item name="android:scrollbars">none</item>
-		<item name="android:textColor">@color/white_dull</item>
-		<item name="android:textSize">@dimen/tsz_label</item>
-		<item name="backgroundTint">@android:color/transparent</item>
+		<item name="android:insetTop">@dimen/zero</item>
+		<item name="android:insetBottom">@dimen/zero</item>
+		<item name="android:paddingStart">@dimen/twoline</item>
+		<item name="android:paddingEnd">@dimen/twoline</item>
+		<item name="android:paddingTop">@dimen/zero</item>
+		<item name="android:paddingBottom">@dimen/zero</item>
+		<item name="android:minWidth">@dimen/zero</item>
+		<item name="android:fontFamily">sans-serif</item>
+		<item name="android:letterSpacing">0</item>
+		<item name="android:maxLines">1</item>
+		<item name="android:ellipsize">end</item>
+		<item name="android:textSize">@dimen/tsz_caption</item>
+		<item name="cornerRadius">@dimen/radius_tile</item>
 		<item name="iconGravity">textTop</item>
 		<item name="iconPadding">@dimen/nudge</item>
-		<item name="iconSize">@dimen/isz_large</item>
-		<item name="iconTint">@color/card_toggle_button</item>
+		<item name="iconSize">@dimen/isz_normal</item>
 	</style>
 
 	<!-- Option buttons -->
-	<style name="My.Alarm.OptionButtons" parent="Widget.Button.Icon">
-		<item name="android:scrollbars">none</item>
-		<item name="android:textColor">@color/white_dull</item>
-		<item name="android:textSize">@dimen/tsz_label</item>
-		<item name="iconGravity">textTop</item>
-		<item name="iconPadding">@dimen/nudge</item>
+	<style name="My.Alarm.OptionButtons" parent="Widget.Material3.Button.UnelevatedButton">
+		<item name="android:insetTop">@dimen/zero</item>
+		<item name="android:insetBottom">@dimen/zero</item>
+		<item name="android:paddingStart">@dimen/tiny</item>
+		<item name="android:paddingEnd">@dimen/tiny</item>
+		<item name="android:minWidth">@dimen/zero</item>
+		<item name="android:letterSpacing">0</item>
+		<item name="android:maxLines">1</item>
+		<item name="android:ellipsize">end</item>
+		<item name="android:textColor">@color/white</item>
+		<item name="android:textSize">@dimen/tsz_small</item>
+		<item name="backgroundTint">@color/gray_light</item>
+		<item name="cornerRadius">@dimen/radius_pill</item>
+		<item name="iconGravity">textStart</item>
+		<item name="iconPadding">@dimen/zero</item>
 		<item name="iconSize">@dimen/isz_normal</item>
 		<item name="iconTint">@color/white</item>
 	</style>
 
-	<!-- Parent container -->
-	<style name="My.Alarm.Active.Parent" parent="">
-		<item name="android:padding">@dimen/xxlarge</item>
-		<item name="android:background">@color/black</item>
-		<item name="android:clipChildren">false</item>
-		<item name="android:clipToPadding">false</item>
-	</style>
-
-	<!-- Time -->
-	<style name="My.Alarm.Active.Time" parent="">
-		<item name="android:fontFamily">sans-serif-light</item>
-		<item name="android:fontFeatureSettings">tnum</item>
-		<item name="android:letterSpacing">-0.02</item>
+	<!-- Media and name rows -->
+	<style name="My.Alarm.RowButtons" parent="Widget.Button.Text.Row">
+		<item name="android:minHeight">@dimen/row_height</item>
 		<item name="android:textColor">@color/white</item>
-		<item name="android:textSize">@dimen/tsz_widget</item>
-	</style>
-
-	<!-- Meridian -->
-	<style name="My.Alarm.Active.Meridian" parent="">
-		<item name="android:layout_marginStart">@dimen/nudge</item>
-		<item name="android:fontFamily">sans-serif-medium</item>
-		<item name="android:textColor">@color/white_dull</item>
-		<item name="android:textSize">@dimen/tsz_large</item>
-	</style>
-
-	<!-- Date -->
-	<style name="My.Alarm.Active.Date" parent="">
-		<item name="android:layout_marginTop">@dimen/nudge</item>
-		<item name="android:textColor">@color/white_dull</item>
 		<item name="android:textSize">@dimen/tsz_normal</item>
+		<item name="iconPadding">@dimen/normal</item>
+		<item name="iconSize">@dimen/isz_normal</item>
+		<item name="iconTint">@color/white_dull</item>
 	</style>
 
-	<!-- Name -->
-	<style name="My.Alarm.Active.Name" parent="">
-		<item name="android:layout_marginTop">@dimen/small</item>
+	<!-- Ringing alarm: texts -->
+	<style name="My.Alarm.Active.Date" parent="">
+		<item name="android:gravity">center_horizontal</item>
+		<item name="android:textColor">@color/white</item>
+		<item name="android:textSize">@dimen/tsz_medium</item>
+	</style>
+
+	<style name="My.Alarm.Active.Time" parent="Widget.TextView.Digits">
+		<item name="android:textSize">@dimen/tsz_ringing_time</item>
+	</style>
+
+	<style name="My.Alarm.Active.Meridian" parent="">
+		<item name="android:layout_marginStart">@dimen/tiny</item>
+		<item name="android:textColor">@color/white</item>
+		<item name="android:textSize">@dimen/tsz_xlarge</item>
+	</style>
+
+	<style name="My.Alarm.Active.Marquee" parent="">
 		<item name="android:ellipsize">marquee</item>
 		<item name="android:marqueeRepeatLimit">marquee_forever</item>
 		<item name="android:scrollHorizontally">true</item>
 		<item name="android:singleLine">true</item>
-		<item name="android:fontFamily">sans-serif-medium</item>
+	</style>
+
+	<style name="My.Alarm.Active.Name" parent="My.Alarm.Active.Marquee">
+		<item name="android:gravity">center_horizontal</item>
 		<item name="android:textColor">@color/white</item>
-		<item name="android:textSize">@dimen/tsz_xxlarge</item>
+		<item name="android:textSize">@dimen/tsz_xlarge</item>
 	</style>
 
-	<!-- Scan NFC -->
-	<style name="My.Alarm.Active.ScanNfc.Icon" parent="">
-		<item name="android:layout_width">@dimen/isz_focus</item>
-		<item name="android:layout_height">@dimen/isz_focus</item>
-		<item name="android:layout_marginStart">@dimen/nudge</item>
-	</style>
-
-	<style name="My.Alarm.Active.ScanNfc.Text" parent="">
-		<item name="android:layout_marginTop">@dimen/small</item>
-		<item name="android:ellipsize">end</item>
-		<item name="android:maxLines">2</item>
-		<item name="android:textAlignment">center</item>
+	<style name="My.Alarm.Active.Streak" parent="">
+		<item name="android:background">@drawable/streak_background</item>
+		<item name="android:drawableStart">@drawable/flame</item>
+		<item name="android:drawablePadding">@dimen/tiny</item>
+		<item name="android:gravity">center_vertical</item>
+		<item name="android:minHeight">40dp</item>
+		<item name="android:paddingStart">14dp</item>
+		<item name="android:paddingEnd">18dp</item>
 		<item name="android:fontFamily">sans-serif-medium</item>
-		<item name="android:textColor">@color/white</item>
-		<item name="android:textSize">@dimen/tsz_large</item>
-	</style>
-
-	<!-- Slider instructions -->
-	<style name="My.Alarm.Active.SliderInstructions" parent="">
 		<item name="android:textColor">@color/white</item>
 		<item name="android:textSize">@dimen/tsz_normal</item>
 	</style>
 
-	<!-- Number of snoozes left -->
-	<style name="My.Alarm.Active.NumberOfSnoozesLeft" parent="">
-		<item name="android:layout_marginBottom">@dimen/nudge</item>
+	<style name="My.Alarm.Active.ScanNfc" parent="">
+		<item name="android:ellipsize">end</item>
+		<item name="android:gravity">center_horizontal</item>
+		<item name="android:maxLines">2</item>
+		<item name="android:shadowColor">#993C1432</item>
+		<item name="android:shadowDy">1</item>
+		<item name="android:shadowRadius">10</item>
 		<item name="android:textColor">@color/white</item>
+	</style>
+
+	<style name="My.Alarm.Active.Hint" parent="">
+		<item name="android:gravity">center_horizontal</item>
+		<item name="android:textColor">@color/white_dull</item>
+		<item name="android:textSize">15sp</item>
+	</style>
+
+	<style name="My.Alarm.Active.Caption" parent="">
+		<item name="android:textColor">@color/white_dull</item>
 		<item name="android:textSize">@dimen/tsz_caption</item>
 	</style>
 
-	<!-- Snooze/dismiss row -->
-	<style name="My.Alarm.Active.SnoozeDismissRow" parent="">
-		<item name="android:layout_width">match_parent</item>
-		<item name="android:layout_height">@dimen/action_row_height</item>
-		<item name="android:layout_marginBottom">@dimen/xxxlarge</item>
-		<item name="android:layout_marginStart">@dimen/large</item>
-		<item name="android:layout_marginEnd">@dimen/large</item>
-		<item name="android:clipChildren">false</item>
-		<item name="android:clipToPadding">false</item>
-	</style>
-
+	<!-- Ringing alarm: buttons -->
 	<style name="My.Alarm.Active.SnoozeDismissButton" parent="">
-		<item name="android:layout_width">@dimen/isz_action_button</item>
-		<item name="android:layout_height">@dimen/isz_action_button</item>
+		<item name="android:layout_width">@dimen/ringing_button</item>
+		<item name="android:layout_height">@dimen/ringing_button</item>
 		<item name="android:background">@drawable/round_action_button</item>
 	</style>
 
-	<!-- Slider arrow -->
-	<style name="My.Alarm.Active.SliderArrow" parent="">
-		<item name="android:layout_width">@dimen/isz_large</item>
-		<item name="android:layout_height">@dimen/isz_large</item>
-		<item name="android:layout_marginStart">@dimen/small</item>
-		<item name="android:layout_marginEnd">@dimen/small</item>
-	</style>
-
-	<style name="My.Alarm.Active.SliderArrow.Left" parent="My.Alarm.Active.SliderArrow">
-		<item name="android:layout_marginEnd">@dimen/medium</item>
-	</style>
-
-	<style name="My.Alarm.Active.SliderArrow.Right" parent="My.Alarm.Active.SliderArrow">
-		<item name="android:layout_marginStart">@dimen/medium</item>
-	</style>
-
-	<!-- Music and warning -->
-	<style name="My.Alarm.Active.MusicAndWarning.Container" parent="">
-		<item name="android:layout_marginStart">@dimen/normal</item>
-		<item name="android:layout_marginEnd">@dimen/normal</item>
-	</style>
-
-	<style name="My.Alarm.Active.MusicAndWarning.Dummy" parent="">
-		<item name="android:textColor">@color/white</item>
-		<item name="android:textSize">@dimen/tsz_caption</item>
-	</style>
-
-	<style name="My.Alarm.Active.MusicAndWarning.MusicTitle" parent="">
-		<item name="android:layout_marginStart">@dimen/nudge</item>
-		<item name="android:layout_marginEnd">@dimen/nudge</item>
-		<item name="android:ellipsize">marquee</item>
-		<item name="android:marqueeRepeatLimit">marquee_forever</item>
-		<item name="android:singleLine">true</item>
-		<item name="android:fontFamily">sans-serif-medium</item>
-		<item name="android:textColor">@color/white</item>
-		<item name="android:textSize">@dimen/tsz_normal</item>
-	</style>
-
-	<style name="My.Alarm.Active.MusicAndWarning.MusicArtist" parent="">
-		<item name="android:ellipsize">marquee</item>
-		<item name="android:marqueeRepeatLimit">marquee_forever</item>
-		<item name="android:singleLine">true</item>
-		<item name="android:textColor">@color/white_dull</item>
-		<item name="android:textSize">@dimen/tsz_caption</item>
-	</style>
-
-	<style name="My.Alarm.Active.MusicAndWarning.Warning" parent="">
-		<item name="android:layout_marginTop">@dimen/nudge</item>
-		<item name="android:layout_marginStart">@dimen/small</item>
-		<item name="android:textColor">@color/white_dull</item>
-		<item name="android:textSize">@dimen/tsz_caption</item>
+	<style name="My.Alarm.Active.WideButton" parent="Widget.Material3.Button">
+		<item name="android:layout_height">72dp</item>
+		<item name="android:layout_marginStart">@dimen/large</item>
+		<item name="android:layout_marginEnd">@dimen/large</item>
+		<item name="android:insetTop">@dimen/nudge</item>
+		<item name="android:insetBottom">@dimen/nudge</item>
+		<item name="android:textSize">@dimen/tsz_medium</item>
 	</style>
 
 </resources>

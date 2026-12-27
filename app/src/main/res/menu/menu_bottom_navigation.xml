@@ -5,31 +5,31 @@
 	<item
 		android:id="@+id/bottom_navigation_alarm"
 		android:enabled="true"
-		android:icon="@drawable/alarm"
+		android:icon="@drawable/nav_alarms"
 		android:title="@string/word_alarms"
-		/>
-
-	<!-- Timer -->
-	<item
-		android:id="@+id/bottom_navigation_timer"
-		android:enabled="true"
-		android:icon="@drawable/hourglass_empty_32"
-		android:title="@string/word_timers"
 		/>
 
 	<!-- Sleep (Wakey) -->
 	<item
 		android:id="@+id/bottom_navigation_sleep"
 		android:enabled="true"
-		android:icon="@drawable/bedtime"
+		android:icon="@drawable/nav_sleep"
 		android:title="@string/word_sleep"
+		/>
+
+	<!-- Statistics -->
+	<item
+		android:id="@+id/bottom_navigation_statistics"
+		android:enabled="true"
+		android:icon="@drawable/nav_statistics"
+		android:title="@string/title_setting_statistics"
 		/>
 
 	<!-- Settings -->
 	<item
 		android:id="@+id/bottom_navigation_settings"
 		android:enabled="true"
-		android:icon="@drawable/settings"
+		android:icon="@drawable/nav_settings"
 		android:title="@string/title_settings"
 		/>
 

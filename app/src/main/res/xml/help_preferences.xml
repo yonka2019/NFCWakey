@@ -4,7 +4,7 @@
 	xmlns:app="http://schemas.android.com/apk/res-auto">
 
 	<!-- Debug -->
-	<com.nfcalarmclock.settings.preference.NacPreferenceCategory
+	<com.sudox.nfcwakey.settings.preference.NacPreferenceCategory
 		android:title="Debug">
 
 		<!-- Logs -->
@@ -18,7 +18,7 @@
 			/>
 
 		<!-- Write to log -->
-		<com.nfcalarmclock.settings.preference.NacSwitchPreference
+		<com.sudox.nfcwakey.settings.preference.NacSwitchPreference
 			android:key="@string/key_app_should_write_to_log"
 			android:title="@string/title_help_debug_mode"
 			android:icon="@drawable/bug_report_32"
@@ -38,10 +38,10 @@
 			app:allowDividerAbove="false"
 			app:allowDividerBelow="true"
 			/>
-	</com.nfcalarmclock.settings.preference.NacPreferenceCategory>
+	</com.sudox.nfcwakey.settings.preference.NacPreferenceCategory>
 
 	<!-- Email -->
-	<com.nfcalarmclock.settings.preference.NacPreferenceCategory
+	<com.sudox.nfcwakey.settings.preference.NacPreferenceCategory
 		android:title="@string/action_email">
 
 		<!-- Send regular email -->
@@ -53,5 +53,5 @@
 			app:allowDividerAbove="false"
 			app:allowDividerBelow="false"
 			/>
-	</com.nfcalarmclock.settings.preference.NacPreferenceCategory>
+	</com.sudox.nfcwakey.settings.preference.NacPreferenceCategory>
 </androidx.preference.PreferenceScreen>

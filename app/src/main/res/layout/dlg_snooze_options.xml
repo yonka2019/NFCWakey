@@ -1,277 +1,322 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.nfcalarmclock.view.alarmoptionlayout.NacAlarmOptionLayout
+<com.sudox.nfcwakey.view.alarmoptionlayout.NacAlarmOptionLayout
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	android:layout_width="match_parent"
-	android:layout_height="wrap_content">
+	android:layout_height="wrap_content"
+	app:sheetTitle="@string/action_alarm_snooze">
 
-	<!-- Auto snooze title, description, and switch -->
-	<RelativeLayout
-		android:id="@+id/auto_snooze_container"
+	<!-- Length of each snooze -->
+	<com.sudox.nfcwakey.alarm.options.snoozeoptions.NacSnoozeBarsView
+		android:id="@+id/snooze_bars"
+		android:layout_width="match_parent"
+		android:layout_height="@dimen/snooze_bars_height"
+		/>
+
+	<TextView
+		style="@style/Widget.AlarmOptionDialog.InlineDescription"
+		android:id="@+id/snooze_bars_description"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="@dimen/tiny"
+		android:layout_marginBottom="@dimen/tiny"
+		android:text="@string/description_snooze_options_bars"
+		/>
+
+	<!-- Snooze duration -->
+	<LinearLayout
+		style="@style/Widget.AlarmOptionDialog.InlineRow"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content">
 
-		<!-- Auto snooze title -->
-		<TextView
-			style="@style/Widget.AlarmOptionDialog.Title"
-			android:id="@+id/auto_snooze_title"
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_toStartOf="@id/auto_snooze_switch"
-			android:text="@string/title_snooze_options_auto_snooze"
-			/>
-
-		<!-- Auto snooze description-->
-		<TextView
-			style="@style/Widget.AlarmOptionDialog.Description"
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_below="@id/auto_snooze_title"
-			android:layout_toStartOf="@id/auto_snooze_switch"
-			android:text="@string/description_snooze_options_auto_snooze"
-			/>
-
-		<!-- Switch -->
-		<androidx.appcompat.widget.SwitchCompat
-			android:id="@+id/auto_snooze_switch"
-			android:layout_width="@dimen/touch"
-			android:layout_height="@dimen/touch"
-			android:layout_alignParentEnd="true"
-			android:layout_centerVertical="true"
-			android:clickable="false"
-			/>
-	</RelativeLayout>
-
-	<!-- Auto snooze minutes and seconds -->
-	<LinearLayout
-		style="@style/Widget.AlarmOptionDialog.Row"
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:baselineAligned="false"
-		android:gravity="center_horizontal"
-		android:orientation="horizontal"
-		android:weightSum="2">
-
-		<!-- Minutes -->
-		<com.google.android.material.textfield.TextInputLayout
-			style="@style/Widget.AlarmOptionDialog.Dropdown"
-			android:id="@+id/auto_snooze_minutes_input_layout"
-			android:layout_marginEnd="@dimen/tiny"
+		<LinearLayout
+			style="@style/Widget.AlarmOptionDialog.InlineText"
 			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:layout_weight="1">
+			android:layout_height="wrap_content">
 
-			<com.google.android.material.textfield.MaterialAutoCompleteTextView
-				android:id="@+id/auto_snooze_minutes_dropdown_menu"
+			<TextView
+				style="@style/Widget.AlarmOptionDialog.Title"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
-				android:inputType="none"
+				android:text="@string/title_snooze_options_snooze_duration"
 				/>
-		</com.google.android.material.textfield.TextInputLayout>
 
-		<!-- Seconds -->
-		<com.google.android.material.textfield.TextInputLayout
-			style="@style/Widget.AlarmOptionDialog.Dropdown"
-			android:id="@+id/auto_snooze_seconds_input_layout"
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:layout_weight="1">
-
-			<com.google.android.material.textfield.MaterialAutoCompleteTextView
-				android:id="@+id/auto_snooze_seconds_dropdown_menu"
+			<TextView
+				style="@style/Widget.AlarmOptionDialog.InlineDescription"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
-				android:inputType="none"
+				android:text="@string/description_snooze_options_snooze_duration"
 				/>
-		</com.google.android.material.textfield.TextInputLayout>
-	</LinearLayout>
+		</LinearLayout>
 
-	<!-- Separator -->
-	<Space style="@style/Widget.AlarmOptionDialog.Separator" />
-
-	<!-- Max snooze title -->
-	<TextView
-		style="@style/Widget.AlarmOptionDialog.Title"
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:text="@string/title_snooze_options_max_snooze"
-		/>
-
-	<!-- Max snooze description -->
-	<TextView
-		style="@style/Widget.AlarmOptionDialog.Description"
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:text="@string/description_snooze_options_max_snooze"
-		/>
-
-	<!-- Max snooze dropdown -->
-	<com.google.android.material.textfield.TextInputLayout
-		style="@style/Widget.AlarmOptionDialog.DropdownRow"
-		android:id="@+id/max_snooze_input_layout"
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content">
-
-		<com.google.android.material.textfield.MaterialAutoCompleteTextView
-			android:id="@+id/max_snooze_dropdown_menu"
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:inputType="none"
-			/>
-	</com.google.android.material.textfield.TextInputLayout>
-
-	<!-- Separator -->
-	<Space style="@style/Widget.AlarmOptionDialog.Separator" />
-
-	<!-- Snooze duration title -->
-	<TextView
-		style="@style/Widget.AlarmOptionDialog.Title"
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:text="@string/title_snooze_options_snooze_duration"
-		/>
-
-	<!-- Snooze duration description -->
-	<TextView
-		style="@style/Widget.AlarmOptionDialog.Description"
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:text="@string/description_snooze_options_snooze_duration"
-		/>
-
-	<!-- Snooze duration minutes and seconds -->
-	<LinearLayout
-		style="@style/Widget.AlarmOptionDialog.Row"
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:baselineAligned="false"
-		android:gravity="center_horizontal"
-		android:orientation="horizontal"
-		android:weightSum="2">
-
-		<!-- Minutes -->
 		<com.google.android.material.textfield.TextInputLayout
-			style="@style/Widget.AlarmOptionDialog.Dropdown"
+			style="@style/Widget.AlarmOptionDialog.InlineDropdown"
 			android:id="@+id/snooze_duration_minutes_input_layout"
-			android:layout_marginEnd="@dimen/tiny"
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:layout_weight="1">
+			android:layout_width="@dimen/dropdown_small"
+			android:layout_height="wrap_content">
 
 			<com.google.android.material.textfield.MaterialAutoCompleteTextView
+				style="@style/Widget.AlarmOptionDialog.InlineDropdownText"
 				android:id="@+id/snooze_duration_minutes_dropdown_menu"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
+				android:contentDescription="@string/title_snooze_options_snooze_duration"
 				android:inputType="none"
 				/>
 		</com.google.android.material.textfield.TextInputLayout>
 
-		<!-- Seconds -->
 		<com.google.android.material.textfield.TextInputLayout
-			style="@style/Widget.AlarmOptionDialog.Dropdown"
+			style="@style/Widget.AlarmOptionDialog.InlineDropdown"
 			android:id="@+id/snooze_duration_seconds_input_layout"
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:layout_weight="1">
+			android:layout_width="@dimen/dropdown_small"
+			android:layout_height="wrap_content">
 
 			<com.google.android.material.textfield.MaterialAutoCompleteTextView
+				style="@style/Widget.AlarmOptionDialog.InlineDropdownText"
 				android:id="@+id/snooze_duration_seconds_dropdown_menu"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
+				android:contentDescription="@string/title_snooze_options_snooze_duration"
 				android:inputType="none"
 				/>
 		</com.google.android.material.textfield.TextInputLayout>
 	</LinearLayout>
 
-	<!-- Separator -->
-	<Space style="@style/Widget.AlarmOptionDialog.Separator" />
+	<!-- Decrease each snooze by -->
+	<LinearLayout
+		style="@style/Widget.AlarmOptionDialog.InlineRow"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content">
+
+		<LinearLayout
+			style="@style/Widget.AlarmOptionDialog.InlineText"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content">
+
+			<TextView
+				style="@style/Widget.AlarmOptionDialog.Title"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:text="@string/title_snooze_options_decrease"
+				/>
+
+			<TextView
+				style="@style/Widget.AlarmOptionDialog.InlineDescription"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:text="@string/description_snooze_options_decrease"
+				/>
+		</LinearLayout>
+
+		<com.google.android.material.textfield.TextInputLayout
+			style="@style/Widget.AlarmOptionDialog.InlineDropdown"
+			android:id="@+id/snooze_decrease_input_layout"
+			android:layout_width="@dimen/dropdown_medium"
+			android:layout_height="wrap_content">
+
+			<com.google.android.material.textfield.MaterialAutoCompleteTextView
+				style="@style/Widget.AlarmOptionDialog.InlineDropdownText"
+				android:id="@+id/snooze_decrease_dropdown_menu"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:contentDescription="@string/title_snooze_options_decrease"
+				android:inputType="none"
+				/>
+		</com.google.android.material.textfield.TextInputLayout>
+	</LinearLayout>
+
+	<!-- Max snoozes -->
+	<LinearLayout
+		style="@style/Widget.AlarmOptionDialog.InlineRow"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content">
+
+		<LinearLayout
+			style="@style/Widget.AlarmOptionDialog.InlineText"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content">
+
+			<TextView
+				style="@style/Widget.AlarmOptionDialog.Title"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:text="@string/title_snooze_options_max_snooze"
+				/>
+
+			<TextView
+				style="@style/Widget.AlarmOptionDialog.InlineDescription"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:text="@string/description_snooze_options_max_snooze"
+				/>
+		</LinearLayout>
+
+		<com.google.android.material.textfield.TextInputLayout
+			style="@style/Widget.AlarmOptionDialog.InlineDropdown"
+			android:id="@+id/max_snooze_input_layout"
+			android:layout_width="@dimen/dropdown_large"
+			android:layout_height="wrap_content">
+
+			<com.google.android.material.textfield.MaterialAutoCompleteTextView
+				style="@style/Widget.AlarmOptionDialog.InlineDropdownText"
+				android:id="@+id/max_snooze_dropdown_menu"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:contentDescription="@string/title_snooze_options_max_snooze"
+				android:inputType="none"
+				/>
+		</com.google.android.material.textfield.TextInputLayout>
+	</LinearLayout>
+
+	<!-- Auto-snooze -->
+	<LinearLayout
+		style="@style/Widget.AlarmOptionDialog.InlineRow"
+		android:id="@+id/auto_snooze_container"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:clickable="true"
+		android:focusable="true">
+
+		<LinearLayout
+			style="@style/Widget.AlarmOptionDialog.InlineText"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content">
+
+			<TextView
+				style="@style/Widget.AlarmOptionDialog.Title"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:text="@string/title_snooze_options_auto_snooze"
+				/>
+
+			<TextView
+				style="@style/Widget.AlarmOptionDialog.InlineDescription"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:text="@string/description_snooze_options_auto_snooze"
+				/>
+		</LinearLayout>
+
+		<com.google.android.material.materialswitch.MaterialSwitch
+			android:id="@+id/auto_snooze_switch"
+			android:layout_width="wrap_content"
+			android:layout_height="@dimen/touch"
+			android:clickable="false"
+			/>
+	</LinearLayout>
+
+	<LinearLayout
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:orientation="horizontal"
+		android:paddingBottom="@dimen/tiny">
+
+		<com.google.android.material.textfield.TextInputLayout
+			style="@style/Widget.AlarmOptionDialog.InlineDropdown"
+			android:id="@+id/auto_snooze_minutes_input_layout"
+			android:layout_width="@dimen/dropdown_medium"
+			android:layout_marginStart="@dimen/zero"
+			android:layout_height="wrap_content">
+
+			<com.google.android.material.textfield.MaterialAutoCompleteTextView
+				style="@style/Widget.AlarmOptionDialog.InlineDropdownText"
+				android:id="@+id/auto_snooze_minutes_dropdown_menu"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:contentDescription="@string/title_snooze_options_auto_snooze"
+				android:inputType="none"
+				/>
+		</com.google.android.material.textfield.TextInputLayout>
+
+		<com.google.android.material.textfield.TextInputLayout
+			style="@style/Widget.AlarmOptionDialog.InlineDropdown"
+			android:id="@+id/auto_snooze_seconds_input_layout"
+			android:layout_width="@dimen/dropdown_medium"
+			android:layout_height="wrap_content">
+
+			<com.google.android.material.textfield.MaterialAutoCompleteTextView
+				style="@style/Widget.AlarmOptionDialog.InlineDropdownText"
+				android:id="@+id/auto_snooze_seconds_dropdown_menu"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:contentDescription="@string/title_snooze_options_auto_snooze"
+				android:inputType="none"
+				/>
+		</com.google.android.material.textfield.TextInputLayout>
+	</LinearLayout>
 
 	<!-- Easy snooze -->
-	<RelativeLayout
+	<LinearLayout
+		style="@style/Widget.AlarmOptionDialog.InlineRow"
 		android:id="@+id/easy_snooze_container"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:clickable="true"
 		android:focusable="true">
 
-		<!-- Title -->
-		<TextView
-			style="@style/Widget.AlarmOptionDialog.Title"
-			android:id="@+id/easy_snooze_title"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_alignParentStart="true"
-			android:layout_toStartOf="@id/easy_snooze_switch"
-			android:text="@string/title_snooze_options_easy_snooze"
-			/>
+		<LinearLayout
+			style="@style/Widget.AlarmOptionDialog.InlineText"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content">
 
-		<!-- Description -->
-		<TextView
-			style="@style/Widget.AlarmOptionDialog.Description"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_alignParentStart="true"
-			android:layout_below="@id/easy_snooze_title"
-			android:layout_toStartOf="@id/easy_snooze_switch"
-			android:text="@string/description_snooze_options_easy_snooze"
-			/>
+			<TextView
+				style="@style/Widget.AlarmOptionDialog.Title"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:text="@string/title_snooze_options_easy_snooze"
+				/>
 
-		<!-- Switch -->
-		<androidx.appcompat.widget.SwitchCompat
+			<TextView
+				style="@style/Widget.AlarmOptionDialog.InlineDescription"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:text="@string/description_snooze_options_easy_snooze"
+				/>
+		</LinearLayout>
+
+		<com.google.android.material.materialswitch.MaterialSwitch
 			android:id="@+id/easy_snooze_switch"
-			android:layout_width="@dimen/touch"
+			android:layout_width="wrap_content"
 			android:layout_height="@dimen/touch"
-			android:layout_alignParentEnd="true"
-			android:layout_centerVertical="true"
 			android:clickable="false"
 			/>
-	</RelativeLayout>
-
-	<!-- Separator -->
-	<Space style="@style/Widget.AlarmOptionDialog.SeparatorAfterCheckBox" />
+	</LinearLayout>
 
 	<!-- Volume snooze -->
-	<RelativeLayout
+	<LinearLayout
+		style="@style/Widget.AlarmOptionDialog.InlineRow"
 		android:id="@+id/volume_snooze_container"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:clickable="true"
 		android:focusable="true">
 
-		<!-- Title -->
-		<TextView
-			style="@style/Widget.AlarmOptionDialog.Title"
-			android:id="@+id/volume_snooze_title"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_alignParentStart="true"
-			android:layout_toStartOf="@id/volume_snooze_switch"
-			android:text="@string/title_snooze_options_volume_snooze"
-			/>
+		<LinearLayout
+			style="@style/Widget.AlarmOptionDialog.InlineText"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content">
 
-		<!-- Description -->
-		<TextView
-			style="@style/Widget.AlarmOptionDialog.Description"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_alignParentStart="true"
-			android:layout_below="@id/volume_snooze_title"
-			android:layout_toStartOf="@id/volume_snooze_switch"
-			android:text="@string/description_snooze_options_volume_snooze"
-			/>
+			<TextView
+				style="@style/Widget.AlarmOptionDialog.Title"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:text="@string/title_snooze_options_volume_snooze"
+				/>
 
-		<!-- Switch -->
-		<androidx.appcompat.widget.SwitchCompat
+			<TextView
+				style="@style/Widget.AlarmOptionDialog.InlineDescription"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:text="@string/description_snooze_options_volume_snooze"
+				/>
+		</LinearLayout>
+
+		<com.google.android.material.materialswitch.MaterialSwitch
 			android:id="@+id/volume_snooze_switch"
-			android:layout_width="@dimen/touch"
+			android:layout_width="wrap_content"
 			android:layout_height="@dimen/touch"
-			android:layout_alignParentEnd="true"
-			android:layout_centerVertical="true"
 			android:clickable="false"
 			/>
-	</RelativeLayout>
+	</LinearLayout>
 
-	<!-- Separator -->
-	<Space style="@style/Widget.AlarmOptionDialog.Separator" />
-
-</com.nfcalarmclock.view.alarmoptionlayout.NacAlarmOptionLayout>
+</com.sudox.nfcwakey.view.alarmoptionlayout.NacAlarmOptionLayout>

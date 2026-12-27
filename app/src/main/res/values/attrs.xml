@@ -12,6 +12,11 @@
 		<attr name="nacHeight" />
 	</declare-styleable>
 
+	<!-- Title at the top of an alarm option sheet -->
+	<declare-styleable name="NacAlarmOptionLayout">
+		<attr name="sheetTitle" format="string" />
+	</declare-styleable>
+
 	<declare-styleable name="NacColorPicker">
 		<attr name="nacWidth" />
 		<attr name="nacHeight" />

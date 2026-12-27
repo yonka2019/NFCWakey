@@ -7,7 +7,7 @@
 
 	<dialog
 		android:id="@+id/nacAlarmOptionsDialog"
-		android:name="com.nfcalarmclock.alarm.options.NacAlarmOptionsDialog"
+		android:name="com.sudox.nfcwakey.alarm.options.NacAlarmOptionsDialog"
 		android:label="NacAlarmOptionsDialog" >
 		<action
 			android:id="@+id/action_nacAlarmOptionsDialog_to_nacAudioSourceDialog"
@@ -39,31 +39,31 @@
 	</dialog>
 	<dialog
 		android:id="@+id/nacAudioSourceDialog"
-		android:name="com.nfcalarmclock.alarm.options.audiosource.NacAudioSourceDialog"
+		android:name="com.sudox.nfcwakey.alarm.options.audiosource.NacAudioSourceDialog"
 		android:label="NacAudioSourceDialog" />
 	<dialog
 		android:id="@+id/nacTextToSpeechDialog"
-		android:name="com.nfcalarmclock.alarm.options.tts.NacTextToSpeechDialog"
+		android:name="com.sudox.nfcwakey.alarm.options.tts.NacTextToSpeechDialog"
 		android:label="NacTextToSpeechDialog" />
 	<dialog
 		android:id="@+id/nacVolumeOptionsDialog"
-		android:name="com.nfcalarmclock.alarm.options.volume.NacVolumeOptionsDialog"
+		android:name="com.sudox.nfcwakey.alarm.options.volume.NacVolumeOptionsDialog"
 		android:label="NacVolumeOptionsDialog" />
 	<dialog
 		android:id="@+id/nacFlashlightOptionsDialog"
-		android:name="com.nfcalarmclock.alarm.options.flashlight.NacFlashlightOptionsDialog"
+		android:name="com.sudox.nfcwakey.alarm.options.flashlight.NacFlashlightOptionsDialog"
 		android:label="NacFlashlightOptionsDialog" />
 	<dialog
 		android:id="@+id/nacVibrateOptionsDialog"
-		android:name="com.nfcalarmclock.alarm.options.vibrate.NacVibrateOptionsDialog"
+		android:name="com.sudox.nfcwakey.alarm.options.vibrate.NacVibrateOptionsDialog"
 		android:label="NacVibrateOptionsDialog" />
 	<dialog
 		android:id="@+id/nacUpcomingReminderDialog"
-		android:name="com.nfcalarmclock.alarm.options.upcomingreminder.NacUpcomingReminderDialog"
+		android:name="com.sudox.nfcwakey.alarm.options.upcomingreminder.NacUpcomingReminderDialog"
 		android:label="NacUpcomingReminderDialog" />
 	<dialog
 		android:id="@+id/nacScanNfcTagDialog"
-		android:name="com.nfcalarmclock.alarm.options.nfc.NacScanNfcTagDialog"
+		android:name="com.sudox.nfcwakey.alarm.options.nfc.NacScanNfcTagDialog"
 		android:label="NacScanNfcTagDialog" >
 		<action
 			android:id="@+id/action_nacScanNfcTagDialog_to_nacSaveNfcTagDialog"
@@ -71,14 +71,14 @@
 	</dialog>
 	<dialog
 		android:id="@+id/nacSaveNfcTagDialog"
-		android:name="com.nfcalarmclock.alarm.options.nfc.NacSaveNfcTagDialog"
+		android:name="com.sudox.nfcwakey.alarm.options.nfc.NacSaveNfcTagDialog"
 		android:label="NacSaveNfcTagDialog" />
 	<dialog
 		android:id="@+id/nacRepeatOptionsDialog"
-		android:name="com.nfcalarmclock.alarm.options.repeat.NacRepeatOptionsDialog"
+		android:name="com.sudox.nfcwakey.alarm.options.repeat.NacRepeatOptionsDialog"
 		android:label="NacRepeatOptionsDialog" />
 	<dialog
 		android:id="@+id/nacSinricDialog"
-		android:name="com.nfcalarmclock.alarm.options.sinric.NacSinricDialog"
+		android:name="com.sudox.nfcwakey.alarm.options.sinric.NacSinricDialog"
 		android:label="NacSinricDialog" />
 </navigation>

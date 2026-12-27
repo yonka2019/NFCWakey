@@ -2,14 +2,7 @@
 <LinearLayout
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
-	xmlns:tools="http://schemas.android.com/tools"
-	android:layout_width="match_parent"
-	android:layout_height="wrap_content"
-	android:padding="?android:attr/listPreferredItemPaddingLeft"
-	android:minHeight="?android:attr/listPreferredItemHeight"
-	android:gravity="center_vertical"
-	android:baselineAligned="false"
-	tools:ignore="UselessParent">
+	style="@style/PreferenceRow">
 
 	<!-- Text -->
 	<include layout="@layout/nac_preference_text" />
@@ -18,13 +11,14 @@
 	<com.google.android.material.button.MaterialButton
 		style="@style/My.Alarm.OptionButtons"
 		android:id="@+id/widget"
-		android:layout_width="@dimen/isz_attention"
-		android:layout_height="@dimen/isz_attention"
-		android:backgroundTint="@android:color/transparent"
+		android:layout_width="wrap_content"
+		android:layout_height="@dimen/touch"
+		android:minWidth="@dimen/touch"
+		android:paddingStart="@dimen/small"
+		android:paddingEnd="@dimen/small"
 		android:clickable="false"
 		android:focusable="false"
 		android:text="@string/action_alarm_snooze"
-		app:iconSize="@dimen/isz_large"
 		app:icon="@drawable/snooze"
 		/>
 </LinearLayout>

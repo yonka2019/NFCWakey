@@ -2,8 +2,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<!-- App -->
-	<string name="app_name">Đồng hồ báo thức NFC</string>
-	<string name="app_developer">Gabe Gonzalez</string>
+	<string name="app_name">NFC Wakey Alarm</string>
+	<string name="app_developer">SudoX</string>
 
 	<!-- Consolidate -->
 	<string name="version">Phiên bản</string>
@@ -39,35 +39,13 @@
 	<string name="word_of">của</string>
 	<string name="word_alarm">Báo thức</string>
 	<string name="word_alarms">Báo động</string>
-	<string name="word_timer">Bộ hẹn giờ</string>
-	<string name="word_timers">Bộ hẹn giờ</string>
 	<string name="word_reminder">Lời nhắc nhở</string>
-	<string name="word_more">Hơn</string>
 	<string name="word_allow">Cho phép</string>
 	<string name="word_back">Mặt sau</string>
 	<string name="word_next">Kế tiếp</string>
 	<string name="word_finish">Hoàn thành</string>
 	<string name="word_once">Một lần</string>
 	<string name="word_unlimited">Vô hạn</string>
-	<string name="letter_h">giờ</string>
-	<string name="letter_m">tôi</string>
-	<string name="letter_s">S</string>
-	<string name="number00">00</string>
-	<string name="number0">0</string>
-	<string name="number1">1</string>
-	<string name="number2">2</string>
-	<string name="number3">3</string>
-	<string name="number4">4</string>
-	<string name="number5">5</string>
-	<string name="number6">6</string>
-	<string name="number7">7</string>
-	<string name="number8">8</string>
-	<string name="number9">9</string>
-
-	<!-- Timer add time -->
-	<string name="timer_add_1min">+ 1 phút</string>
-	<string name="timer_add_30sec">+ 30 giây</string>
-	<string name="timer_add_5sec">+ 5 giây</string>
 
 	<!-- States -->
 	<string name="state_unknown">không xác định</string>
@@ -79,9 +57,6 @@
 	<string name="action_alarm_dismiss_early">Sa thải sớm</string>
 	<string name="action_alarm_copy">Sao chép</string>
 	<string name="action_alarm_delete">Xóa bỏ</string>
-	<string name="action_timer_pause">Tạm dừng</string>
-	<string name="action_timer_resume">Bản tóm tắt</string>
-	<string name="action_timer_stop">Dừng lại</string>
 	<string name="action_yes">Đúng</string>
 	<string name="action_no">Không</string>
 	<string name="action_ok">ĐƯỢC RỒI</string>
@@ -130,7 +105,7 @@
 	<string name="label_snoozed_statistic">đã tạm ẩn</string>
 	<string name="label_created_statistic_header">Thời gian được tạo</string>
 	<string name="label_deleted_statistic_header">Đã xóa thời gian,Tên,Tên cảnh báo</string>
-	<string name="label_dismissed_statistic_header">Thời gian bị loại bỏ,Tên,Tên cảnh báo,NFC đã qua sử dụng</string>
+	<string name="label_dismissed_statistic_header">Thời gian bị loại bỏ,Tên,Tên cảnh báo,NFC đã qua sử dụng,Time To Get Up (seconds)</string>
 	<string name="label_missed_statistic_header">Thời gian bị bỏ lỡ,Tên,Tên cảnh báo</string>
 	<string name="label_snoozed_statistic_header">Đã tạm ẩn thời gian,Tên,Tên cảnh báo,Thời gian báo lại (giây)</string>
 	<string name="label_clock_widget">Cái đồng hồ</string>
@@ -158,22 +133,15 @@
 	<string name="message_no_alarms_scheduled">Không có báo thức nào được lên lịch.</string>
 	<string name="message_alarm_repeat_disabled">Không lặp lại báo động</string>
 	<string name="message_alarm_repeat_enabled">Lặp lại báo động</string>
-	<string name="message_timer_repeat_disabled">Không lặp lại bộ đếm thời gian</string>
-	<string name="message_timer_repeat_enabled">Bộ đếm thời gian lặp lại</string>
 	<string name="message_vibrate_disabled">Tắt rung</string>
 	<string name="message_vibrate_enabled">Bật chế độ rung</string>
 	<string name="message_flashlight_disabled">Không sử dụng đèn pin</string>
 	<string name="message_flashlight_enabled">Sử dụng đèn pin</string>
 	<string name="message_alarm_copy">Đã sao chép báo thức</string>
-	<string name="message_timer_copy">Đã sao chép bộ đếm thời gian</string>
 	<string name="message_alarm_delete">Đã xóa báo thức</string>
-	<string name="message_timer_delete">Đã xóa bộ đếm thời gian</string>
 	<string name="message_alarm_restore">Đã khôi phục báo thức</string>
-	<string name="message_timer_restore">Đã khôi phục bộ đếm thời gian</string>
 	<string name="message_alarm_dismiss">Đã loại bỏ cảnh báo</string>
-	<string name="message_timer_dismiss">Đã bỏ hẹn giờ</string>
 	<string name="message_alarm_snooze">Báo thức được báo lại</string>
-	<string name="message_statistics_started_on">Thống kê bắt đầu vào</string>
 	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Yêu cầu</string>
 	<string name="message_optional">Không bắt buộc</string>
@@ -182,8 +150,7 @@
 	<string name="message_reset_statistics">Bạn có chắc chắn muốn đặt lại tất cả số liệu thống kê không?</string>
 	<string name="message_tts_current_time">Thời điểm hiện tại</string>
 	<string name="message_tts_alarm_name">Tên báo động</string>
-	<string name="message_tts_timer_name">Tên của bộ đếm thời gian</string>
-	<string name="message_statistics_email_subject">Thống kê đồng hồ báo thức NFC</string>
+	<string name="message_statistics_email_subject">Thống kê NFC Wakey Alarm</string>
 	<string name="message_skip_general_alarm">Báo thức sẽ bị bỏ qua.</string>
 	<string name="message_skip_named_alarm">&lt;b&gt;%1$s&lt;/b&gt; sẽ bị bỏ qua.</string>
 	<string name="message_skip_airplane_mode_alarm">Bỏ qua báo thức do chế độ máy bay</string>
@@ -212,7 +179,6 @@
 	<string name="error_message_active_delete">Không thể xóa báo thức đang hoạt động</string>
 	<string name="error_message_active_modify">Không thể sửa đổi cảnh báo đang hoạt động</string>
 	<string name="error_message_max_alarms">Số lượng cảnh báo tối đa được tạo</string>
-	<string name="error_message_max_timers">Số lượng bộ hẹn giờ tối đa được tạo</string>
 	<string name="error_message_nfc_mismatch">Thẻ NFC không khớp với thẻ đã lưu.</string>
 	<string name="error_message_nfc_unsupported">Thiết bị của bạn không hỗ trợ NFC</string>
 	<string name="error_message_nfc_name_exists">Tên này đã được sử dụng</string>
@@ -226,7 +192,6 @@
 	<string name="error_message_play_audio">Không thể phát âm thanh</string>
 	<string name="error_message_google_play_billing">Lỗi khi kết nối với Cửa hàng Google Play</string>
 	<string name="error_message_text_to_speech_audio_focus">Không thể sử dụng tính năng chuyển văn bản thành giọng nói</string>
-	<string name="error_message_enter_timer_duration">Nhập thời lượng</string>
 	<string name="error_message_unable_to_volume_dismiss_nfc_alarm">Không thể tắt báo thức NFC bằng nút âm lượng</string>
 	<string name="error_message_unable_to_email">Không thể soạn thảo email</string>
 	<string name="error_message_unable_to_email_statistics">Không thể gửi số liệu thống kê qua email</string>
@@ -254,10 +219,6 @@
 	<string name="error_message_out_of_memory">Hết bộ nhớ — vui lòng gửi email cho tôi để tôi tìm hiểu lý do tại sao điều này xảy ra.</string>
 
 	<!-- Titles -->
-	<string name="title_timer_main">Bộ hẹn giờ NFC</string>
-	<string name="title_timer_add">Thêm bộ đếm thời gian</string>
-	<string name="title_timer_edit">Chỉnh sửa bộ đếm thời gian</string>
-	<string name="title_timer_active">Bộ đếm thời gian hoạt động</string>
 	<string name="title_select_media">Chọn phương tiện truyền thông</string>
 	<string name="title_settings">Cài đặt</string>
 	<string name="title_options">Tùy chọn</string>
@@ -266,7 +227,6 @@
 	<string name="title_scan_nfc_tag">Quét thẻ NFC</string>
 	<string name="title_select_nfc_tag">Chọn thẻ NFC</string>
 	<string name="title_nfc_tag_dismiss_order">Lệnh bác bỏ</string>
-	<string name="title_start_timer_on_nfc_tag_scan">Bắt đầu hẹn giờ quét</string>
 	<string name="title_add_or_replace_nfc_tag">Thêm hoặc thay thế…</string>
 	<string name="title_using_nfc_tag">Sử dụng thẻ NFC:</string>
 	<string name="title_save_nfc_tag">Lưu thẻ NFC</string>
@@ -277,15 +237,9 @@
 	<string name="title_select_next_alarm_format">Chọn một định dạng</string>
 	<string name="title_folder_selected">Bạn đã chọn một thư mục</string>
 	<string name="title_active_alarms">Báo động hoạt động</string>
-	<string name="title_active_timers">Bộ hẹn giờ hoạt động</string>
 	<string name="title_upcoming_reminders">Lời nhắc sắp tới</string>
-	<string name="title_dismissed_alarms">Đã loại bỏ cảnh báo</string>
 	<string name="title_missed_alarm">Bỏ lỡ báo thức</string>
 	<string name="title_missed_alarms">Báo thức bị bỏ lỡ</string>
-	<string name="title_snoozed_alarms">Báo thức được báo lại</string>
-	<string name="title_created_alarms">Đã tạo báo thức</string>
-	<string name="title_deleted_alarms">Đã xóa báo thức</string>
-	<string name="title_current_alarms">Hiện hành</string>
 	<string name="title_set_date">Đặt ngày</string>
 	<string name="title_set_time">Đặt thời gian</string>
 	<string name="title_select_start_date">Chọn ngày bắt đầu</string>
@@ -386,8 +340,8 @@
 	<string name="description_onboarding_permission_post_notifications_request">Cần thiết để chức năng báo thức hoạt động. Cho phép ứng dụng khởi động và tiếp tục chạy ngay cả khi không được chọn làm đối tượng hiển thị.</string>
 	<string name="description_onboarding_permission_system_alert_window_request">Đây là một quyền đặc biệt. Quyền này được sử dụng để đảm bảo màn hình báo thức hiển thị và âm thanh có thể phát. Chỉ cần thiết trên Android 15, hoặc nếu có sự cố cụ thể trên thiết bị khiến báo thức không hoạt động.</string>
 	<string name="description_onboarding_how_to_use_features">Một số thứ có thể bị ẩn hoặc gây nhầm lẫn. Dưới đây là cách thực hiện những việc đó.</string>
-	<string name="description_onboarding_how_to_copy_and_delete">Vuốt báo thức hoặc hẹn giờ sang phải để sao chép và sang trái để xóa.</string>
-	<string name="description_onboarding_how_to_get_more_options">Nhấn giữ vào hầu hết mọi nút trong cửa sổ báo thức/hẹn giờ mở rộng để truy cập thêm tùy chọn. Bạn thậm chí có thể thử trên thẻ báo thức để có các tùy chọn như "Bỏ qua báo thức tiếp theo" và nhiều hơn nữa.</string>
+	<string name="description_onboarding_how_to_copy_and_delete">Vuốt báo thức sang phải để sao chép và sang trái để xóa.</string>
+	<string name="description_onboarding_how_to_get_more_options">Nhấn giữ vào hầu hết mọi nút trong cửa sổ báo thức mở rộng để truy cập thêm tùy chọn. Bạn thậm chí có thể thử trên thẻ báo thức để có các tùy chọn như "Bỏ qua báo thức tiếp theo" và nhiều hơn nữa.</string>
 	<string name="description_onboarding_how_to_change_appearance">Vào Cài đặt > Giao diện để tìm tất cả các tùy chọn tùy chỉnh và thiết lập giao diện ứng dụng theo ý muốn của bạn.</string>
 	<string name="description_slide_to_snooze">Trượt để báo lại</string>
 	<string name="description_slide_to_dismiss">Trượt để loại bỏ</string>
@@ -395,7 +349,6 @@
 	<string name="description_no_notification">Không hiển thị thông báo.</string>
 	<string name="description_upcoming_reminder">Lời nhắc về các báo thức sắp hoạt động.</string>
 	<string name="description_active_alarm">Báo động hiện đang hoạt động.</string>
-	<string name="description_active_timer">Bộ hẹn giờ hiện đang hoạt động.</string>
 	<string name="description_missed_alarm">Cảnh báo tự động bị loại bỏ.</string>
 	<string name="description_skipped_alarm">Báo thức bị bỏ qua.</string>
 	<string name="description_color">màu lục giác</string>
@@ -405,12 +358,8 @@
 	<string name="description_should_show_card_button_labels_false">Các nút chỉ hiển thị biểu tượng.</string>
 	<string name="description_media">Nhạc hoặc nhạc chuông</string>
 	<string name="description_scan_nfc_tag_alarm">Thẻ NFC đã quét sẽ được yêu cầu loại bỏ cảnh báo này khi nó kêu.</string>
-	<string name="description_scan_nfc_tag_timer">Thẻ NFC được quét sẽ được yêu cầu để tắt bộ hẹn giờ này khi nó tắt.</string>
 	<string name="description_select_nfc_tag_alarm">Chọn thẻ NFC cần thiết để tắt báo thức này khi nó kêu. Nếu chọn nhiều hơn một thẻ, nó cũng có thể được sử dụng để tắt báo thức này.</string>
-	<string name="description_select_nfc_tag_timer">Chọn thẻ NFC cần thiết để tắt bộ hẹn giờ này khi nó reo. Nếu chọn nhiều hơn một thẻ, thẻ NFC đó cũng có thể được sử dụng để tắt bộ hẹn giờ này.</string>
 	<string name="description_nfc_tag_dismiss_order">Thứ tự các thẻ NFC ở trên sẽ bị xóa. Bật tùy chọn này có nghĩa là tất cả các thẻ NFC đã chọn sẽ cần được quét để xóa.</string>
-	<string name="description_start_timer_on_single_nfc_tag_scan">Khi ứng dụng đang chạy và thẻ NFC được quét (không phải trên màn hình này), bộ đếm thời gian này sẽ tự động bắt đầu.</string>
-	<string name="description_start_timer_on_multiple_nfc_tag_scan">Khi ứng dụng đang chạy và một trong các thẻ NFC đã chọn được quét (không phải trên màn hình này), ứng dụng sẽ tự động bắt đầu bộ đếm thời gian này.</string>
 	<string name="description_add_or_replace_nfc_tag">Có nên thêm thẻ NFC vào danh sách thẻ NFC có thể loại bỏ cảnh báo này hay nên thay thế bất kỳ thẻ NFC nào đang được cảnh báo này sử dụng không?</string>
 	<string name="description_save_nfc_tag">Bạn có thể sử dụng lại thẻ NFC này mà không cần phải quét lại bằng cách đặt tên cho thẻ.</string>
 	<string name="description_repeat_frequency">Lặp lại báo thức theo tần suất nhất định (cứ sau X khoảng thời gian). Lưu ý: Việc chọn phút, giờ hoặc ngày sẽ xóa tất cả các ngày đã được cài đặt trong báo thức.</string>
@@ -421,21 +370,15 @@
 	<string name="description_flashlight_brightness_level">Mức độ sáng của đèn pin.</string>
 	<string name="description_flashlight_blink_on_off">Nhấp nháy đèn pin theo khoảng thời gian đã cài đặt.</string>
 	<string name="description_text_to_speech_what_to_say_alarm">Nói gì với tính năng chuyển văn bản thành giọng nói khi báo thức đang hoạt động.</string>
-	<string name="description_text_to_speech_what_to_say_timer">Nói gì với tính năng chuyển văn bản thành giọng nói khi bộ hẹn giờ đang hoạt động.</string>
 	<string name="description_text_to_speech_speak_frequency">Tần suất nói các mục đã chọn ở trên.</string>
 	<string name="description_text_to_speech_speech_rate">Tốc độ chuyển văn bản thành giọng nói nên nói như thế nào.</string>
 	<string name="description_volume_gradually_increase_volume_alarm">Tăng âm lượng báo thức theo tần suất đã đặt.</string>
-	<string name="description_volume_gradually_increase_volume_timer">Tăng âm lượng của bộ hẹn giờ theo tần số đã đặt.</string>
 	<string name="description_volume_restrict_volume_alarm">Không thể giảm âm lượng khi chuông báo thức reo.</string>
-	<string name="description_volume_restrict_volume_timer">Không thể giảm âm lượng khi hết giờ hẹn.</string>
 	<string name="description_dismiss_options_auto_dismiss_alarm">Tự động tắt báo động sau một khoảng thời gian nhất định.</string>
-	<string name="description_dismiss_options_auto_dismiss_timer">Tự động tắt bộ đếm thời gian sau một khoảng thời gian nhất định.</string>
 	<string name="description_dismiss_options_dismiss_early">Tắt báo thức sớm, trước khi báo thức hoạt động.</string>
 	<string name="description_dismiss_options_dismiss_early_notification">Hiển thị thông báo khi có thể tắt báo thức sớm.</string>
 	<string name="description_dismiss_options_delete_after_dismissed_alarm">Báo thức sẽ bị xóa sau khi bạn tắt nó.</string>
-	<string name="description_dismiss_options_delete_after_dismissed_timer">Bộ đếm thời gian sẽ bị xóa sau khi bạn tắt nó.</string>
 	<string name="description_dismiss_options_volume_dismiss_alarm">Tắt báo thức bằng cách nhấn nút tăng hoặc giảm âm lượng.</string>
-	<string name="description_dismiss_options_volume_dismiss_timer">Tắt bộ đếm thời gian bằng cách nhấn nút tăng hoặc giảm âm lượng.</string>
 	<string name="description_snooze_options_auto_snooze">Tự động báo lại báo thức sau khoảng thời gian đã cài đặt.</string>
 	<string name="description_snooze_options_max_snooze">Số lần báo thức có thể được báo lại tối đa.</string>
 	<string name="description_snooze_options_snooze_duration">Khoảng thời gian để báo lại báo thức.</string>
@@ -450,7 +393,6 @@
 	<string name="description_setting_appearance">Tùy chỉnh giao diện của ứng dụng</string>
 	<string name="description_setting_about">Thông tin về ứng dụng</string>
 	<string name="description_setting_help">Hãy cho tôi biết nếu bạn có bất kỳ vấn đề hoặc đề xuất nào.</string>
-	<string name="description_setting_statistics">Xem bạn đã tạm ẩn trong bao lâu và hơn thế nữa</string>
 	<string name="description_setting_manage_nfc_tags">Xóa hoặc đổi tên các thẻ NFC đã lưu</string>
 	<string name="description_setting_support">Hỗ trợ sẽ được đánh giá rất cao, nhưng không có áp lực! Ứng dụng này sẽ luôn miễn phí</string>
 	<string name="description_setting_import_export">Nhập hoặc xuất tất cả dữ liệu đã lưu của bạn</string>
@@ -506,7 +448,6 @@
 	<string name="message_share_logs_with_developer">Hãy gửi nhật ký lỗi cho tôi qua email để tôi có thể xác định nguyên nhân gây ra sự cố.</string>
 	<string name="message_send_email">Nếu có bất kỳ vấn đề, câu hỏi hoặc đề xuất nào, vui lòng gửi email cho tôi.</string>
 	<string name="description_audio_sources_alarm">Kênh âm thanh để phát báo thức.</string>
-	<string name="description_audio_sources_timer">Kênh âm thanh để phát bộ đếm thời gian.</string>
 	<string name="description_widget_alarm_example">Báo thức hiển thị trong bản xem trước chỉ là một ví dụ.</string>
 	<string name="description_text_to_speech_voice">Giọng nói sử dụng để chuyển văn bản thành giọng nói.</string>
 	<string name="description_only_show_app_alarms">Chỉ những cảnh báo từ ứng dụng này mới được hiển thị trong tiện ích.</string>
@@ -514,7 +455,6 @@
 
 	<!-- Content descriptions -->
 	<string name="cd_alarm_list">Danh sách các cảnh báo sẽ được hiển thị ở đây.</string>
-	<string name="cd_timer_list">Danh sách bộ đếm thời gian sẽ được hiển thị ở đây.</string>
 	<string name="cd_nfc_tag_list">Danh sách các thẻ NFC sẽ được hiển thị ở đây.</string>
 	<string name="cd_fab_add_alarm">Thêm một báo động mới.</string>
 	<string name="cd_fab_launch_system_file_browser">Khởi chạy trình duyệt tập tin hệ thống.</string>
@@ -531,7 +471,6 @@
 	<string name="cd_request_permission_schedule_exact_alarm">Yêu cầu lên lịch báo động chính xác.</string>
 	<string name="cd_request_permission_system_alert_window">Yêu cầu cấp quyền hiển thị ứng dụng lên trên các ứng dụng khác.</string>
 	<string name="cd_whats_new">Danh sách các mục mới trong phiên bản ứng dụng này.</string>
-	<string name="cd_scan_nfc">Quét thẻ NFC.</string>
 	<string name="cd_alarm_slider_arrow">Hướng để vuốt ngón tay của bạn.</string>
 	<string name="cd_dismiss_alarm">Loại bỏ báo động.</string>
 	<string name="cd_snooze_alarm">Báo lại báo thức.</string>
@@ -623,7 +562,7 @@
 
 	<!-- Plural misc -->
 	<plurals name="import_cleared_media_due_to_not_found">
-		<item quantity="other">Đã xóa phương tiện trong báo thức/hẹn giờ %1$d do không tìm thấy phương tiện.</item>
+		<item quantity="other">Đã xóa phương tiện trong báo thức %1$d do không tìm thấy phương tiện.</item>
 	</plurals>
 
 	<string name="float_duration_seconds">{count, plural, other{{count} giây}}</string>

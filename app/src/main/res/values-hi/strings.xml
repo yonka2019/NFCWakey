@@ -2,8 +2,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<!-- App -->
-	<string name="app_name">एनएफसी अलार्म घड़ी</string>
-	<string name="app_developer">गेबे गोंजालेज</string>
+	<string name="app_name">NFC Wakey Alarm</string>
+	<string name="app_developer">SudoX</string>
 
 	<!-- Consolidate -->
 	<string name="version">संस्करण</string>
@@ -39,35 +39,13 @@
 	<string name="word_of">का</string>
 	<string name="word_alarm">खतरे की घंटी</string>
 	<string name="word_alarms">एलार्म</string>
-	<string name="word_timer">घड़ी</string>
-	<string name="word_timers">टाइमर</string>
 	<string name="word_reminder">अनुस्मारक</string>
-	<string name="word_more">अधिक</string>
 	<string name="word_allow">अनुमति दें</string>
 	<string name="word_back">पीछे</string>
 	<string name="word_next">अगला</string>
 	<string name="word_finish">खत्म करना</string>
 	<string name="word_once">एक बार</string>
 	<string name="word_unlimited">असीमित</string>
-	<string name="letter_h">एच</string>
-	<string name="letter_m">एम</string>
-	<string name="letter_s">एस</string>
-	<string name="number00">00</string>
-	<string name="number0">0</string>
-	<string name="number1">1</string>
-	<string name="number2">2</string>
-	<string name="number3">3</string>
-	<string name="number4">4</string>
-	<string name="number5">5</string>
-	<string name="number6">6</string>
-	<string name="number7">7</string>
-	<string name="number8">8</string>
-	<string name="number9">9</string>
-
-	<!-- Timer add time -->
-	<string name="timer_add_1min">+ 1मी</string>
-	<string name="timer_add_30sec">+ 30सेकंड</string>
-	<string name="timer_add_5sec">+ 5सेकंड</string>
 
 	<!-- States -->
 	<string name="state_unknown">अज्ञात</string>
@@ -79,9 +57,6 @@
 	<string name="action_alarm_dismiss_early">जल्दी बर्खास्त करें</string>
 	<string name="action_alarm_copy">प्रतिलिपि</string>
 	<string name="action_alarm_delete">मिटाना</string>
-	<string name="action_timer_pause">विराम</string>
-	<string name="action_timer_resume">फिर शुरू करना</string>
-	<string name="action_timer_stop">रुकना</string>
 	<string name="action_yes">हाँ</string>
 	<string name="action_no">नहीं</string>
 	<string name="action_ok">ठीक है</string>
@@ -130,7 +105,7 @@
 	<string name="label_snoozed_statistic">याद दिलाए गए</string>
 	<string name="label_created_statistic_header">निर्मित समय</string>
 	<string name="label_deleted_statistic_header">समय हटाया गया, नाम, अलार्म समय</string>
-	<string name="label_dismissed_statistic_header">समय समाप्त, नाम, अलार्म समय, प्रयुक्त NFC</string>
+	<string name="label_dismissed_statistic_header">समय समाप्त, नाम, अलार्म समय, प्रयुक्त NFC,Time To Get Up (seconds)</string>
 	<string name="label_missed_statistic_header">छूटा हुआ समय, नाम, अलार्म का समय</string>
 	<string name="label_snoozed_statistic_header">स्नूज़ किया गया समय, नाम, अलार्म समय, स्नूज़ अवधि (सेकंड)</string>
 	<string name="label_clock_widget">घड़ी</string>
@@ -158,22 +133,15 @@
 	<string name="message_no_alarms_scheduled">कोई अलार्म निर्धारित नहीं है.</string>
 	<string name="message_alarm_repeat_disabled">अलार्म को दोबारा न दोहराएं</string>
 	<string name="message_alarm_repeat_enabled">दोहराएँ अलार्म</string>
-	<string name="message_timer_repeat_disabled">टाइमर को न दोहराएं</string>
-	<string name="message_timer_repeat_enabled">दोहराएँ टाइमर</string>
 	<string name="message_vibrate_disabled">कंपन बंद</string>
 	<string name="message_vibrate_enabled">कंपन चालू</string>
 	<string name="message_flashlight_disabled">टॉर्च का प्रयोग न करें</string>
 	<string name="message_flashlight_enabled">टॉर्च का उपयोग करें</string>
 	<string name="message_alarm_copy">अलार्म कॉपी किया गया</string>
-	<string name="message_timer_copy">कॉपी किया गया टाइमर</string>
 	<string name="message_alarm_delete">अलार्म हटा दिया गया</string>
-	<string name="message_timer_delete">हटाए गए टाइमर</string>
 	<string name="message_alarm_restore">अलार्म बहाल किया गया</string>
-	<string name="message_timer_restore">पुनर्स्थापित टाइमर</string>
 	<string name="message_alarm_dismiss">अलार्म खारिज किया गया</string>
-	<string name="message_timer_dismiss">खारिज किया गया टाइमर</string>
 	<string name="message_alarm_snooze">स्नूज़ किया गया अलार्म</string>
-	<string name="message_statistics_started_on">सांख्यिकी प्रारंभ हुई</string>
 	<string name="message_bullet">\u2022</string>
 	<string name="message_required">आवश्यक</string>
 	<string name="message_optional">वैकल्पिक</string>
@@ -182,8 +150,7 @@
 	<string name="message_reset_statistics">क्या आप वाकई सभी आंकड़े रीसेट करना चाहते हैं?</string>
 	<string name="message_tts_current_time">वर्तमान समय</string>
 	<string name="message_tts_alarm_name">अलार्म का नाम</string>
-	<string name="message_tts_timer_name">टाइमर का नाम</string>
-	<string name="message_statistics_email_subject">एनएफसी अलार्म घड़ी सांख्यिकी</string>
+	<string name="message_statistics_email_subject">NFC Wakey Alarm के आँकड़े</string>
 	<string name="message_skip_general_alarm">अलार्म छोड़ दिया जाएगा.</string>
 	<string name="message_skip_named_alarm">&lt;b&gt;%1$s&lt;/b&gt; को छोड़ दिया जाएगा.</string>
 	<string name="message_skip_airplane_mode_alarm">एयरप्लेन मोड के कारण अलार्म नहीं बज रहा है</string>
@@ -212,7 +179,6 @@
 	<string name="error_message_active_delete">सक्रिय अलार्म को हटाने में असमर्थ</string>
 	<string name="error_message_active_modify">सक्रिय अलार्म को संशोधित करने में असमर्थ</string>
 	<string name="error_message_max_alarms">बनाए गए अलार्मों की अधिकतम संख्या</string>
-	<string name="error_message_max_timers">निर्मित टाइमर की अधिकतम संख्या</string>
 	<string name="error_message_nfc_mismatch">NFC टैग सहेजे गए टैग से मेल नहीं खाता.</string>
 	<string name="error_message_nfc_unsupported">आपका डिवाइस NFC का समर्थन नहीं करता है</string>
 	<string name="error_message_nfc_name_exists">यह नाम पहले से ही उपयोग किया जा रहा है</string>
@@ -226,7 +192,6 @@
 	<string name="error_message_play_audio">ऑडियो चलाने में असमर्थ</string>
 	<string name="error_message_google_play_billing">Google Play स्टोर से कनेक्ट करते समय त्रुटि</string>
 	<string name="error_message_text_to_speech_audio_focus">टेक्स्ट-टू-स्पीच का उपयोग करने में असमर्थ</string>
-	<string name="error_message_enter_timer_duration">अवधि दर्ज करें</string>
 	<string name="error_message_unable_to_volume_dismiss_nfc_alarm">वॉल्यूम बटन से NFC अलार्म बंद नहीं हो रहा है</string>
 	<string name="error_message_unable_to_email">ईमेल ड्राफ्ट करने में असमर्थ</string>
 	<string name="error_message_unable_to_email_statistics">आंकड़े ईमेल करने में असमर्थ</string>
@@ -254,10 +219,6 @@
 	<string name="error_message_out_of_memory">मेमोरी कम है — कृपया मुझे ईमेल करें ताकि मैं पता लगा सकूं कि ऐसा क्यों हो रहा है।</string>
 
 	<!-- Titles -->
-	<string name="title_timer_main">एनएफसी टाइमर</string>
-	<string name="title_timer_add">टाइमर जोड़ें</string>
-	<string name="title_timer_edit">टाइमर संपादित करें</string>
-	<string name="title_timer_active">सक्रिय टाइमर</string>
 	<string name="title_select_media">मीडिया का चयन करें</string>
 	<string name="title_settings">सेटिंग्स</string>
 	<string name="title_options">विकल्प</string>
@@ -266,7 +227,6 @@
 	<string name="title_scan_nfc_tag">NFC टैग स्कैन करें</string>
 	<string name="title_select_nfc_tag">NFC टैग चुनें</string>
 	<string name="title_nfc_tag_dismiss_order">आदेश खारिज करें</string>
-	<string name="title_start_timer_on_nfc_tag_scan">स्कैन पर टाइमर प्रारंभ करें</string>
 	<string name="title_add_or_replace_nfc_tag">जोड़ें या बदलें…</string>
 	<string name="title_using_nfc_tag">एनएफसी टैग का उपयोग:</string>
 	<string name="title_save_nfc_tag">NFC टैग सहेजें</string>
@@ -277,15 +237,9 @@
 	<string name="title_select_next_alarm_format">एक प्रारूप चुनें</string>
 	<string name="title_folder_selected">आपने एक फ़ोल्डर चुना</string>
 	<string name="title_active_alarms">सक्रिय अलार्म</string>
-	<string name="title_active_timers">सक्रिय टाइमर</string>
 	<string name="title_upcoming_reminders">आगामी अनुस्मारक</string>
-	<string name="title_dismissed_alarms">अलार्म खारिज कर दिया</string>
 	<string name="title_missed_alarm">अलार्म नहीं बजा</string>
 	<string name="title_missed_alarms">छूटे हुए अलार्म</string>
-	<string name="title_snoozed_alarms">स्नूज़ किए गए अलार्म</string>
-	<string name="title_created_alarms">अलार्म बनाए गए</string>
-	<string name="title_deleted_alarms">हटाए गए अलार्म</string>
-	<string name="title_current_alarms">मौजूदा</string>
 	<string name="title_set_date">तिथि निर्धारित करें</string>
 	<string name="title_set_time">निर्धारित समय</string>
 	<string name="title_select_start_date">प्रारंभ तिथि चुनें</string>
@@ -386,8 +340,8 @@
 	<string name="description_onboarding_permission_post_notifications_request">अलार्म चलने के लिए आवश्यक है। यह ऐप को तब भी शुरू होने और चलते रहने की अनुमति देता है जब वह पहले से ही फोकस में न हो।</string>
 	<string name="description_onboarding_permission_system_alert_window_request">यह एक विशेष अनुमति है। इसका उपयोग यह सुनिश्चित करने के लिए किया जाता है कि अलार्म स्क्रीन दिखाई दे और ऑडियो चल सके। यह केवल Android 15 पर या डिवाइस से संबंधित किसी समस्या के कारण अलार्म न बजने की स्थिति में आवश्यक है।</string>
 	<string name="description_onboarding_how_to_use_features">कुछ चीज़ें छिपी हुई या भ्रामक हो सकती हैं। यहाँ बताया गया है कि उन चीज़ों को कैसे किया जाए।</string>
-	<string name="description_onboarding_how_to_copy_and_delete">अलार्म या टाइमर को कॉपी करने के लिए दाईं ओर स्वाइप करें और डिलीट करने के लिए बाईं ओर स्वाइप करें।</string>
-	<string name="description_onboarding_how_to_get_more_options">विस्तारित अलार्म/टाइमर में लगभग किसी भी बटन को देर तक दबाकर आप अधिक विकल्प प्राप्त कर सकते हैं। आप अलार्म कार्ड पर भी इसे आज़मा सकते हैं, जिससे आपको "अगला अलार्म छोड़ें" जैसे विकल्प मिलेंगे।</string>
+	<string name="description_onboarding_how_to_copy_and_delete">अलार्म को कॉपी करने के लिए दाईं ओर स्वाइप करें और डिलीट करने के लिए बाईं ओर स्वाइप करें।</string>
+	<string name="description_onboarding_how_to_get_more_options">विस्तारित अलार्म में लगभग किसी भी बटन को देर तक दबाकर आप अधिक विकल्प प्राप्त कर सकते हैं। आप अलार्म कार्ड पर भी इसे आज़मा सकते हैं, जिससे आपको "अगला अलार्म छोड़ें" जैसे विकल्प मिलेंगे।</string>
 	<string name="description_onboarding_how_to_change_appearance">सभी अनुकूलन विकल्पों को खोजने के लिए सेटिंग्स > दिखावट पर जाएं और ऐप को अपनी इच्छानुसार प्रदर्शित करें।</string>
 	<string name="description_slide_to_snooze">स्नूज़ करने के लिए स्लाइड करें</string>
 	<string name="description_slide_to_dismiss">खारिज करने के लिए स्लाइड करें</string>
@@ -395,7 +349,6 @@
 	<string name="description_no_notification">अधिसूचनाएं न दिखाएं.</string>
 	<string name="description_upcoming_reminder">आगामी सक्रिय होने वाले अलार्मों के लिए अनुस्मारक।</string>
 	<string name="description_active_alarm">वर्तमान में सक्रिय अलार्म.</string>
-	<string name="description_active_timer">वर्तमान में सक्रिय टाइमर.</string>
 	<string name="description_missed_alarm">अलार्म जो स्वचालित रूप से खारिज हो जाते हैं।</string>
 	<string name="description_skipped_alarm">अलार्म जो छोड़ दिए गए हैं.</string>
 	<string name="description_color">हेक्स रंग</string>
@@ -405,12 +358,8 @@
 	<string name="description_should_show_card_button_labels_false">बटनों पर केवल आइकन ही दिखाई देगा।</string>
 	<string name="description_media">संगीत या रिंगटोन</string>
 	<string name="description_scan_nfc_tag_alarm">जब यह अलार्म बजेगा तो उसे बंद करने के लिए स्कैन किए गए NFC टैग की आवश्यकता होगी।</string>
-	<string name="description_scan_nfc_tag_timer">जब यह टाइमर बंद हो जाएगा तो इसे बंद करने के लिए स्कैन किए गए NFC टैग की आवश्यकता होगी।</string>
 	<string name="description_select_nfc_tag_alarm">एक NFC टैग चुनें जो इस अलार्म के बजने पर उसे बंद करने के लिए ज़रूरी होगा। अगर एक से ज़्यादा टैग चुने गए हैं, तो उनका इस्तेमाल इस अलार्म को बंद करने के लिए भी किया जा सकता है।</string>
-	<string name="description_select_nfc_tag_timer">एक NFC टैग चुनें जो इस टाइमर के बंद होने पर उसे बंद करने के लिए ज़रूरी होगा। अगर एक से ज़्यादा टैग चुने गए हैं, तो उनका इस्तेमाल भी इस टाइमर को बंद करने के लिए किया जा सकता है।</string>
 	<string name="description_nfc_tag_dismiss_order">ऊपर दिए गए NFC टैग्स को हटाने का क्रम। इसे सक्षम करने का अर्थ है कि हटाने के लिए सभी चयनित NFC टैग्स को स्कैन करना होगा।</string>
-	<string name="description_start_timer_on_single_nfc_tag_scan">जब ऐप चल रहा हो और NFC टैग स्कैन किया गया हो (इस स्क्रीन में नहीं), तो यह स्वचालित रूप से यह टाइमर शुरू कर देगा।</string>
-	<string name="description_start_timer_on_multiple_nfc_tag_scan">जब ऐप चल रहा हो और चयनित NFC टैग में से एक को स्कैन किया जाता है (इस स्क्रीन में नहीं), तो यह स्वचालित रूप से इस टाइमर को शुरू कर देगा।</string>
 	<string name="description_add_or_replace_nfc_tag">क्या एनएफसी टैग को उन एनएफसी टैग की सूची में जोड़ा जाना चाहिए जो इस अलार्म को खारिज कर सकते हैं, या क्या इसे इस अलार्म द्वारा उपयोग किए जा रहे किसी भी एनएफसी टैग को प्रतिस्थापित करना चाहिए?</string>
 	<string name="description_save_nfc_tag">आप इस NFC टैग को नाम देकर, इसे दोबारा स्कैन किए बिना, पुनः उपयोग कर सकते हैं।</string>
 	<string name="description_repeat_frequency">अलार्म को एक निश्चित अंतराल पर (प्रत्येक X समय अंतराल पर) दोहराएँ। ध्यान दें: मिनट, घंटे या दिन चुनने से अलार्म के सभी दिनों का डेटा हट जाएगा।</string>
@@ -421,21 +370,15 @@
 	<string name="description_flashlight_brightness_level">टॉर्च की चमक का स्तर.</string>
 	<string name="description_flashlight_blink_on_off">टॉर्च को निर्धारित समय पर चालू और बंद करें।</string>
 	<string name="description_text_to_speech_what_to_say_alarm">अलार्म सक्रिय होने पर टेक्स्ट-टू-स्पीच के माध्यम से क्या कहना है।</string>
-	<string name="description_text_to_speech_what_to_say_timer">जब टाइमर सक्रिय हो तो टेक्स्ट-टू-स्पीच के साथ क्या कहना है।</string>
 	<string name="description_text_to_speech_speak_frequency">उपरोक्त चयनित आइटम को कितनी बार कहना है।</string>
 	<string name="description_text_to_speech_speech_rate">टेक्स्ट-टू-स्पीच को कितनी तेजी से बोलना चाहिए।</string>
 	<string name="description_volume_gradually_increase_volume_alarm">अलार्म की आवाज़ को निर्धारित आवृत्ति पर बढ़ाएँ।</string>
-	<string name="description_volume_gradually_increase_volume_timer">टाइमर की आवाज़ को निर्धारित आवृत्ति पर बढ़ाएँ।</string>
 	<string name="description_volume_restrict_volume_alarm">अलार्म बजने पर आवाज़ कम नहीं की जा सकती।</string>
-	<string name="description_volume_restrict_volume_timer">टाइमर बंद होने के बाद वॉल्यूम कम नहीं किया जा सकता है।</string>
 	<string name="description_dismiss_options_auto_dismiss_alarm">निर्धारित अवधि के बाद अलार्म अपने आप बंद हो जाएगा।</string>
-	<string name="description_dismiss_options_auto_dismiss_timer">निर्धारित अवधि के बाद टाइमर अपने आप बंद हो जाता है।</string>
 	<string name="description_dismiss_options_dismiss_early">अलार्म को सक्रिय होने से पहले ही बंद कर दें।</string>
 	<string name="description_dismiss_options_dismiss_early_notification">अलार्म को समय से पहले बंद करने के लिए अधिसूचना दिखाएं।</string>
 	<string name="description_dismiss_options_delete_after_dismissed_alarm">अलार्म बंद होने के बाद उसे हटा दिया जाएगा।</string>
-	<string name="description_dismiss_options_delete_after_dismissed_timer">टाइमर को खारिज करने के बाद उसे हटा दिया जाएगा।</string>
 	<string name="description_dismiss_options_volume_dismiss_alarm">वॉल्यूम बढ़ाने या घटाने वाले बटन को दबाकर अलार्म बंद करें।</string>
-	<string name="description_dismiss_options_volume_dismiss_timer">वॉल्यूम बढ़ाने या घटाने वाले बटन को दबाकर टाइमर को बंद करें।</string>
 	<string name="description_snooze_options_auto_snooze">निर्धारित अवधि के बाद अलार्म स्वचालित रूप से बंद हो जाएगा।</string>
 	<string name="description_snooze_options_max_snooze">अलार्म को अधिकतम कितनी बार स्नूज़ किया जा सकता है।</string>
 	<string name="description_snooze_options_snooze_duration">अलार्म को स्नूज़ करने के लिए समय की मात्रा.</string>
@@ -450,7 +393,6 @@
 	<string name="description_setting_appearance">ऐप का लुक कस्टमाइज़ करें</string>
 	<string name="description_setting_about">ऐप के बारे में जानकारी</string>
 	<string name="description_setting_help">अगर आपको कोई समस्या या सुझाव हो तो मुझे बताएं।</string>
-	<string name="description_setting_statistics">देखें कि आपने कितने समय तक स्नूज़ किया है, और भी बहुत कुछ</string>
 	<string name="description_setting_manage_nfc_tags">सहेजे गए NFC टैग्स को हटाएं या उनका नाम बदलें</string>
 	<string name="description_setting_support">सहायता की बहुत सराहना की जाएगी, लेकिन कोई दबाव नहीं! यह ऐप हमेशा मुफ़्त रहेगा</string>
 	<string name="description_setting_import_export">अपना समस्त सहेजा गया डेटा आयात या निर्यात करें</string>
@@ -506,7 +448,6 @@
 	<string name="message_share_logs_with_developer">समस्या उत्पन्न होने का कारण पता लगाने के लिए कृपया मुझे लॉग ईमेल करें।</string>
 	<string name="message_send_email">किसी भी समस्या, प्रश्न या सुझाव के लिए बेझिझक मुझे ईमेल करें।</string>
 	<string name="description_audio_sources_alarm">अलार्म बजाने के लिए ऑडियो चैनल.</string>
-	<string name="description_audio_sources_timer">टाइमर चलाने के लिए ऑडियो चैनल.</string>
 	<string name="description_widget_alarm_example">पूर्वावलोकन में दिखाया गया अलार्म केवल एक उदाहरण है।</string>
 	<string name="description_text_to_speech_voice">टेक्स्ट-टू-स्पीच के लिए उपयोग की जाने वाली आवाज़।</string>
 	<string name="description_only_show_app_alarms">विजेट में केवल इस ऐप के अलार्म ही दिखाए जाएंगे।</string>
@@ -514,7 +455,6 @@
 
 	<!-- Content descriptions -->
 	<string name="cd_alarm_list">अलार्मों की सूची यहां दिखाई जाएगी।</string>
-	<string name="cd_timer_list">टाइमर की सूची यहां दिखाई जाएगी.</string>
 	<string name="cd_nfc_tag_list">एनएफसी टैग की सूची यहां दिखाई जाएगी।</string>
 	<string name="cd_fab_add_alarm">नया अलार्म जोड़ें.</string>
 	<string name="cd_fab_launch_system_file_browser">सिस्टम फ़ाइल ब्राउज़र लॉन्च करें.</string>
@@ -531,7 +471,6 @@
 	<string name="cd_request_permission_schedule_exact_alarm">सटीक अलार्म शेड्यूल करने का अनुरोध करें.</string>
 	<string name="cd_request_permission_system_alert_window">अन्य ऐप्स पर ऐप प्रदर्शित करने की अनुमति का अनुरोध करें.</string>
 	<string name="cd_whats_new">ऐप के इस संस्करण में नई वस्तुओं की सूची।</string>
-	<string name="cd_scan_nfc">एनएफसी टैग स्कैन करें.</string>
 	<string name="cd_alarm_slider_arrow">अपनी उंगली स्वाइप करने का निर्देश.</string>
 	<string name="cd_dismiss_alarm">अलार्म बंद करें.</string>
 	<string name="cd_snooze_alarm">अलार्म को स्नूज़ करें।</string>
@@ -640,8 +579,8 @@
 
 	<!-- Plural misc -->
 	<plurals name="import_cleared_media_due_to_not_found">
-		<item quantity="one">मीडिया न मिलने के कारण %1$d अलार्म/टाइमर में मीडिया साफ़ कर दिया गया।</item>
-		<item quantity="other">मीडिया न मिलने के कारण %1$d अलार्म/टाइमर में मीडिया साफ़ कर दिया गया।</item>
+		<item quantity="one">मीडिया न मिलने के कारण %1$d अलार्म में मीडिया साफ़ कर दिया गया।</item>
+		<item quantity="other">मीडिया न मिलने के कारण %1$d अलार्म में मीडिया साफ़ कर दिया गया।</item>
 	</plurals>
 
 	<string name="float_duration_seconds">{count, plural, one{{count} दूसर} other{{count} सेकंड}}</string>

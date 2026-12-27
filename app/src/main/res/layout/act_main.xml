@@ -1,87 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.view.insets.ProtectionLayout
+<androidx.constraintlayout.widget.ConstraintLayout
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
-	android:id="@+id/protection_layout"
+	android:id="@+id/constraint_layout"
 	android:layout_width="match_parent"
-	android:layout_height="match_parent">
+	android:layout_height="match_parent"
+	android:background="@color/black">
 
-	<androidx.constraintlayout.widget.ConstraintLayout
-		android:id="@+id/constraint_layout"
+	<!-- Toolbar -->
+	<com.google.android.material.appbar.AppBarLayout
+		android:id="@+id/tb_app_bar_layout"
 		android:layout_width="match_parent"
-		android:layout_height="match_parent"
-		android:background="@color/black">
+		android:layout_height="wrap_content"
+		app:layout_constraintTop_toTopOf="parent">
 
-		<!-- Toolbar -->
-		<com.google.android.material.appbar.AppBarLayout
-			android:id="@+id/tb_app_bar_layout"
+		<com.google.android.material.appbar.MaterialToolbar
+			android:id="@+id/tb_top_bar"
 			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			app:layout_constraintTop_toTopOf="parent">
-
-			<com.google.android.material.appbar.MaterialToolbar
-				android:id="@+id/tb_top_bar"
-				android:layout_width="match_parent"
-				android:layout_height="@dimen/top_bar_height"
-				android:background="@color/black"
-				app:title="@string/app_name"
-				/>
-		</com.google.android.material.appbar.AppBarLayout>
-
-		<!-- Navigation host -->
-		<androidx.fragment.app.FragmentContainerView
-			android:id="@+id/hello_content"
-			android:layout_width="match_parent"
-			android:layout_height="0dp"
-			android:name="androidx.navigation.fragment.NavHostFragment"
-			app:defaultNavHost="true"
-			app:navGraph="@navigation/nav_main_fragments"
-			app:layout_constraintTop_toBottomOf="@id/tb_app_bar_layout"
-			app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
+			android:layout_height="@dimen/top_bar_height"
+			android:background="@color/black"
+			app:title="@string/app_name"
 			/>
+	</com.google.android.material.appbar.AppBarLayout>
 
-		<!-- Settings navigation host -->
-		<androidx.fragment.app.FragmentContainerView
-			android:id="@+id/settings_media_content"
-			android:layout_width="match_parent"
-			android:layout_height="0dp"
-			android:name="androidx.navigation.fragment.NavHostFragment"
-			app:defaultNavHost="false"
-			app:layout_constraintTop_toBottomOf="@id/tb_app_bar_layout"
-			app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
-			/>
+	<!-- Navigation host -->
+	<androidx.fragment.app.FragmentContainerView
+		android:id="@+id/hello_content"
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:name="androidx.navigation.fragment.NavHostFragment"
+		app:defaultNavHost="true"
+		app:navGraph="@navigation/nav_main_fragments"
+		app:layout_constraintTop_toBottomOf="@id/tb_app_bar_layout"
+		app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
+		/>
 
-		<!-- Floating action button -->
-		<com.google.android.material.floatingactionbutton.FloatingActionButton
-			android:id="@+id/floating_action_button"
-			android:contentDescription="@string/cd_fab_add_alarm"
-			android:layout_width="@dimen/isz_attention"
-			android:layout_height="@dimen/isz_attention"
-			android:layout_marginBottom="24dp"
-			android:src="@drawable/plus"
-			app:shapeAppearanceOverlay="@style/Shape.Circle"
-			app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintEnd_toEndOf="parent"
-			/>
+	<!-- Settings navigation host -->
+	<androidx.fragment.app.FragmentContainerView
+		android:id="@+id/settings_media_content"
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:name="androidx.navigation.fragment.NavHostFragment"
+		app:defaultNavHost="false"
+		app:layout_constraintTop_toBottomOf="@id/tb_app_bar_layout"
+		app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
+		/>
 
-		<!-- Bottom navigation -->
-		<com.google.android.material.bottomnavigation.BottomNavigationView
-			android:id="@+id/bottom_navigation"
-			android:layout_width="match_parent"
-			android:layout_height="@dimen/bottom_nav_height"
-			android:layout_gravity="bottom"
-			android:minHeight="@dimen/bottom_nav_height"
-			app:backgroundTint="@color/black"
-			app:itemIconSize="@dimen/isz_normal"
-			app:itemIconTint="@color/bottom_navigation_view_color"
-			app:itemTextColor="@color/bottom_navigation_view_color"
-			app:labelVisibilityMode="labeled"
-			app:itemPaddingTop="@dimen/tiny"
-			app:itemPaddingBottom="@dimen/nudge"
-			app:menu="@menu/menu_bottom_navigation"
-			app:layout_behavior="@string/hide_bottom_view_on_scroll_behavior"
-			app:layout_constraintBottom_toBottomOf="parent"
-			/>
-	</androidx.constraintlayout.widget.ConstraintLayout>
-</androidx.core.view.insets.ProtectionLayout>
+	<!-- Floating action button -->
+	<com.google.android.material.floatingactionbutton.FloatingActionButton
+		android:id="@+id/floating_action_button"
+		android:contentDescription="@string/cd_fab_add_alarm"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginEnd="@dimen/medium"
+		android:layout_marginBottom="@dimen/medium"
+		android:src="@drawable/plus"
+		app:fabCustomSize="@dimen/fab_size"
+		app:maxImageSize="@dimen/isz_large"
+		app:elevation="@dimen/zero"
+		app:shapeAppearanceOverlay="@style/Shape.Circle"
+		app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
+		app:layout_constraintEnd_toEndOf="parent"
+		/>
+
+	<!-- Bottom navigation -->
+	<com.google.android.material.bottomnavigation.BottomNavigationView
+		android:id="@+id/bottom_navigation"
+		android:layout_width="match_parent"
+		android:layout_height="@dimen/bottom_nav_height"
+		android:layout_gravity="bottom"
+		android:minHeight="@dimen/bottom_nav_height"
+		app:backgroundTint="@color/black"
+		app:elevation="@dimen/zero"
+		app:itemActiveIndicatorStyle="@null"
+		app:itemIconSize="@dimen/isz_normal"
+		app:itemIconTint="@color/bottom_navigation_view_color"
+		app:itemTextAppearanceActive="@style/TextAppearance.Tab"
+		app:itemTextAppearanceInactive="@style/TextAppearance.Tab"
+		app:itemTextColor="@color/bottom_navigation_view_color"
+		app:labelVisibilityMode="labeled"
+		app:itemPaddingTop="@dimen/small"
+		app:itemPaddingBottom="@dimen/small"
+		app:menu="@menu/menu_bottom_navigation"
+		app:layout_behavior="@string/hide_bottom_view_on_scroll_behavior"
+		app:layout_constraintBottom_toBottomOf="parent"
+		/>
+</androidx.constraintlayout.widget.ConstraintLayout>

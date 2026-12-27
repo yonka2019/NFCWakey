@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<dimen name="ringing_icon">96dp</dimen>
+	<dimen name="ringing_nfc_bottom">180dp</dimen>
+	<dimen name="ringing_row_bottom">126dp</dimen>
+	<dimen name="ringing_top">28dp</dimen>
+	<dimen name="tsz_ringing_time">136dp</dimen>
+	<dimen name="tsz_ringing_time_12_hour">104dp</dimen>
+
+</resources>

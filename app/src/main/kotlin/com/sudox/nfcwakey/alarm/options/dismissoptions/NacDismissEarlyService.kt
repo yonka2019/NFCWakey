@@ -1,0 +1,114 @@
+package com.sudox.nfcwakey.alarm.options.dismissoptions
+
+import android.content.Context
+import android.content.Intent
+import android.os.IBinder
+import androidx.annotation.OptIn
+import androidx.media3.common.util.UnstableApi
+import com.sudox.nfcwakey.alarm.db.NacAlarm
+import com.sudox.nfcwakey.log.NacLog
+import com.sudox.nfcwakey.system.NacLifecycleService
+import com.sudox.nfcwakey.system.addAlarm
+import com.sudox.nfcwakey.system.getAlarm
+
+/**
+ * Dismiss early notification service.
+ */
+@OptIn(UnstableApi::class)
+class NacDismissEarlyService
+	: NacLifecycleService()
+{
+
+	/**
+	 * Called when the service is bound.
+	 */
+	override fun onBind(intent: Intent): IBinder?
+	{
+		// Super
+		super.onBind(intent)
+
+		return null
+	}
+
+	/**
+	 * Called when the service is started.
+	 */
+	@Suppress("deprecation")
+	@UnstableApi
+	override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int
+	{
+		// Super
+		super.onStartCommand(intent, flags, startId)
+
+		NacLog.i("Starting dismiss early service. Action=${intent?.action}")
+
+		// Attempt to get the alarm from the intent
+		val alarm = intent?.getAlarm()
+
+		// Check the intent action
+		when (intent?.action)
+		{
+
+			// Clear the notification by stopping the service
+			ACTION_STOP_SERVICE -> stopThisService()
+
+			// Normal. Show the notification
+			else ->
+			{
+				// Create the reminder notification
+				val notification = NacDismissEarlyNotification(this, alarm)
+
+				// Start the service in the foreground
+				showForegroundNotification {
+					startForeground(notification.id, notification.build())
+				}
+
+				NacLog.i("Showing dismiss early notification in service")
+			}
+
+		}
+
+		return START_NOT_STICKY
+	}
+
+	companion object
+	{
+
+		/**
+		 * Action to clear the notification and stop the service.
+		 */
+		private const val ACTION_STOP_SERVICE = "com.sudox.nfcwakey.alarm.options.dismissearly.ACTION_STOP_SERVICE"
+
+		/**
+		 * Create an intent that will be used to start the foreground upcoming
+		 * reminder service.
+		 *
+		 * @param context A context.
+		 * @param alarm   An alarm.
+		 *
+		 * @return The Foreground service intent.
+		 */
+		fun getStartIntent(context: Context, alarm: NacAlarm?): Intent
+		{
+			// Create an intent with the alarm service
+			return Intent(context, NacDismissEarlyService::class.java)
+				.addAlarm(alarm)
+		}
+
+		/**
+		 * Stop the service.
+		 */
+		fun stopService(context: Context, alarm: NacAlarm?)
+		{
+			// Create the stop intent
+			val intent = Intent(ACTION_STOP_SERVICE, null, context, NacDismissEarlyService::class.java)
+				.addAlarm(alarm)
+
+
+			// Stop the service
+			context.stopService(intent)
+		}
+
+	}
+
+}

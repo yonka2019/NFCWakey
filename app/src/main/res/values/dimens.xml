@@ -25,17 +25,12 @@
 	<dimen name="isz_large">32dp</dimen>
 	<dimen name="isz_xlarge">36dp</dimen>
 	<dimen name="isz_xxlarge">40dp</dimen>
-	<dimen name="isz_xxxlarge">44dp</dimen>
 	<dimen name="isz_attention">54dp</dimen>
 	<dimen name="isz_focus">72dp</dimen>
-	<dimen name="isz_action_button">78dp</dimen>
 	<dimen name="isz_numpad">88dp</dimen>
-	<dimen name="isz_actionpad">88dp</dimen>
-	<dimen name="isz_dismiss_large">30dp</dimen>
 
 	<!-- Text -->
 	<dimen name="tsz_tiny">10sp</dimen>
-	<dimen name="tsz_label">11sp</dimen>
 	<dimen name="tsz_caption">12sp</dimen>
 	<dimen name="tsz_small">14sp</dimen>
 	<dimen name="tsz_normal">16sp</dimen>
@@ -45,10 +40,11 @@
 	<dimen name="tsz_xxlarge">24sp</dimen>
 	<dimen name="tsz_huge">28sp</dimen>
 	<dimen name="tsz_xhuge">32sp</dimen>
-	<dimen name="tsz_xxhuge">36sp</dimen>
-	<dimen name="tsz_attention">40sp</dimen>
 	<dimen name="tsz_time">46sp</dimen>
-	<dimen name="tsz_dummy">52sp</dimen>
+	<dimen name="tsz_time_open">62dp</dimen>
+	<dimen name="tsz_next_alarm">116dp</dimen>
+	<dimen name="tsz_ringing_time">104dp</dimen>
+	<dimen name="tsz_ringing_time_12_hour">88dp</dimen>
 	<dimen name="tsz_widget">78sp</dimen>
 
 	<!-- Sizing -->
@@ -57,17 +53,37 @@
 	<dimen name="row_height">56dp</dimen>
 	<dimen name="radius">14dp</dimen>
 	<dimen name="radius_input">14dp</dimen>
-	<dimen name="radius_card">20dp</dimen>
-	<dimen name="radius_sheet">28dp</dimen>
+	<dimen name="radius_card">28dp</dimen>
+	<dimen name="radius_sheet">32dp</dimen>
 	<dimen name="card_margin_horizontal">12dp</dimen>
-	<dimen name="card_margin_vertical">5dp</dimen>
-	<dimen name="card_padding">20dp</dimen>
-	<dimen name="radius_day_filled">16dp</dimen>
-	<dimen name="radius_day_outlined">16dp</dimen>
+	<dimen name="card_margin_vertical">2dp</dimen>
+	<dimen name="card_padding">12dp</dimen>
+	<dimen name="radius_day">22dp</dimen>
+	<dimen name="radius_tile">18dp</dimen>
+	<dimen name="radius_pill">32dp</dimen>
 	<dimen name="fab_margin">88dp</dimen>
+	<dimen name="fab_size">64dp</dimen>
+	<dimen name="day_size">38dp</dimen>
+	<dimen name="tile_height">68dp</dimen>
+	<dimen name="pill_height">52dp</dimen>
+	<dimen name="sky_height">212dp</dimen>
+	<dimen name="sky_min_height">48dp</dimen>
+	<dimen name="sky_time_height">128dp</dimen>
+	<dimen name="sky_time_top">16dp</dimen>
+	<dimen name="sky_message_top">148dp</dimen>
 	<dimen name="top_bar_height">64dp</dimen>
-	<dimen name="bottom_nav_height">64dp</dimen>
-	<dimen name="action_row_height">92dp</dimen>
+	<dimen name="bottom_nav_height">76dp</dimen>
+	<dimen name="ringing_button">96dp</dimen>
+	<dimen name="ringing_horizon">34dp</dimen>
+	<dimen name="ringing_horizon_buttons">46dp</dimen>
+	<dimen name="ringing_icon">72dp</dimen>
+	<dimen name="ringing_nfc_bottom">120dp</dimen>
+	<dimen name="ringing_row_bottom">112dp</dimen>
+	<dimen name="ringing_top">12dp</dimen>
+	<dimen name="snooze_bars_height">126dp</dimen>
+	<dimen name="dropdown_small">96dp</dimen>
+	<dimen name="dropdown_medium">108dp</dimen>
+	<dimen name="dropdown_large">124dp</dimen>
 	<dimen name="action_row_landscape_width">420dp</dimen>
 
 </resources>

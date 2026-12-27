@@ -35,12 +35,12 @@ android {
 	}
 
 	defaultConfig {
-		applicationId = "com.nfcalarmclock"
+		applicationId = "com.sudox.nfcwakey"
 		// 26: Wakey (Sleep tab) uses java.time
 		minSdk = 26
 		targetSdk = 36
-		versionCode = 669
-		versionName = "12.8.1"
+		versionCode = 670
+		versionName = "13.0.0"
 	}
 
 	// Configuration for signing the app on release builds. The keystore.properties file must exist
@@ -124,13 +124,13 @@ android {
     }
 
 	// Data binding
-	namespace = "com.nfcalarmclock"
+	namespace = "com.sudox.nfcwakey"
 	dataBinding.enable = true
 
 }
 
 // Set output filename
-val outputName = "NFC-Alarm-Clock-${android.defaultConfig.versionName}-phone"
+val outputName = "NFCWakey-${android.defaultConfig.versionName}"
 
 base {
 	archivesName = outputName

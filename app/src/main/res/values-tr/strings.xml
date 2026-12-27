@@ -2,8 +2,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<!-- App -->
-	<string name="app_name">NFC Alarm Saati</string>
-	<string name="app_developer">Gabe Gonzalez</string>
+	<string name="app_name">NFC Wakey Alarm</string>
+	<string name="app_developer">SudoX</string>
 
 	<!-- Consolidate -->
 	<string name="version">Sürüm</string>
@@ -39,35 +39,13 @@
 	<string name="word_of">ile ilgili</string>
 	<string name="word_alarm">Alarm</string>
 	<string name="word_alarms">Alarmlar</string>
-	<string name="word_timer">Zamanlayıcı</string>
-	<string name="word_timers">Zamanlayıcılar</string>
 	<string name="word_reminder">Hatırlatma</string>
-	<string name="word_more">Daha</string>
 	<string name="word_allow">İzin vermek</string>
 	<string name="word_back">Geri</string>
 	<string name="word_next">Sonraki</string>
 	<string name="word_finish">Sona ermek</string>
 	<string name="word_once">Bir kere</string>
 	<string name="word_unlimited">Sınırsız</string>
-	<string name="letter_h">sa</string>
-	<string name="letter_m">dk</string>
-	<string name="letter_s">sn</string>
-	<string name="number00">00</string>
-	<string name="number0">0</string>
-	<string name="number1">1</string>
-	<string name="number2">2</string>
-	<string name="number3">3</string>
-	<string name="number4">4</string>
-	<string name="number5">5</string>
-	<string name="number6">6</string>
-	<string name="number7">7</string>
-	<string name="number8">8</string>
-	<string name="number9">9</string>
-
-	<!-- Timer add time -->
-	<string name="timer_add_1min">+ 1dk</string>
-	<string name="timer_add_30sec">+ 30s</string>
-	<string name="timer_add_5sec">+ 5s</string>
 
 	<!-- States -->
 	<string name="state_unknown">Bilinmiyor</string>
@@ -79,9 +57,6 @@
 	<string name="action_alarm_dismiss_early">Erken taburcu et</string>
 	<string name="action_alarm_copy">Kopyala</string>
 	<string name="action_alarm_delete">Silmek</string>
-	<string name="action_timer_pause">Duraklat</string>
-	<string name="action_timer_resume">Sürdürmek</string>
-	<string name="action_timer_stop">Durmak</string>
 	<string name="action_yes">Evet</string>
 	<string name="action_no">Hayir</string>
 	<string name="action_ok">Tamam</string>
@@ -130,7 +105,7 @@
 	<string name="label_snoozed_statistic">uyukladı</string>
 	<string name="label_created_statistic_header">Oluşturulan Zaman</string>
 	<string name="label_deleted_statistic_header">Silinme Zamanı, İsim, Alarm Saati</string>
-	<string name="label_dismissed_statistic_header">Çıkış Saati, İsim, Alarm Saati, NFC Kullanımı</string>
+	<string name="label_dismissed_statistic_header">Çıkış Saati, İsim, Alarm Saati, NFC Kullanımı,Time To Get Up (seconds)</string>
 	<string name="label_missed_statistic_header">Kaçırılan Saat, İsim, Alarm Saati</string>
 	<string name="label_snoozed_statistic_header">Erteleme Süresi, İsim, Alarm Saati, Erteleme Süresi (saniye)</string>
 	<string name="label_clock_widget">Saat</string>
@@ -158,22 +133,15 @@
 	<string name="message_no_alarms_scheduled">Hiçbir alarm planlanmadı.</string>
 	<string name="message_alarm_repeat_disabled">Alarmı tekrarlamayın.</string>
 	<string name="message_alarm_repeat_enabled">Tekrarlanan alarm</string>
-	<string name="message_timer_repeat_disabled">Zamanlayıcıyı tekrarlamayın.</string>
-	<string name="message_timer_repeat_enabled">Tekrar zamanlayıcısı</string>
 	<string name="message_vibrate_disabled">Titreşimi kapat</string>
 	<string name="message_vibrate_enabled">Açıkken titreştirin</string>
 	<string name="message_flashlight_disabled">El feneri kullanmayın.</string>
 	<string name="message_flashlight_enabled">El feneri kullanın.</string>
 	<string name="message_alarm_copy">Kopyalanan alarm</string>
-	<string name="message_timer_copy">Kopyalanmış zamanlayıcı</string>
 	<string name="message_alarm_delete">Silinen alarm</string>
-	<string name="message_timer_delete">Zamanlayıcı silindi</string>
 	<string name="message_alarm_restore">Alarm geri yüklendi.</string>
-	<string name="message_timer_restore">Zamanlayıcı geri yüklendi</string>
 	<string name="message_alarm_dismiss">Alarm kapatıldı.</string>
 	<string name="message_alarm_snooze">Alarmı erteledim</string>
-	<string name="message_timer_dismiss">Zamanlayıcı kapatıldı</string>
-	<string name="message_statistics_started_on">İstatistikler şu tarihte başladı:</string>
 	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Gerekli</string>
 	<string name="message_optional">İsteğe bağlı</string>
@@ -182,8 +150,7 @@
 	<string name="message_reset_statistics">Tüm istatistikleri sıfırlamak istediğinizden emin misiniz?</string>
 	<string name="message_tts_current_time">Şu anki zaman</string>
 	<string name="message_tts_alarm_name">Alarmın adı</string>
-	<string name="message_tts_timer_name">Zamanlayıcının adı</string>
-	<string name="message_statistics_email_subject">NFC Alarm Saati İstatistikleri</string>
+	<string name="message_statistics_email_subject">NFC Wakey Alarm İstatistikleri</string>
 	<string name="message_skip_general_alarm">Alarm atlanacak.</string>
 	<string name="message_skip_named_alarm">&lt;b>%1$s&lt;/b> atlanacaktır.</string>
 	<string name="message_skip_airplane_mode_alarm">Uçak modu nedeniyle alarm atlanıyor.</string>
@@ -212,7 +179,6 @@
 	<string name="error_message_active_delete">Aktif bir alarm silinemiyor.</string>
 	<string name="error_message_active_modify">Aktif bir alarmı değiştirmek mümkün değil.</string>
 	<string name="error_message_max_alarms">Oluşturulan maksimum alarm sayısı</string>
-	<string name="error_message_max_timers">Oluşturulan maksimum zamanlayıcı sayısı</string>
 	<string name="error_message_nfc_mismatch">NFC etiketi, kaydedilen etiketle eşleşmiyor.</string>
 	<string name="error_message_nfc_unsupported">Cihazınız NFC\'yi desteklemiyor.</string>
 	<string name="error_message_nfc_name_exists">Bu isim zaten kullanılıyor.</string>
@@ -226,7 +192,6 @@
 	<string name="error_message_play_audio">Ses oynatılamıyor.</string>
 	<string name="error_message_google_play_billing">Google Play Store\'a bağlanırken hata oluştu.</string>
 	<string name="error_message_text_to_speech_audio_focus">Metin okuma özelliğini kullanamıyorum.</string>
-	<string name="error_message_enter_timer_duration">Bir süre girin</string>
 	<string name="error_message_unable_to_volume_dismiss_nfc_alarm">Ses düğmesiyle NFC alarmını kapatmak mümkün değil.</string>
 	<string name="error_message_unable_to_email">E-posta taslağı oluşturulamadı.</string>
 	<string name="error_message_unable_to_email_statistics">İstatistikleri e-posta ile gönderemiyorum.</string>
@@ -254,10 +219,6 @@
 	<string name="error_message_out_of_memory">Bellek yetersizliği nedeniyle bu sorunun neden kaynaklandığını anlamak için lütfen bana e-posta gönderin.</string>
 
 	<!-- Titles -->
-	<string name="title_timer_main">NFC Zamanlayıcı</string>
-	<string name="title_timer_add">Zamanlayıcı ekle</string>
-	<string name="title_timer_edit">Zamanlayıcıyı düzenle</string>
-	<string name="title_timer_active">Aktif zamanlayıcı</string>
 	<string name="title_select_media">Medya seçin</string>
 	<string name="title_settings">Ayarlar</string>
 	<string name="title_options">Seçenekler</string>
@@ -266,7 +227,6 @@
 	<string name="title_scan_nfc_tag">NFC etiketini tarayın</string>
 	<string name="title_select_nfc_tag">NFC etiketini/etiketlerini seçin</string>
 	<string name="title_nfc_tag_dismiss_order">Reddetme emri</string>
-	<string name="title_start_timer_on_nfc_tag_scan">Tarama işleminde zamanlayıcıyı başlat</string>
 	<string name="title_add_or_replace_nfc_tag">Ekle veya değiştir…</string>
 	<string name="title_using_nfc_tag">NFC etiketi kullanımı:</string>
 	<string name="title_save_nfc_tag">NFC etiketini kaydedin</string>
@@ -277,15 +237,9 @@
 	<string name="title_select_next_alarm_format">Bir format seçin</string>
 	<string name="title_folder_selected">Bir klasör seçtiniz.</string>
 	<string name="title_active_alarms">Aktif alarmlar</string>
-	<string name="title_active_timers">Aktif zamanlayıcılar</string>
 	<string name="title_upcoming_reminders">Yaklaşan hatırlatmalar</string>
-	<string name="title_dismissed_alarms">Reddedilen alarmlar</string>
 	<string name="title_missed_alarm">Alarm kaçırıldı.</string>
 	<string name="title_missed_alarms">Kaçırılan alarmlar</string>
-	<string name="title_snoozed_alarms">Ertelenmiş alarmlar</string>
-	<string name="title_created_alarms">Oluşturulan alarmlar</string>
-	<string name="title_deleted_alarms">Silinen alarmlar</string>
-	<string name="title_current_alarms">Akım</string>
 	<string name="title_set_date">Tarih belirleyin</string>
 	<string name="title_set_time">Zamanı ayarlayın</string>
 	<string name="title_select_start_date">Başlangıç tarihini seçin</string>
@@ -386,8 +340,8 @@
 	<string name="description_onboarding_permission_post_notifications_request">Alarmların çalışması için gereklidir. Uygulamanın odaklanmış durumda olmadığı zamanlarda başlamasına ve çalışmaya devam etmesine olanak tanır.</string>
 	<string name="description_onboarding_permission_system_alert_window_request">Bu özel bir izindir. Alarm ekranının gösterilmesini ve sesin çalınmasını sağlamak için kullanılır. Yalnızca Android 15\'te veya alarmların çalışmadığı cihaza özgü bir sorun varsa gereklidir.</string>
 	<string name="description_onboarding_how_to_use_features">Bazı şeyler gizli veya kafa karıştırıcı olabilir. İşte bunları nasıl yapacağınız.</string>
-	<string name="description_onboarding_how_to_copy_and_delete">Alarmı veya zamanlayıcıyı kopyalamak için sağa, silmek için sola kaydırın.</string>
-	<string name="description_onboarding_how_to_get_more_options">Genişletilmiş bir alarm/zamanlayıcıda neredeyse herhangi bir düğmeye uzun süre basarak daha fazla seçeneğe erişebilirsiniz. Hatta "Sonraki alarmı atla" gibi seçeneklere erişmek için alarm kartında bile deneyebilirsiniz.</string>
+	<string name="description_onboarding_how_to_copy_and_delete">Alarmı kopyalamak için sağa, silmek için sola kaydırın.</string>
+	<string name="description_onboarding_how_to_get_more_options">Genişletilmiş bir alarmda neredeyse herhangi bir düğmeye uzun süre basarak daha fazla seçeneğe erişebilirsiniz. Hatta "Sonraki alarmı atla" gibi seçeneklere erişmek için alarm kartında bile deneyebilirsiniz.</string>
 	<string name="description_onboarding_how_to_change_appearance">Ayarlar > Görünüm bölümüne giderek tüm özelleştirme seçeneklerini bulabilir ve uygulamanın istediğiniz gibi görünmesini sağlayabilirsiniz.</string>
 	<string name="description_slide_to_snooze">Erteleme düğmesine kaydırın</string>
 	<string name="description_slide_to_dismiss">Kapatmak için kaydırın</string>
@@ -395,7 +349,6 @@
 	<string name="description_no_notification">Bildirimleri gösterme.</string>
 	<string name="description_upcoming_reminder">Yakında aktif hale gelecek olan alarmlar için hatırlatma.</string>
 	<string name="description_active_alarm">Şu anda aktif olan alarmlar.</string>
-	<string name="description_active_timer">Şu anda aktif olan zamanlayıcılar.</string>
 	<string name="description_missed_alarm">Otomatik olarak kapatılan alarmlar.</string>
 	<string name="description_skipped_alarm">Atlanan alarmlar.</string>
 	<string name="description_color">Hex rengi</string>
@@ -405,12 +358,8 @@
 	<string name="description_should_show_card_button_labels_false">Düğmelerde yalnızca simge görünecektir.</string>
 	<string name="description_media">Müzik veya zil sesi</string>
 	<string name="description_scan_nfc_tag_alarm">Alarm çaldığında, alarmı kapatmak için taranan NFC etiketine ihtiyaç duyulacaktır.</string>
-	<string name="description_scan_nfc_tag_timer">Zamanlayıcı çaldığında devre dışı bırakmak için taranan NFC etiketine ihtiyaç duyulacaktır.</string>
 	<string name="description_select_nfc_tag_alarm">Alarm çaldığında devre dışı bırakmak için gerekli olacak NFC etiketini seçin. Birden fazla etiket seçilirse, bu etiketler de alarmı devre dışı bırakmak için kullanılabilir.</string>
-	<string name="description_select_nfc_tag_timer">Zamanlayıcı çaldığında devre dışı bırakılması için gerekli olacak NFC etiketini seçin. Birden fazla etiket seçilirse, bu etiketler de zamanlayıcıyı devre dışı bırakmak için kullanılabilir.</string>
 	<string name="description_nfc_tag_dismiss_order">Yukarıdaki NFC etiketlerinin hangi sırayla devre dışı bırakılması gerektiği. Bu özelliği etkinleştirmek, devre dışı bırakılabilmeleri için seçilen tüm NFC etiketlerinin taranması gerektiği anlamına gelir.</string>
-	<string name="description_start_timer_on_single_nfc_tag_scan">Uygulama çalışırken ve NFC etiketi tarandığında (bu ekranda değil), bu zamanlayıcı otomatik olarak başlayacaktır.</string>
-	<string name="description_start_timer_on_multiple_nfc_tag_scan">Uygulama çalışırken ve seçilen NFC etiketlerinden biri tarandığında (bu ekranda değil), bu zamanlayıcı otomatik olarak başlayacaktır.</string>
 	<string name="description_add_or_replace_nfc_tag">NFC etiketi, bu alarmı devre dışı bırakabilen NFC etiketleri listesine mi eklenmeli, yoksa bu alarm tarafından kullanılan mevcut NFC etiketlerinin yerine mi geçmeli?</string>
 	<string name="description_save_nfc_tag">Bu NFC etiketini, tekrar taramanıza gerek kalmadan, ona bir isim vererek yeniden kullanabilirsiniz.</string>
 	<string name="description_repeat_frequency">Alarmı belirli bir sıklıkta (her X süre sonra) tekrarlayın. Not: Dakika, saat veya gün seçmek, alarmın tüm günlerini silecektir.</string>
@@ -421,21 +370,15 @@
 	<string name="description_flashlight_brightness_level">El fenerinin parlaklık seviyesi.</string>
 	<string name="description_flashlight_blink_on_off">Belirli sürelerle el fenerini açıp kapatın.</string>
 	<string name="description_text_to_speech_what_to_say_alarm">Alarm aktif olduğunda metin okuma özelliğiyle ne söylenmeli?</string>
-	<string name="description_text_to_speech_what_to_say_timer">Zamanlayıcı aktifken metin okuma özelliğiyle ne söylenmeli?</string>
 	<string name="description_text_to_speech_speak_frequency">Yukarıda seçilen maddeleri ne sıklıkla söylemeliyiz?</string>
 	<string name="description_text_to_speech_speech_rate">Metin okuma programının ne kadar hızlı konuşması gerektiği.</string>
 	<string name="description_volume_gradually_increase_volume_alarm">Alarmın ses seviyesini belirli bir sıklıkta artırın.</string>
-	<string name="description_volume_gradually_increase_volume_timer">Zamanlayıcının ses seviyesini belirli bir frekansta artırın.</string>
 	<string name="description_volume_restrict_volume_alarm">Alarm çaldığında ses seviyesi azaltılamaz.</string>
-	<string name="description_volume_restrict_volume_timer">Zamanlayıcı çaldığında ses seviyesi azaltılamaz.</string>
 	<string name="description_dismiss_options_auto_dismiss_alarm">Belirlenen süre sonunda alarmı otomatik olarak kapat.</string>
-	<string name="description_dismiss_options_auto_dismiss_timer">Belirtilen süre sonunda zamanlayıcıyı otomatik olarak kapat.</string>
 	<string name="description_dismiss_options_dismiss_early">Alarm aktif hale gelmeden önce onu devre dışı bırakın.</string>
 	<string name="description_dismiss_options_dismiss_early_notification">Alarmın erken kapatılabildiği durumlarda bildirim göster.</string>
 	<string name="description_dismiss_options_delete_after_dismissed_alarm">Alarm kapatıldıktan sonra silinecektir.</string>
-	<string name="description_dismiss_options_delete_after_dismissed_timer">Zamanlayıcı kapatıldıktan sonra silinecektir.</string>
 	<string name="description_dismiss_options_volume_dismiss_alarm">Ses açma veya kısma düğmesine basarak alarmı kapatın.</string>
-	<string name="description_dismiss_options_volume_dismiss_timer">Ses açma veya kısma düğmesine basarak zamanlayıcıyı kapatın.</string>
 	<string name="description_snooze_options_auto_snooze">Alarmı belirli bir süre sonra otomatik olarak ertele.</string>
 	<string name="description_snooze_options_max_snooze">Alarmın ertelenebileceği maksimum sayı.</string>
 	<string name="description_snooze_options_snooze_duration">Alarmı erteleme süresi.</string>
@@ -450,7 +393,6 @@
 	<string name="description_setting_appearance">Uygulamanın görünümünü özelleştirin.</string>
 	<string name="description_setting_about">Uygulama hakkında bilgi</string>
 	<string name="description_setting_help">Herhangi bir sorun veya öneriniz varsa lütfen bana bildirin.</string>
-	<string name="description_setting_statistics">Ne kadar süre uyuduğunuzu ve daha fazlasını görün.</string>
 	<string name="description_setting_manage_nfc_tags">Kaydedilmiş NFC etiketlerini silin veya yeniden adlandırın.</string>
 	<string name="description_setting_support">Desteğiniz çok mak appreciated olurdu, ama lütfen acele etmeyin! Bu uygulama her zaman ücretsiz olacak.</string>
 	<string name="description_setting_import_export">Kaydedilmiş tüm verilerinizi içe veya dışa aktarın.</string>
@@ -506,7 +448,6 @@
 	<string name="message_share_logs_with_developer">Sorunun nedenini belirleyebilmek için lütfen kayıt dosyalarını bana e-posta ile gönderin.</string>
 	<string name="message_send_email">Herhangi bir sorun, soru veya öneriniz için bana e-posta göndermekten çekinmeyin.</string>
 	<string name="description_audio_sources_alarm">Alarmın çalınacağı ses kanalı.</string>
-	<string name="description_audio_sources_timer">Zamanlayıcının çalınacağı ses kanalı.</string>
 	<string name="description_widget_alarm_example">Önizlemede gösterilen alarm sadece bir örnektir.</string>
 	<string name="description_text_to_speech_voice">Metinden sese dönüştürme için kullanılacak ses.</string>
 	<string name="description_only_show_app_alarms">Bu widget\'ta yalnızca bu uygulamadan gelen alarmlar gösterilecektir.</string>
@@ -514,7 +455,6 @@
 
 	<!-- Content descriptions -->
 	<string name="cd_alarm_list">Alarm listesi burada gösterilecektir.</string>
-	<string name="cd_timer_list">Zamanlayıcıların listesi burada gösterilecektir.</string>
 	<string name="cd_nfc_tag_list">NFC etiketlerinin listesi burada gösterilecektir.</string>
 	<string name="cd_fab_add_alarm">Yeni bir alarm ekle.</string>
 	<string name="cd_fab_launch_system_file_browser">Sistem dosya tarayıcısını başlatın.</string>
@@ -531,7 +471,6 @@
 	<string name="cd_request_permission_schedule_exact_alarm">Kesin alarm saatlerini planlama talebi.</string>
 	<string name="cd_request_permission_system_alert_window">Uygulamayı diğer uygulamaların üzerinde görüntülemek için izin isteyin.</string>
 	<string name="cd_whats_new">Uygulamanın bu sürümünde yeni olan öğelerin listesi.</string>
-	<string name="cd_scan_nfc">NFC etiketini tarayın.</string>
 	<string name="cd_alarm_slider_arrow">Parmak hareketinizi yönlendirmek için.</string>
 	<string name="cd_dismiss_alarm">Alarmı kapatın.</string>
 	<string name="cd_snooze_alarm">Alarmı ertele.</string>
@@ -640,8 +579,8 @@
 
 	<!-- Plural misc -->
 	<plurals name="import_cleared_media_due_to_not_found">
-		<item quantity="one">Ortam bulunamadığı için %1$d alarmı/zamanlayıcısında ortam temizlendi.</item>
-		<item quantity="other">Medya bulunamadığı için %1$d alarm/zamanlayıcıda medya temizlendi.</item>
+		<item quantity="one">Ortam bulunamadığı için %1$d alarmında ortam temizlendi.</item>
+		<item quantity="other">Medya bulunamadığı için %1$d alarmda medya temizlendi.</item>
 	</plurals>
 
 	<string name="float_duration_seconds">{count, plural, one{{count} saniye} other{{count} saniye}}</string>

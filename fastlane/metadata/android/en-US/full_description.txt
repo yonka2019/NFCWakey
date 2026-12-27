@@ -16,7 +16,9 @@ See the full list of features below for a more detailed look into all the things
 * Text-to-speech when your alarm goes off. It will say the current time to you at whatever cadence you choose. This is optional and can be set on a per-alarm basis. Found by selecting the gear icon next to the volume slider of an alarm.
 * Choose which audio source you want the alarm sound to play out of (Alarm, Call, Music, Notification, Ringtone). This is optional and can be set on a per-alarm basis. Found by selecting the gear icon next to the volume slider of an alarm.
 * Customize the colors of: the theme, name of the alarm, days in which the alarm runs, time, and AM/PM. Found in <i>Settings › Appearance</i>.
-* View statistics of how many alarms you have dismissed/snoozed/missed, and how many you have created/deleted.
+* See your streak of alarms without a snooze, your snoozes and the time it takes you to get up.
+* Make each snooze shorter than the last one.
+* Find bedtimes and wake times that land on whole sleep cycles.
 
 <b>Permissions:</b>
 

@@ -1,0 +1,315 @@
+package com.sudox.nfcwakey.alarm.options.volume
+
+import android.widget.AdapterView
+import android.widget.RelativeLayout
+import androidx.appcompat.widget.SwitchCompat
+import androidx.media3.common.util.UnstableApi
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
+import com.google.android.material.textfield.TextInputLayout
+import com.sudox.nfcwakey.R
+import com.sudox.nfcwakey.alarm.db.NacAlarm
+import com.sudox.nfcwakey.alarm.options.NacGenericAlarmOptionsDialog
+import com.sudox.nfcwakey.system.getAlarm
+import com.sudox.nfcwakey.system.getDeviceProtectedStorageContext
+import com.sudox.nfcwakey.system.media.NacAudioAttributes
+import com.sudox.nfcwakey.system.mediaplayer.NacMediaPlayer
+import com.sudox.nfcwakey.view.calcAlpha
+import com.sudox.nfcwakey.view.quickToast
+import com.sudox.nfcwakey.view.setTextFromIndex
+import com.sudox.nfcwakey.view.setupInputLayoutColor
+import com.sudox.nfcwakey.view.setupSwitchColor
+
+/**
+ * Volume options for an alarm.
+ */
+@UnstableApi
+open class NacVolumeOptionsDialog
+	: NacGenericAlarmOptionsDialog()
+{
+
+	/**
+	 * Layout resource ID.
+	 */
+	override val layoutId = R.layout.dlg_volume_options
+
+	/**
+	 * Preview button.
+	 */
+	private lateinit var previewButton: MaterialButton
+
+	/**
+	 * Gradually increase volume switch.
+	 */
+	private lateinit var graduallyIncreaseVolumeSwitch: SwitchCompat
+
+	/**
+	 * Input layout to select the gradually increase volume wait time.
+	 */
+	private lateinit var graduallyIncreaseVolumeInputLayout: TextInputLayout
+
+	/**
+	 * Restrict volume switch.
+	 */
+	private lateinit var restrictVolumeSwitch: SwitchCompat
+
+	/**
+	 * Audio attributes.
+	 */
+	private var audioAttributes: NacAudioAttributes? = null
+
+	/**
+	 * Volume manager (gradually increase, restrict, snooze/dismiss with volume buttons).
+	 */
+	private var volumeManager: NacVolumeManager? = null
+
+	/**
+	 * Media player.
+	 */
+	private var mediaPlayer: NacMediaPlayer? = null
+
+	/**
+	 * Selected gradually increase volume wait time.
+	 */
+	private var selectedWaitTime: Int = 0
+
+	/**
+	 * Cleanup resources.
+	 */
+	private fun cleanup()
+	{
+		// Cleanup volume resources
+		volumeManager?.cleanup()
+
+		// Cleanup the media player
+		mediaPlayer?.release()
+	}
+
+	/**
+	 * Get the alarm argument from the fragment.
+	 */
+	override fun getFragmentArgument(): NacAlarm
+	{
+		return arguments?.getAlarm() ?: NacAlarm.build(sharedPreferences)
+	}
+
+	/**
+	 * Cancel button is clicked.
+	 */
+	override fun onCancelClicked(alarm: NacAlarm)
+	{
+		// Cleanup resources
+		cleanup()
+	}
+
+	/**
+	 * View is destroyed.
+	 */
+	override fun onDestroyView()
+	{
+		// Super
+		super.onDestroyView()
+
+		// Cleanup resources
+		cleanup()
+	}
+
+	/**
+	 * Ok button is clicked.
+	 */
+	override fun onOkClicked(alarm: NacAlarm)
+	{
+		// Update the alarm
+		updateAlarm(alarm)
+
+		// Cleanup resources
+		cleanup()
+	}
+
+	/**
+	 * Setup whether the gradually increase volume wait time container can be
+	 * used or not.
+	 */
+	private fun setGraduallyIncreaseVolumeUsability()
+	{
+		// Get the state and alpha
+		val state = graduallyIncreaseVolumeSwitch.isChecked
+		val alpha = calcAlpha(state)
+
+		// Set the usability
+		graduallyIncreaseVolumeInputLayout.alpha = alpha
+		graduallyIncreaseVolumeInputLayout.isEnabled = state
+	}
+
+	/**
+	 * Set the preview button text.
+	 */
+	private fun setPreviewText(state: Boolean)
+	{
+		// Check if preview is running
+		if (state)
+		{
+			// Change the text of the button back
+			previewButton.text = resources.getString(R.string.action_preview)
+		}
+		// Preview not running
+		else
+		{
+			// Change the text of the button to indicate that a preview is running
+			previewButton.text = resources.getString(R.string.action_stop_preview)
+		}
+	}
+
+	/**
+	 * Setup all alarm options.
+	 */
+	override fun setupAlarmOptions(alarm: NacAlarm)
+	{
+		// Media can be previewed
+		if (alarm.mediaPath.isNotEmpty())
+		{
+			val context = requireContext()
+			val deviceContext = getDeviceProtectedStorageContext(context)
+
+			// Set member variables for preview to work
+			audioAttributes = NacAudioAttributes(context, alarm)
+			mediaPlayer = NacMediaPlayer(deviceContext, listener = null, audioAttributes = audioAttributes!!)
+			volumeManager = NacVolumeManager(context, alarm, audioAttributes!!)
+		}
+
+		// Set the default selected values
+		selectedWaitTime = alarm.graduallyIncreaseVolumeWaitTime
+
+		// Setup the views
+		setupGraduallyIncreaseVolume(alarm.shouldGraduallyIncreaseVolume, alarm.graduallyIncreaseVolumeWaitTime)
+		setGraduallyIncreaseVolumeUsability()
+		setupRestrictVolume(alarm.shouldRestrictVolume)
+	}
+
+	/**
+	 * Setup any extra buttons.
+	 */
+	override fun setupExtraButtons(alarm: NacAlarm)
+	{
+		// Get the button
+		previewButton = dialog!!.findViewById(R.id.preview_button)
+
+		// Setup the button
+		setupSecondaryButton(previewButton, listener = {
+
+			// Unable to preview because no media to play
+			if (alarm.mediaPath.isEmpty())
+			{
+				quickToast(requireContext(), R.string.error_message_unable_to_preview_volume_options)
+				return@setupSecondaryButton
+			}
+
+			// Get the playing flag
+			val isPlaying = mediaPlayer!!.exoPlayer.isPlaying
+
+			// Set the button text
+			setPreviewText(isPlaying)
+
+			// Stop preview
+			if (isPlaying)
+			{
+				volumeManager!!.cleanup()
+				mediaPlayer!!.stop()
+			}
+			// Start preview
+			else
+			{
+				// Create a temporary alarm an update it with the selected options so that it
+				// can be previewed properly
+				val tmpAlarm = alarm.copy()
+				updateAlarm(tmpAlarm)
+
+				// Setup volume and media player
+				val context = requireContext()
+
+				volumeManager!!.setup(tmpAlarm)
+				mediaPlayer!!.playAlarm(context, tmpAlarm)
+			}
+
+		})
+	}
+
+	/**
+	 * Setup the gradually increase volume views.
+	 */
+	private fun setupGraduallyIncreaseVolume(defaultState: Boolean, defaultTime: Int)
+	{
+		// Get the views
+		val relativeLayout: RelativeLayout = dialog!!.findViewById(R.id.gradually_increase_volume_container)
+		val autoCompleteTextView: MaterialAutoCompleteTextView = dialog!!.findViewById(R.id.gradually_increase_volume_dropdown_menu)
+		graduallyIncreaseVolumeSwitch = dialog!!.findViewById(R.id.gradually_increase_volume_switch)
+		graduallyIncreaseVolumeInputLayout = dialog!!.findViewById(R.id.gradually_increase_volume_input_layout)
+
+		// Get the list of seconds. 1-60 seconds
+		val seconds: Array<String> = mutableListOf<String>()
+			.apply {
+				repeat(60) { i ->
+					add(resources.getQuantityString(R.plurals.unit_second, i+1, i+1))
+				}
+			}.toTypedArray()
+
+		// Setup the checkbox
+		graduallyIncreaseVolumeSwitch.isChecked = defaultState
+		graduallyIncreaseVolumeSwitch.setupSwitchColor(sharedPreferences)
+
+		// Setup the input layout
+		graduallyIncreaseVolumeInputLayout.setupInputLayoutColor(requireContext(), sharedPreferences)
+
+		// Setup the textview
+		val index = NacAlarm.calcGraduallyIncreaseVolumeIndex(defaultTime)
+		autoCompleteTextView.setSimpleItems(seconds)
+		autoCompleteTextView.setTextFromIndex(index)
+
+		// Set the listener
+		relativeLayout.setOnClickListener {
+
+			// Toggle the checkbox and set the usability of the dropdown
+			graduallyIncreaseVolumeSwitch.toggle()
+			setGraduallyIncreaseVolumeUsability()
+
+		}
+
+		// Set the textview listener
+		autoCompleteTextView.onItemClickListener = AdapterView.OnItemClickListener { _, _, position, _ ->
+			selectedWaitTime = NacAlarm.calcGraduallyIncreaseVolumeWaitTime(position)
+		}
+	}
+
+	/**
+	 * Setup whether to restrict volume or not.
+	 */
+	private fun setupRestrictVolume(default: Boolean)
+	{
+		// Get the views
+		val relativeLayout: RelativeLayout = dialog!!.findViewById(R.id.restrict_volume_container)
+		restrictVolumeSwitch = dialog!!.findViewById(R.id.restrict_volume_switch)
+
+		// Setup the switch
+		restrictVolumeSwitch.isChecked = default
+		restrictVolumeSwitch.setupSwitchColor(sharedPreferences)
+
+		// Set the listener
+		relativeLayout.setOnClickListener {
+
+			// Toggle the checkbox
+			restrictVolumeSwitch.isChecked = !restrictVolumeSwitch.isChecked
+
+		}
+	}
+
+	/**
+	 * Update the alarm.
+	 */
+	private fun updateAlarm(alarm: NacAlarm)
+	{
+		alarm.shouldGraduallyIncreaseVolume = graduallyIncreaseVolumeSwitch.isChecked
+		alarm.graduallyIncreaseVolumeWaitTime = selectedWaitTime
+		alarm.shouldRestrictVolume = restrictVolumeSwitch.isChecked
+	}
+
+}

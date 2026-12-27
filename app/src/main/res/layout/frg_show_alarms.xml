@@ -1,46 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<FrameLayout
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	android:layout_width="match_parent"
-	android:layout_height="match_parent"
-	android:orientation="vertical">
+	android:layout_height="match_parent">
 
-	<!-- Next alarm message -->
-	<com.google.android.material.textview.MaterialTextView
-		android:id="@+id/tv_next_alarm"
+	<androidx.coordinatorlayout.widget.CoordinatorLayout
 		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:background="@color/black"
-		android:fontFamily="sans-serif-medium"
-		android:gravity="center_horizontal"
-		android:paddingTop="@dimen/tiny"
-		android:paddingBottom="@dimen/small"
-		android:textColor="@color/white_dull"
-		android:textSize="@dimen/tsz_small"
-		android:text=""
-		app:layout_constraintStart_toEndOf="parent"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintTop_toTopOf="parent"
-		app:layout_constraintBottom_toTopOf="@id/rv_alarm_list"
-		/>
+		android:layout_height="match_parent">
 
-	<!-- Alarm list -->
-	<androidx.recyclerview.widget.RecyclerView
-		android:id="@+id/rv_alarm_list"
-		android:contentDescription="@string/cd_alarm_list"
-		android:layout_width="match_parent"
-		android:layout_height="0dp"
-		android:paddingTop="@dimen/nudge"
-		android:paddingBottom="@dimen/bottom_nav_height"
-		android:clipToPadding="false"
-		android:descendantFocusability="blocksDescendants"
-		android:scrollbars="vertical"
-		app:layout_constraintStart_toEndOf="parent"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintTop_toBottomOf="@id/tv_next_alarm"
-		app:layout_constraintBottom_toBottomOf="parent"
-		/>
+		<!-- Sky with the next alarm. Shrinks to one line when the list is scrolled -->
+		<com.google.android.material.appbar.AppBarLayout
+			android:id="@+id/sky_app_bar"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:background="@color/black"
+			app:elevation="@dimen/zero"
+			app:liftOnScroll="false">
+
+			<com.sudox.nfcwakey.alarm.sky.NacSkyView
+				android:id="@+id/sky"
+				android:layout_width="match_parent"
+				android:layout_height="@dimen/sky_height"
+				android:minHeight="@dimen/sky_min_height"
+				app:layout_scrollFlags="scroll|exitUntilCollapsed">
+
+				<!-- Time of the next alarm -->
+				<com.google.android.material.textview.MaterialTextView
+					style="@style/Widget.TextView.Digits"
+					android:id="@+id/tv_next_time"
+					android:layout_width="match_parent"
+					android:layout_height="@dimen/sky_time_height"
+					android:layout_marginStart="@dimen/large"
+					android:layout_marginEnd="@dimen/large"
+					android:layout_marginTop="@dimen/sky_time_top"
+					android:gravity="start|center_vertical"
+					android:importantForAccessibility="no"
+					android:letterSpacing="-0.035"
+					android:maxLines="1"
+					android:textColor="@color/white"
+					app:autoSizeMaxTextSize="@dimen/tsz_next_alarm"
+					app:autoSizeMinTextSize="40dp"
+					app:autoSizeTextType="uniform"
+					/>
+
+				<!-- Next alarm message -->
+				<com.google.android.material.textview.MaterialTextView
+					android:id="@+id/tv_next_alarm"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginStart="@dimen/large"
+					android:layout_marginEnd="@dimen/large"
+					android:layout_marginTop="@dimen/sky_message_top"
+					android:maxLines="1"
+					android:ellipsize="end"
+					android:textColor="@color/white"
+					android:textSize="@dimen/tsz_medium"
+					/>
+			</com.sudox.nfcwakey.alarm.sky.NacSkyView>
+		</com.google.android.material.appbar.AppBarLayout>
+
+		<!-- Alarm list -->
+		<androidx.recyclerview.widget.RecyclerView
+			android:id="@+id/rv_alarm_list"
+			android:contentDescription="@string/cd_alarm_list"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:paddingTop="@dimen/tiny"
+			android:paddingBottom="@dimen/fab_margin"
+			android:clipToPadding="false"
+			android:defaultFocusHighlightEnabled="false"
+			android:descendantFocusability="blocksDescendants"
+			android:scrollbars="vertical"
+			app:layout_behavior="@string/appbar_scrolling_view_behavior"
+			/>
+	</androidx.coordinatorlayout.widget.CoordinatorLayout>
 
 	<!-- Navigation host -->
 	<androidx.fragment.app.FragmentContainerView
@@ -51,4 +85,4 @@
 		app:defaultNavHost="true"
 		/>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

@@ -2,14 +2,7 @@
 <LinearLayout
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:tools="http://schemas.android.com/tools"
-	android:layout_width="match_parent"
-	android:layout_height="wrap_content"
-	android:padding="?android:attr/listPreferredItemPaddingLeft"
-	android:minHeight="?android:attr/listPreferredItemHeight"
-	android:baselineAligned="false"
-	android:gravity="center_vertical"
-	android:orientation="horizontal"
-	tools:ignore="UselessParent">
+	style="@style/PreferenceRow">
 
 	<!-- Icon frame, to set padding and width without affecting image size -->
 	<LinearLayout
@@ -36,7 +29,7 @@
 	<include layout="@layout/nac_preference_text" />
 
 	<!-- Switch -->
-	<androidx.appcompat.widget.SwitchCompat
+	<com.google.android.material.materialswitch.MaterialSwitch
 		android:id="@+id/widget"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"

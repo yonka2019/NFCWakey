@@ -2,8 +2,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<!-- App -->
-	<string name="app_name">นาฬิกาปลุก NFC</string>
-	<string name="app_developer">เกบ กอนซาเลซ</string>
+	<string name="app_name">NFC Wakey Alarm</string>
+	<string name="app_developer">SudoX</string>
 
 	<!-- Consolidate -->
 	<string name="version">เวอร์ชั่น</string>
@@ -39,35 +39,13 @@
 	<string name="word_of">ของ</string>
 	<string name="word_alarm">เตือน</string>
 	<string name="word_alarms">สัญญาณเตือนภัย</string>
-	<string name="word_timer">ตัวจับเวลา</string>
-	<string name="word_timers">ตัวจับเวลา</string>
 	<string name="word_reminder">การแจ้งเตือน</string>
-	<string name="word_more">มากกว่า</string>
 	<string name="word_allow">อนุญาต</string>
 	<string name="word_back">กลับ</string>
 	<string name="word_next">ต่อไป</string>
 	<string name="word_finish">เสร็จ</string>
 	<string name="word_once">ครั้งหนึ่ง</string>
 	<string name="word_unlimited">ไม่จำกัด</string>
-	<string name="letter_h">ช</string>
-	<string name="letter_m">น</string>
-	<string name="letter_s">ว</string>
-	<string name="number00">00</string>
-	<string name="number0">0</string>
-	<string name="number1">1</string>
-	<string name="number2">2</string>
-	<string name="number3">3</string>
-	<string name="number4">4</string>
-	<string name="number5">5</string>
-	<string name="number6">6</string>
-	<string name="number7">7</string>
-	<string name="number8">8</string>
-	<string name="number9">9</string>
-
-	<!-- Timer add time -->
-	<string name="timer_add_1min">+ 1น</string>
-	<string name="timer_add_30sec">+ 30วิ</string>
-	<string name="timer_add_5sec">+ 5วิ</string>
 
 	<!-- States -->
 	<string name="state_unknown">ไม่ทราบ</string>
@@ -79,9 +57,6 @@
 	<string name="action_alarm_dismiss_early">เลิกงานก่อนเวลา</string>
 	<string name="action_alarm_copy">สำเนา</string>
 	<string name="action_alarm_delete">ลบ</string>
-	<string name="action_timer_pause">หยุดชั่วคราว</string>
-	<string name="action_timer_resume">ประวัติย่อ</string>
-	<string name="action_timer_stop">หยุด</string>
 	<string name="action_yes">ใช่</string>
 	<string name="action_no">เลขที่</string>
 	<string name="action_ok">ตกลง</string>
@@ -130,7 +105,7 @@
 	<string name="label_snoozed_statistic">งีบหลับ</string>
 	<string name="label_created_statistic_header">เวลาที่สร้าง</string>
 	<string name="label_deleted_statistic_header">เวลาที่ลบ, ชื่อ, เวลาปลุก</string>
-	<string name="label_dismissed_statistic_header">เวลาที่เลิกงาน, ชื่อ, เวลาปลุก, ใช้ NFC</string>
+	<string name="label_dismissed_statistic_header">เวลาที่เลิกงาน, ชื่อ, เวลาปลุก, ใช้ NFC,Time To Get Up (seconds)</string>
 	<string name="label_missed_statistic_header">เวลาที่พลาด, ชื่อ, เวลาปลุก</string>
 	<string name="label_snoozed_statistic_header">เวลาที่เลื่อนปลุก, ชื่อ, เวลาปลุก, ระยะเวลาเลื่อนปลุก (วินาที)</string>
 	<string name="label_clock_widget">นาฬิกา</string>
@@ -158,22 +133,15 @@
 	<string name="message_no_alarms_scheduled">ไม่มีการตั้งระบบเตือนภัยใดๆ</string>
 	<string name="message_alarm_repeat_disabled">อย่าส่งสัญญาณเตือนซ้ำ</string>
 	<string name="message_alarm_repeat_enabled">สัญญาณเตือนซ้ำ</string>
-	<string name="message_timer_repeat_disabled">อย่าตั้งเวลาซ้ำ</string>
-	<string name="message_timer_repeat_enabled">ตัวจับเวลาแบบทำซ้ำ</string>
 	<string name="message_vibrate_disabled">ปิดการสั่น</string>
 	<string name="message_vibrate_enabled">เปิดใช้งานการสั่น</string>
 	<string name="message_flashlight_disabled">ห้ามใช้ไฟฉาย</string>
 	<string name="message_flashlight_enabled">ใช้ไฟฉาย</string>
 	<string name="message_alarm_copy">คัดลอกสัญญาณเตือน</string>
-	<string name="message_timer_copy">ตัวจับเวลาที่คัดลอกแล้ว</string>
 	<string name="message_alarm_delete">สัญญาณเตือนถูกลบแล้ว</string>
-	<string name="message_timer_delete">ตัวจับเวลาที่ถูกลบ</string>
 	<string name="message_alarm_restore">สัญญาณเตือนที่กู้คืนแล้ว</string>
-	<string name="message_timer_restore">ตัวจับเวลาที่กู้คืนแล้ว</string>
 	<string name="message_alarm_dismiss">ยกเลิกสัญญาณเตือน</string>
 	<string name="message_alarm_snooze">เลื่อนปลุก</string>
-	<string name="message_timer_dismiss">ตัวจับเวลาถูกยกเลิก</string>
-	<string name="message_statistics_started_on">สถิติเริ่มต้นเมื่อ</string>
 	<string name="message_bullet">\u2022</string>
 	<string name="message_required">ที่จำเป็น</string>
 	<string name="message_optional">ไม่จำเป็น</string>
@@ -182,8 +150,7 @@
 	<string name="message_reset_statistics">คุณแน่ใจหรือไม่ว่าต้องการรีเซ็ตสถิติทั้งหมด?</string>
 	<string name="message_tts_current_time">เวลาปัจจุบัน</string>
 	<string name="message_tts_alarm_name">ชื่อของสัญญาณเตือนภัย</string>
-	<string name="message_tts_timer_name">ชื่อของตัวจับเวลา</string>
-	<string name="message_statistics_email_subject">สถิตินาฬิกาปลุก NFC</string>
+	<string name="message_statistics_email_subject">สถิติ NFC Wakey Alarm</string>
 	<string name="message_skip_general_alarm">ระบบจะข้ามการแจ้งเตือน</string>
 	<string name="message_skip_named_alarm">&lt;b>%1$s&lt;/b> จะถูกข้ามไป</string>
 	<string name="message_skip_airplane_mode_alarm">ข้ามการปลุกเนื่องจากอยู่ในโหมดเครื่องบิน</string>
@@ -212,7 +179,6 @@
 	<string name="error_message_active_delete">ไม่สามารถลบสัญญาณเตือนที่กำลังทำงานอยู่ได้</string>
 	<string name="error_message_active_modify">ไม่สามารถแก้ไขสัญญาณเตือนที่กำลังทำงานอยู่ได้</string>
 	<string name="error_message_max_alarms">จำนวนสูงสุดของสัญญาณเตือนที่สร้างขึ้น</string>
-	<string name="error_message_max_timers">จำนวนตัวจับเวลาสูงสุดที่สร้างได้</string>
 	<string name="error_message_nfc_mismatch">แท็ก NFC ไม่ตรงกับแท็กที่บันทึกไว้</string>
 	<string name="error_message_nfc_unsupported">อุปกรณ์ของคุณไม่รองรับ NFC</string>
 	<string name="error_message_nfc_name_exists">ชื่อนี้มีคนใช้อยู่แล้ว</string>
@@ -226,7 +192,6 @@
 	<string name="error_message_play_audio">ไม่สามารถเล่นเสียงได้</string>
 	<string name="error_message_google_play_billing">เกิดข้อผิดพลาดขณะเชื่อมต่อกับ Google Play Store</string>
 	<string name="error_message_text_to_speech_audio_focus">ไม่สามารถใช้ฟังก์ชันแปลงข้อความเป็นเสียงได้</string>
-	<string name="error_message_enter_timer_duration">ป้อนระยะเวลา</string>
 	<string name="error_message_unable_to_volume_dismiss_nfc_alarm">ไม่สามารถปิดการแจ้งเตือน NFC ด้วยปุ่มปรับระดับเสียงได้</string>
 	<string name="error_message_unable_to_email">ไม่สามารถร่างอีเมลได้</string>
 	<string name="error_message_unable_to_email_statistics">ไม่สามารถส่งอีเมลสถิติได้</string>
@@ -254,10 +219,6 @@
 	<string name="error_message_out_of_memory">หน่วยความจำเต็ม — โปรดส่งอีเมลมาหาฉัน เพื่อที่ฉันจะได้หาสาเหตุว่าทำไมถึงเกิดเหตุการณ์นี้ขึ้น</string>
 
 	<!-- Titles -->
-	<string name="title_timer_main">ตัวจับเวลา NFC</string>
-	<string name="title_timer_add">เพิ่มตัวจับเวลา</string>
-	<string name="title_timer_edit">แก้ไขตัวจับเวลา</string>
-	<string name="title_timer_active">ตัวจับเวลาทำงานอยู่</string>
 	<string name="title_select_media">เลือกสื่อ</string>
 	<string name="title_settings">การตั้งค่า</string>
 	<string name="title_options">ตัวเลือก</string>
@@ -266,7 +227,6 @@
 	<string name="title_scan_nfc_tag">สแกนแท็ก NFC</string>
 	<string name="title_select_nfc_tag">เลือกแท็ก NFC</string>
 	<string name="title_nfc_tag_dismiss_order">ยกเลิกคำสั่ง</string>
-	<string name="title_start_timer_on_nfc_tag_scan">เริ่มจับเวลาเมื่อทำการสแกน</string>
 	<string name="title_add_or_replace_nfc_tag">เพิ่มหรือเปลี่ยน…</string>
 	<string name="title_using_nfc_tag">การใช้งานแท็ก NFC:</string>
 	<string name="title_save_nfc_tag">บันทึกแท็ก NFC</string>
@@ -277,15 +237,9 @@
 	<string name="title_select_next_alarm_format">เลือกรูปแบบ</string>
 	<string name="title_folder_selected">คุณเลือกโฟลเดอร์แล้ว</string>
 	<string name="title_active_alarms">สัญญาณเตือนที่ทำงานอยู่</string>
-	<string name="title_active_timers">ตัวจับเวลาที่ใช้งานอยู่</string>
 	<string name="title_upcoming_reminders">การแจ้งเตือนที่กำลังจะมาถึง</string>
-	<string name="title_dismissed_alarms">ยกเลิกสัญญาณเตือนภัย</string>
 	<string name="title_missed_alarm">นาฬิกาปลุกที่พลาดไป</string>
 	<string name="title_missed_alarms">นาฬิกาปลุกที่พลาดไป</string>
-	<string name="title_snoozed_alarms">นาฬิกาปลุกที่เลื่อนออกไป</string>
-	<string name="title_created_alarms">สร้างสัญญาณเตือน</string>
-	<string name="title_deleted_alarms">สัญญาณเตือนที่ถูกลบ</string>
-	<string name="title_current_alarms">ปัจจุบัน</string>
 	<string name="title_set_date">กำหนดวันที่</string>
 	<string name="title_set_time">ตั้งเวลา</string>
 	<string name="title_select_start_date">เลือกวันที่เริ่มต้น</string>
@@ -386,8 +340,8 @@
 	<string name="description_onboarding_permission_post_notifications_request">จำเป็นสำหรับการทำงานของระบบเตือนภัย ช่วยให้แอปเริ่มต้นและทำงานต่อไปได้แม้ว่าจะไม่ได้อยู่ในสถานะโฟกัสก็ตาม</string>
 	<string name="description_onboarding_permission_system_alert_window_request">นี่คือสิทธิ์พิเศษ ใช้เพื่อให้แน่ใจว่าหน้าจอนาฬิกาปลุกแสดงขึ้นและสามารถเล่นเสียงได้ จำเป็นเฉพาะใน Android 15 หรือในกรณีที่มีปัญหาเฉพาะอุปกรณ์ที่ทำให้นาฬิกาปลุกไม่ทำงาน</string>
 	<string name="description_onboarding_how_to_use_features">บางสิ่งอาจซ่อนอยู่หรือทำให้สับสน นี่คือวิธีการจัดการกับสิ่งเหล่านั้น</string>
-	<string name="description_onboarding_how_to_copy_and_delete">ปัดนาฬิกาปลุกหรือตัวจับเวลาไปทางขวาเพื่อคัดลอก และปัดไปทางซ้ายเพื่อลบ</string>
-	<string name="description_onboarding_how_to_get_more_options">กดปุ่มใดก็ได้ในนาฬิกาปลุก/ตัวจับเวลาแบบขยายค้างไว้เพื่อเข้าถึงตัวเลือกเพิ่มเติม คุณยังสามารถลองใช้กับบัตรนาฬิกาปลุกเพื่อดูตัวเลือกต่างๆ เช่น "ข้ามนาฬิกาปลุกครั้งถัดไป" และอื่นๆ ได้อีกด้วย</string>
+	<string name="description_onboarding_how_to_copy_and_delete">ปัดนาฬิกาปลุกไปทางขวาเพื่อคัดลอก และปัดไปทางซ้ายเพื่อลบ</string>
+	<string name="description_onboarding_how_to_get_more_options">กดปุ่มใดก็ได้ในนาฬิกาปลุกแบบขยายค้างไว้เพื่อเข้าถึงตัวเลือกเพิ่มเติม คุณยังสามารถลองใช้กับบัตรนาฬิกาปลุกเพื่อดูตัวเลือกต่างๆ เช่น "ข้ามนาฬิกาปลุกครั้งถัดไป" และอื่นๆ ได้อีกด้วย</string>
 	<string name="description_onboarding_how_to_change_appearance">ไปที่ การตั้งค่า > ลักษณะที่ปรากฏ เพื่อค้นหาตัวเลือกการปรับแต่งทั้งหมด และปรับแต่งแอปให้มีลักษณะตามที่คุณต้องการ</string>
 	<string name="description_slide_to_snooze">เลื่อนเพื่อเลื่อนปลุก</string>
 	<string name="description_slide_to_dismiss">เลื่อนเพื่อปิด</string>
@@ -395,7 +349,6 @@
 	<string name="description_no_notification">อย่าแสดงการแจ้งเตือน</string>
 	<string name="description_upcoming_reminder">แจ้งเตือนสำหรับนาฬิกาปลุกที่จะเริ่มทำงานในเร็วๆ นี้</string>
 	<string name="description_active_alarm">สัญญาณเตือนภัยที่กำลังทำงานอยู่</string>
-	<string name="description_active_timer">ตัวจับเวลาที่กำลังทำงานอยู่</string>
 	<string name="description_missed_alarm">สัญญาณเตือนที่ถูกปิดโดยอัตโนมัติ</string>
 	<string name="description_skipped_alarm">นาฬิกาปลุกที่ถูกข้ามไป</string>
 	<string name="description_color">สีเลขฐานสิบหก</string>
@@ -405,12 +358,8 @@
 	<string name="description_should_show_card_button_labels_false">ปุ่มต่างๆ จะแสดงเฉพาะไอคอนเท่านั้น</string>
 	<string name="description_media">เพลงหรือเสียงเรียกเข้า</string>
 	<string name="description_scan_nfc_tag_alarm">เมื่อสัญญาณเตือนดังขึ้น จะต้องสแกนแท็ก NFC เพื่อปิดสัญญาณเตือนนั้น</string>
-	<string name="description_scan_nfc_tag_timer">เมื่อตัวจับเวลาหมดเวลา จะต้องสแกนแท็ก NFC เพื่อปิดตัวจับเวลา</string>
 	<string name="description_select_nfc_tag_alarm">เลือกแท็ก NFC ที่จำเป็นสำหรับการปิดสัญญาณเตือนนี้เมื่อดังขึ้น หากเลือกมากกว่าหนึ่งแท็ก ก็สามารถใช้แท็กเหล่านั้นเพื่อปิดสัญญาณเตือนได้เช่นกัน</string>
-	<string name="description_select_nfc_tag_timer">เลือกแท็ก NFC ที่จำเป็นสำหรับการปิดตัวจับเวลาเมื่อหมดเวลา หากเลือกมากกว่าหนึ่งแท็ก ก็สามารถใช้แท็กเหล่านั้นในการปิดตัวจับเวลาได้เช่นกัน</string>
 	<string name="description_nfc_tag_dismiss_order">ลำดับที่ควรลบแท็ก NFC ด้านบน การเปิดใช้งานตัวเลือกนี้หมายความว่าแท็ก NFC ที่เลือกทั้งหมดจะต้องถูกสแกนก่อนจึงจะสามารถลบได้</string>
-	<string name="description_start_timer_on_single_nfc_tag_scan">เมื่อแอปทำงานอยู่และมีการสแกนแท็ก NFC (ไม่ใช่ในหน้าจอนี้) ตัวจับเวลาจะเริ่มทำงานโดยอัตโนมัติ</string>
-	<string name="description_start_timer_on_multiple_nfc_tag_scan">เมื่อแอปทำงานอยู่และมีการสแกนแท็ก NFC ที่เลือกไว้ (ไม่ใช่ในหน้าจอนี้) ตัวจับเวลาจะเริ่มทำงานโดยอัตโนมัติ</string>
 	<string name="description_add_or_replace_nfc_tag">ควรเพิ่มแท็ก NFC ลงในรายการแท็ก NFC ที่สามารถใช้ปิดสัญญาณเตือนนี้ได้หรือไม่ หรือควรใช้แท็ก NFC นี้แทนที่แท็ก NFC อื่นๆ ที่สัญญาณเตือนนี้ใช้งานอยู่?</string>
 	<string name="description_save_nfc_tag">คุณสามารถนำแท็ก NFC นี้กลับมาใช้ใหม่ได้โดยไม่ต้องสแกนอีกครั้ง เพียงแค่ตั้งชื่อให้กับแท็ก</string>
 	<string name="description_repeat_frequency">ตั้งค่าให้นาฬิกาปลุกดังซ้ำตามความถี่ที่กำหนด (ทุกๆ ระยะเวลา X) หมายเหตุ: การเลือกนาที ชั่วโมง หรือวัน จะเป็นการล้างค่าการตั้งค่านาฬิกาปลุกทั้งหมด</string>
@@ -421,21 +370,15 @@
 	<string name="description_flashlight_brightness_level">ระดับความสว่างของไฟฉาย</string>
 	<string name="description_flashlight_blink_on_off">เปิดและปิดไฟฉายตามระยะเวลาที่กำหนด</string>
 	<string name="description_text_to_speech_what_to_say_alarm">ควรพูดอะไรผ่านระบบแปลงข้อความเป็นเสียงเมื่อสัญญาณเตือนดังขึ้น</string>
-	<string name="description_text_to_speech_what_to_say_timer">ควรพูดอะไรผ่านระบบแปลงข้อความเป็นเสียงเมื่อตัวจับเวลาทำงานอยู่</string>
 	<string name="description_text_to_speech_speak_frequency">ควรพูดประโยคที่เลือกไว้ข้างต้นบ่อยแค่ไหน</string>
 	<string name="description_text_to_speech_speech_rate">ระบบแปลงข้อความเป็นเสียงควรพูดเร็วแค่ไหน</string>
 	<string name="description_volume_gradually_increase_volume_alarm">เพิ่มระดับเสียงของสัญญาณเตือนตามความถี่ที่ตั้งไว้</string>
-	<string name="description_volume_gradually_increase_volume_timer">เพิ่มระดับเสียงของตัวจับเวลาตามความถี่ที่ตั้งไว้</string>
 	<string name="description_volume_restrict_volume_alarm">ไม่สามารถลดระดับเสียงได้เมื่อสัญญาณเตือนดังขึ้น</string>
-	<string name="description_volume_restrict_volume_timer">ไม่สามารถลดระดับเสียงได้เมื่อตัวจับเวลาหมดเวลาลง</string>
 	<string name="description_dismiss_options_auto_dismiss_alarm">ปิดสัญญาณเตือนโดยอัตโนมัติหลังจากผ่านไประยะเวลาที่กำหนด</string>
-	<string name="description_dismiss_options_auto_dismiss_timer">ตั้งค่าให้ตัวจับเวลาหยุดทำงานโดยอัตโนมัติหลังจากผ่านไประยะเวลาที่กำหนด</string>
 	<string name="description_dismiss_options_dismiss_early">ปิดสัญญาณเตือนแต่เนิ่นๆ ก่อนที่มันจะดังขึ้น</string>
 	<string name="description_dismiss_options_dismiss_early_notification">แสดงการแจ้งเตือนเมื่อสามารถปิดเสียงเตือนได้ก่อนเวลา</string>
 	<string name="description_dismiss_options_delete_after_dismissed_alarm">การแจ้งเตือนจะถูกลบหลังจากปิดการแจ้งเตือนแล้ว</string>
-	<string name="description_dismiss_options_delete_after_dismissed_timer">ตัวจับเวลาจะถูกลบหลังจากปิดหน้าต่างแล้ว</string>
 	<string name="description_dismiss_options_volume_dismiss_alarm">ปิดเสียงเตือนโดยกดปุ่มเพิ่มหรือลดระดับเสียง</string>
-	<string name="description_dismiss_options_volume_dismiss_timer">ปิดตัวจับเวลาโดยกดปุ่มเพิ่มหรือลดระดับเสียง</string>
 	<string name="description_snooze_options_auto_snooze">ตั้งค่าให้เลื่อนปลุกอัตโนมัติหลังจากเวลาที่กำหนด</string>
 	<string name="description_snooze_options_max_snooze">จำนวนครั้งสูงสุดที่สามารถเลื่อนการปลุกได้</string>
 	<string name="description_snooze_options_snooze_duration">ระยะเวลาที่สามารถเลื่อนนาฬิกาปลุกได้</string>
@@ -450,7 +393,6 @@
 	<string name="description_setting_appearance">ปรับแต่งรูปลักษณ์ของแอป</string>
 	<string name="description_setting_about">ข้อมูลเกี่ยวกับแอป</string>
 	<string name="description_setting_help">หากมีปัญหาหรือข้อเสนอแนะใดๆ โปรดแจ้งให้ทราบได้เลยครับ</string>
-	<string name="description_setting_statistics">ดูว่าคุณกดปุ่มเลื่อนปลุกนานแค่ไหน และอื่นๆ อีกมากมาย</string>
 	<string name="description_setting_manage_nfc_tags">ลบหรือเปลี่ยนชื่อแท็ก NFC ที่บันทึกไว้</string>
 	<string name="description_setting_support">การสนับสนุนจะเป็นที่น่ายินดีอย่างยิ่ง แต่ไม่ต้องกดดันนะครับ! แอปนี้จะให้บริการฟรีตลอดไป</string>
 	<string name="description_setting_import_export">นำเข้าหรือส่งออกข้อมูลที่คุณบันทึกไว้ทั้งหมด</string>
@@ -506,7 +448,6 @@
 	<string name="message_share_logs_with_developer">กรุณาส่งไฟล์บันทึกข้อมูล (log) มาให้ทางอีเมล เพื่อให้เราสามารถตรวจสอบสาเหตุของปัญหาได้</string>
 	<string name="message_send_email">หากมีปัญหา คำถาม หรือข้อเสนอแนะใด ๆ โปรดส่งอีเมลมาได้เลย</string>
 	<string name="description_audio_sources_alarm">ช่องสัญญาณเสียงที่จะใช้เล่นเสียงปลุก</string>
-	<string name="description_audio_sources_timer">ช่องสัญญาณเสียงที่จะใช้เล่นตัวจับเวลา</string>
 	<string name="description_widget_alarm_example">สัญญาณเตือนภัยที่แสดงในตัวอย่างเป็นเพียงตัวอย่างเท่านั้น</string>
 	<string name="description_text_to_speech_voice">เสียงที่จะใช้สำหรับการแปลงข้อความเป็นเสียงพูด</string>
 	<string name="description_only_show_app_alarms">เฉพาะการแจ้งเตือนจากแอปนี้เท่านั้นที่จะแสดงในวิดเจ็ต</string>
@@ -514,7 +455,6 @@
 
 	<!-- Content descriptions -->
 	<string name="cd_alarm_list">รายการสัญญาณเตือนจะแสดงอยู่ที่นี่</string>
-	<string name="cd_timer_list">รายชื่อตัวจับเวลาจะแสดงอยู่ที่นี่</string>
 	<string name="cd_nfc_tag_list">รายชื่อแท็ก NFC จะแสดงอยู่ที่นี่</string>
 	<string name="cd_fab_add_alarm">เพิ่มนาฬิกาปลุกใหม่</string>
 	<string name="cd_fab_launch_system_file_browser">เปิดโปรแกรมจัดการไฟล์ของระบบ</string>
@@ -531,7 +471,6 @@
 	<string name="cd_request_permission_schedule_exact_alarm">ขอให้ตั้งค่าการแจ้งเตือนอย่างแม่นยำ</string>
 	<string name="cd_request_permission_system_alert_window">ขออนุญาตแสดงแอปนี้ทับแอปอื่นๆ</string>
 	<string name="cd_whats_new">รายการสิ่งที่เพิ่มเข้ามาใหม่ในแอปเวอร์ชันนี้</string>
-	<string name="cd_scan_nfc">สแกนแท็ก NFC</string>
 	<string name="cd_alarm_slider_arrow">ทิศทางการปัดนิ้วของคุณ</string>
 	<string name="cd_dismiss_alarm">ปิดสัญญาณเตือน</string>
 	<string name="cd_snooze_alarm">เลื่อนนาฬิกาปลุก</string>
@@ -623,7 +562,7 @@
 
 	<!-- Plural misc -->
 	<plurals name="import_cleared_media_due_to_not_found">
-		<item quantity="other">ล้างสื่อใน %1$d alarms/timers เนื่องจากไม่พบสื่อ</item>
+		<item quantity="other">ล้างสื่อใน %1$d alarms เนื่องจากไม่พบสื่อ</item>
 	</plurals>
 
 	<string name="float_duration_seconds">{count, plural, other{{count} วินาที}}</string>

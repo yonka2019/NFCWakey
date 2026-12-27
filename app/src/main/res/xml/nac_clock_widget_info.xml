@@ -2,7 +2,7 @@
 <appwidget-provider
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:tools="http://schemas.android.com/tools"
-	android:configure="com.nfcalarmclock.widget.NacClockWidgetConfigureActivity"
+	android:configure="com.sudox.nfcwakey.widget.NacClockWidgetConfigureActivity"
 	android:initialKeyguardLayout="@layout/nac_clock_widget"
 	android:initialLayout="@layout/nac_clock_widget"
 	android:minWidth="40dp"

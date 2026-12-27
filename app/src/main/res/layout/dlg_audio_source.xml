@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.nfcalarmclock.view.alarmoptionlayout.NacAlarmOptionLayout
+<com.sudox.nfcwakey.view.alarmoptionlayout.NacAlarmOptionLayout
 	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
 	xmlns:tools="http://schemas.android.com/tools"
 	android:layout_width="match_parent"
-	android:layout_height="wrap_content">
+	android:layout_height="wrap_content"
+	app:sheetTitle="@string/action_alarm_option_audio_source">
 
 	<!-- Title -->
 	<TextView
@@ -62,9 +64,9 @@
 			/>
 
 		<!-- Switch -->
-		<androidx.appcompat.widget.SwitchCompat
+		<com.google.android.material.materialswitch.MaterialSwitch
 			android:id="@+id/speakers_and_bluetooth_switch"
-			android:layout_width="@dimen/touch"
+			android:layout_width="wrap_content"
 			android:layout_height="@dimen/touch"
 			android:layout_alignParentEnd="true"
 			android:layout_centerVertical="true"
@@ -72,4 +74,4 @@
 			/>
 	</RelativeLayout>
 
-</com.nfcalarmclock.view.alarmoptionlayout.NacAlarmOptionLayout>
+</com.sudox.nfcwakey.view.alarmoptionlayout.NacAlarmOptionLayout>

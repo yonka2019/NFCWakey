@@ -4,10 +4,10 @@
 	xmlns:app="http://schemas.android.com/apk/res-auto">
 
 	<!-- Colors -->
-	<com.nfcalarmclock.settings.preference.NacPreferenceCategory
+	<com.sudox.nfcwakey.settings.preference.NacPreferenceCategory
 		android:title="@string/title_colors">
 
-		<com.nfcalarmclock.settings.colorpicker.NacColorPickerPreference
+		<com.sudox.nfcwakey.settings.colorpicker.NacColorPickerPreference
 			android:title="@string/title_theme_color"
 			android:key="@string/key_color_theme"
 			android:summary="@string/description_color_theme"
@@ -16,7 +16,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.settings.colorpicker.NacColorPickerPreference
+		<com.sudox.nfcwakey.settings.colorpicker.NacColorPickerPreference
 			android:title="@string/title_alarm_name"
 			android:key="@string/key_color_name"
 			android:summary="@string/description_color_name"
@@ -24,7 +24,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.settings.colorpicker.NacColorPickerPreference
+		<com.sudox.nfcwakey.settings.colorpicker.NacColorPickerPreference
 			android:title="@string/title_alarm_days"
 			android:key="@string/key_color_days"
 			android:summary="@string/description_color_days"
@@ -32,7 +32,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.settings.colorpicker.NacColorPickerPreference
+		<com.sudox.nfcwakey.settings.colorpicker.NacColorPickerPreference
 			android:title="@string/title_time"
 			android:key="@string/key_color_time"
 			android:summary="@string/description_color_time"
@@ -40,7 +40,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.settings.colorpicker.NacColorPickerPreference
+		<com.sudox.nfcwakey.settings.colorpicker.NacColorPickerPreference
 			android:title="@string/am"
 			android:key="@string/key_color_am"
 			android:summary="@string/description_color_am"
@@ -48,7 +48,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.settings.colorpicker.NacColorPickerPreference
+		<com.sudox.nfcwakey.settings.colorpicker.NacColorPickerPreference
 			android:title="@string/pm"
 			android:key="@string/key_color_pm"
 			android:summary="@string/description_color_pm"
@@ -56,7 +56,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.settings.colorpicker.NacColorPickerPreference
+		<com.sudox.nfcwakey.settings.colorpicker.NacColorPickerPreference
 			android:title="@string/action_delete_alarm_after_dismissed"
 			android:key="@string/key_color_delete_after_dismissed"
 			android:summary="@string/description_color_delete_alarm_after_dismissed"
@@ -64,7 +64,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.settings.colorpicker.NacColorPickerPreference
+		<com.sudox.nfcwakey.settings.colorpicker.NacColorPickerPreference
 			android:title="@string/action_skip_next_alarm"
 			android:key="@string/key_color_skip_next_alarm"
 			android:summary="@string/description_color_skip_next_alarm"
@@ -72,13 +72,13 @@
 			app:allowDividerAbove="false"
 			app:allowDividerBelow="true"
 			/>
-	</com.nfcalarmclock.settings.preference.NacPreferenceCategory>
+	</com.sudox.nfcwakey.settings.preference.NacPreferenceCategory>
 
 	<!-- Notifications -->
-	<com.nfcalarmclock.settings.preference.NacPreferenceCategory
+	<com.sudox.nfcwakey.settings.preference.NacPreferenceCategory
 		android:title="@string/title_notifications">
 
-		<com.nfcalarmclock.settings.preference.NacSwitchPreference
+		<com.sudox.nfcwakey.settings.preference.NacSwitchPreference
 			android:title="@string/title_missed_alarms"
 			android:key="@string/key_missed_alarm"
 			android:summaryOn="@string/description_missed_alarm_true"
@@ -87,13 +87,13 @@
 			app:allowDividerAbove="false"
 			app:allowDividerBelow="false"
 			/>
-	</com.nfcalarmclock.settings.preference.NacPreferenceCategory>
+	</com.sudox.nfcwakey.settings.preference.NacPreferenceCategory>
 
 	<!-- Show/hide alarm options -->
-	<com.nfcalarmclock.settings.preference.NacPreferenceCategory
+	<com.sudox.nfcwakey.settings.preference.NacPreferenceCategory
 		android:title="Show/hide alarm options">
 
-		<com.nfcalarmclock.settings.preference.NacSwitchPreference
+		<com.sudox.nfcwakey.settings.preference.NacSwitchPreference
 			android:title="@string/title_alarm_vibrate"
 			android:key="@string/key_show_hide_vibrate_button"
 			android:summaryOn="@string/description_show_hide_vibrate_button_true"
@@ -103,7 +103,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.settings.preference.NacSwitchPreference
+		<com.sudox.nfcwakey.settings.preference.NacSwitchPreference
 			android:title="@string/title_alarm_nfc"
 			android:key="@string/key_show_hide_nfc_button"
 			android:summaryOn="@string/description_show_hide_nfc_button_true"
@@ -113,7 +113,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.settings.preference.NacSwitchPreference
+		<com.sudox.nfcwakey.settings.preference.NacSwitchPreference
 			android:title="@string/action_alarm_option_flashlight"
 			android:key="@string/key_show_hide_flashlight_button"
 			android:summaryOn="@string/description_show_hide_flashlight_button_true"
@@ -122,13 +122,13 @@
 			app:allowDividerAbove="false"
 			app:allowDividerBelow="true"
 			/>
-	</com.nfcalarmclock.settings.preference.NacPreferenceCategory>
+	</com.sudox.nfcwakey.settings.preference.NacPreferenceCategory>
 
 	<!-- Styling -->
-	<com.nfcalarmclock.settings.preference.NacPreferenceCategory
+	<com.sudox.nfcwakey.settings.preference.NacPreferenceCategory
 		android:title="@string/title_style">
 
-		<com.nfcalarmclock.settings.daybuttonstyle.NacDayButtonStylePreference
+		<com.sudox.nfcwakey.settings.daybuttonstyle.NacDayButtonStylePreference
 			android:title="@string/title_day_button_style"
 			android:key="@string/key_style_day_button"
 			android:summary="@string/description_day_button_style_filled"
@@ -137,7 +137,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.settings.cardbuttonlabels.NacCardButtonLabelsPreference
+		<com.sudox.nfcwakey.settings.cardbuttonlabels.NacCardButtonLabelsPreference
 			android:title="Show labels on buttons"
 			android:key="@string/key_style_should_show_card_button_labels"
 			android:summary="@string/description_should_show_card_button_labels_true"
@@ -146,19 +146,19 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.settings.startweekon.NacStartWeekOnPreference
+		<com.sudox.nfcwakey.settings.startweekon.NacStartWeekOnPreference
 			android:title="@string/title_start_week_on"
 			android:key="@string/key_style_start_week_on"
 			android:defaultValue="@integer/default_start_week_on_index"
 			app:allowDividerBelow="true"
 			/>
-	</com.nfcalarmclock.settings.preference.NacPreferenceCategory>
+	</com.sudox.nfcwakey.settings.preference.NacPreferenceCategory>
 
 	<!-- Tweaks -->
-	<com.nfcalarmclock.settings.preference.NacPreferenceCategory
+	<com.sudox.nfcwakey.settings.preference.NacPreferenceCategory
 		android:title="@string/title_tweaks">
 
-		<com.nfcalarmclock.settings.preference.NacSwitchPreference
+		<com.sudox.nfcwakey.settings.preference.NacSwitchPreference
 			android:title="@string/title_expand_new_alarm"
 			android:key="@string/key_tweak_expand_new_alarm"
 			android:summaryOn="@string/description_expand_new_alarm_true"
@@ -168,20 +168,20 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.alarm.options.nextalarmformat.NacNextAlarmFormatPreference
+		<com.sudox.nfcwakey.alarm.options.nextalarmformat.NacNextAlarmFormatPreference
 			android:title="@string/title_next_alarm_format"
 			android:key="@string/key_tweak_next_alarm_format"
 			android:defaultValue="@integer/default_next_alarm_format_index"
 			app:allowDividerAbove="false"
 			app:allowDividerBelow="true"
 			/>
-	</com.nfcalarmclock.settings.preference.NacPreferenceCategory>
+	</com.sudox.nfcwakey.settings.preference.NacPreferenceCategory>
 
 	<!-- Alarm screen -->
-	<com.nfcalarmclock.settings.preference.NacPreferenceCategory
+	<com.sudox.nfcwakey.settings.preference.NacPreferenceCategory
 		android:title="@string/title_alarm_screen">
 
-		<com.nfcalarmclock.settings.preference.NacSwitchPreference
+		<com.sudox.nfcwakey.settings.preference.NacSwitchPreference
 			android:title="@string/title_new_screen"
 			android:key="@string/key_use_new_alarm_screen"
 			android:summaryOn="@string/description_use_new_screen_true"
@@ -191,7 +191,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.settings.preference.NacSwitchPreference
+		<com.sudox.nfcwakey.settings.preference.NacSwitchPreference
 			android:title="@string/title_show_alarm_name"
 			android:key="@string/key_alarm_screen_show_alarm_name"
 			android:summaryOn="@string/description_alarm_screen_show_alarm_name_true"
@@ -199,7 +199,7 @@
 			android:defaultValue="@bool/default_alarm_screen_show_alarm_name"
 			/>
 
-		<com.nfcalarmclock.settings.preference.NacSwitchPreference
+		<com.sudox.nfcwakey.settings.preference.NacSwitchPreference
 			android:title="@string/title_show_current_date_and_time"
 			android:key="@string/key_alarm_screen_show_current_date_and_time"
 			android:summaryOn="@string/description_alarm_screen_show_current_date_and_time_true"
@@ -209,7 +209,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.settings.preference.NacSwitchPreference
+		<com.sudox.nfcwakey.settings.preference.NacSwitchPreference
 			android:title="@string/title_show_music_info"
 			android:key="@string/key_alarm_screen_show_music_info"
 			android:summaryOn="@string/description_alarm_screen_show_music_info_true"
@@ -219,7 +219,7 @@
 			app:allowDividerBelow="false"
 			/>
 
-		<com.nfcalarmclock.settings.preference.NacSwitchPreference
+		<com.sudox.nfcwakey.settings.preference.NacSwitchPreference
 			android:title="@string/title_battery_saver"
 			android:key="@string/key_alarm_screen_battery_saver"
 			android:summaryOn="@string/description_alarm_screen_battery_saver_true"
@@ -228,6 +228,6 @@
 			app:allowDividerAbove="false"
 			app:allowDividerBelow="true"
 			/>
-	</com.nfcalarmclock.settings.preference.NacPreferenceCategory>
+	</com.sudox.nfcwakey.settings.preference.NacPreferenceCategory>
 
 </PreferenceScreen>

@@ -48,7 +48,7 @@
 		android:layout_marginStart="@dimen/zero"
 		android:layout_marginEnd="@dimen/zero"
 		android:text="@string/action_ok"
-		app:backgroundTint="@color/orange"
+		app:backgroundTint="@color/accent"
 		app:layout_constraintTop_toBottomOf="@id/whats_new_recyclerview"
 		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintStart_toStartOf="parent"

@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.nfcalarmclock.view.alarmoptionlayout.NacAlarmOptionLayout
+<com.sudox.nfcwakey.view.alarmoptionlayout.NacAlarmOptionLayout
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	xmlns:tools="http://schemas.android.com/tools"
 	android:layout_width="match_parent"
-	android:layout_height="match_parent">
+	android:layout_height="match_parent"
+	app:sheetTitle="@string/title_alarm_repeat">
 
 	<!-- Repeat frequency title -->
 	<TextView
@@ -55,6 +56,7 @@
 			android:id="@+id/repeat_freq_units_input_layout"
 			android:layout_width="0dp"
 			android:layout_height="wrap_content"
+			android:layout_marginStart="@dimen/tiny"
 			android:layout_weight="1">
 
 			<com.google.android.material.textfield.MaterialAutoCompleteTextView
@@ -197,4 +199,4 @@
 	<!-- Separator -->
 	<Space style="@style/Widget.AlarmOptionDialog.Separator" />
 
-</com.nfcalarmclock.view.alarmoptionlayout.NacAlarmOptionLayout>
+</com.sudox.nfcwakey.view.alarmoptionlayout.NacAlarmOptionLayout>

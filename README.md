@@ -1,4 +1,6 @@
-# NFC Alarm Clock
+# NFC Wakey Alarm
+
+Based on [NFC Alarm Clock](https://github.com/gabeg805/NFC-Alarm-Clock) by Gabriel Gonzalez. Modified by SudoX since December 2026: new look and name, wake-up streak, shrinking snooze, Sleep tab, Sinric Pro, no timers.
 
 Customizable and feature-rich alarm clock app that allows you to:
 
@@ -12,24 +14,33 @@ Customizable and feature-rich alarm clock app that allows you to:
 * Use text-to-speech to say the time and/or the name of the alarm when it goes off
 * Dismiss the alarm early so that you don't have to wait for it to go off
 * Set reminders for an alarm
-* See (simple) statistics on your alarm usage
+* Statistics tab: streak of alarms without a snooze, number of snoozes, time to get up
+* Make each snooze shorter than the last one
 * See a log of Sinric Pro triggers and tests, with the exact errors
 * See how each permission in the app is used
 * Hide the day of the next alarm in the widget
 * Trigger a Sinric Pro switch before an alarm, to run a Google Home automation
 * Find bedtimes and wake times that land on whole sleep cycles (Sleep tab)
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-    alt="Get it on F-Droid"
-    height="80">](https://f-droid.org/packages/com.nfcalarmclock/)
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png"
-     alt="Get it on Google Play"
-     height="80">](https://play.google.com/store/apps/details?id=com.nfcalarmclock)
-[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png"
-    alt="Get it at IzzyOnDroid"
-    height="80">](https://apt.izzysoft.de/packages/com.nfcalarmclock)
+# Moving from NFC Alarm Clock
 
-Or download the latest APK from the [Releases Section](https://github.com/gabeg805/NFC-Alarm-Clock/releases/latest).
+New package (`com.sudox.nfcwakey`) = separate app. Your alarms do not move by themselves.
+
+1. Old app: **Settings › Import/Export › Export**.
+2. This app: **Settings › Import/Export › Import**.
+3. Enter the Sinric Pro App Secret again (never exported). Timers are not imported.
+4. Turn off or uninstall the old app, or both will ring.
+
+# Streak and time to get up
+
+* Streak: alarms in a row dismissed without a snooze. A snooze or a missed alarm → 0.
+* Time to get up: from the alarm time until you dismiss it, snoozes included.
+* Shown in the **Statistics** tab, on the alarm screen and after you dismiss.
+
+# Shrinking snooze
+
+* Alarm › **Snooze** › **Decrease each snooze by**. Default: off.
+* Example: 10 min, decrease 3 → 10, 7, 4, 1, 1. Never under 1 minute. **Max snoozes** still applies.
 
 # Sinric Pro trigger
 
@@ -62,19 +73,22 @@ A set time before an alarm, the app turns your Sinric Pro switch on for 10 secon
 * "I want to wake up at…" → bedtimes. "I want to sleep now" → wake times.
 * Tap a result → one-time alarm here, with the default alarm settings (NFC too, if on by default).
 * Star a wake time → saved on the tab (up to 8). Gear: cycle (90 min), fall asleep (14 min), favorite sleep time (8h).
-* Own night palette (navy + amber). Stars are static when animations are off.
-* Code: `app/src/main/kotlin/com/nfcalarmclock/wakey/`. Tests: `./gradlew :app:testFossDebugUnitTest`.
+* Stars are static when animations are off.
+* Code: `app/src/main/kotlin/com/sudox/nfcwakey/wakey/`. Tests: `./gradlew :app:testFossDebugUnitTest`.
 
 # Design
 
-* Dark only (Sleep tab: Wakey palette). Surfaces, darkest first: `black` (page), `gray_dark` (cards), `gray` (sheets, dialogs), `gray_light` (inputs, rows).
-* One accent: the theme color (default `orange`).
-* Corners: inputs 14dp, cards 20dp, sheets and dialogs 28dp, buttons pill.
-* Tokens: `res/values/colors.xml`, `dimens.xml`, `styles.xml` (`Shape.*`).
+* Dark only. Pages, tabs and sheets are pure black. Surfaces: `black` (page), `gray_dark` (cards), `gray` (dialogs, menus), `gray_light` (inputs, buttons).
+* One accent: the theme color (default `accent`, blue `#4DA3FF`). The sunrise colors are only on the alarm screen.
+* Clock digits and big numbers: [Jost](https://github.com/indestructible-type/Jost) (SIL Open Font License 1.1, `docs/licenses/Jost-OFL.txt`). Texts: Roboto.
+* Corners: inputs 14dp, cards 28dp, sheets 32dp, buttons pill.
+* Animations follow the phone's animation setting.
+* Tokens: `res/values/colors.xml`, `dimens.xml`, `styles.xml`. Compose: `wakey/ui/theme/`.
 
 # License
 
-    Copyright (C) 2026  Gabriel Gonzalez
+    Copyright (C) 2026  Gabriel Gonzalez (NFC Alarm Clock)
+    Modified by SudoX, December 2026 (NFC Wakey Alarm)
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by

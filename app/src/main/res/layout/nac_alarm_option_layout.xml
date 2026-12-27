@@ -5,17 +5,40 @@
 	android:id="@+id/alarm_option_container"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
-	android:layout_marginTop="@dimen/large"
-	android:layout_marginBottom="@dimen/large"
+	android:layout_marginTop="@dimen/small"
+	android:layout_marginBottom="@dimen/normal"
 	android:orientation="vertical"
 	app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+
+	<!-- Handle -->
+	<View
+		android:layout_width="40dp"
+		android:layout_height="4dp"
+		android:layout_gravity="center_horizontal"
+		android:layout_marginBottom="@dimen/normal"
+		android:background="@drawable/sheet_handle"
+		/>
+
+	<!-- Title -->
+	<TextView
+		android:id="@+id/sheet_title"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginStart="@dimen/large"
+		android:layout_marginEnd="@dimen/large"
+		android:layout_marginBottom="@dimen/small"
+		android:fontFamily="sans-serif-medium"
+		android:textColor="@color/white"
+		android:textSize="@dimen/tsz_xxlarge"
+		android:visibility="gone"
+		/>
 
 	<!-- Scroll view in case there are a lot of views -->
 	<androidx.core.widget.NestedScrollView
 		android:id="@+id/options_scroll_view"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginBottom="@dimen/medium"
+		android:layout_marginBottom="@dimen/tiny"
 		android:scrollbarFadeDuration="10000"
 		android:scrollbars="vertical">
 
@@ -33,21 +56,35 @@
 		</LinearLayout>
 	</androidx.core.widget.NestedScrollView>
 
-	<!-- Ok button -->
-	<com.google.android.material.button.MaterialButton
-		style="@style/Widget.AlarmOptionDialog.Button"
-		android:id="@+id/ok_button"
+	<!-- Cancel and OK. Any extra buttons go above -->
+	<LinearLayout
+		android:id="@+id/button_row"
 		android:layout_width="match_parent"
-		android:text="@string/action_ok"
-		app:backgroundTint="@color/orange"
-		/>
+		android:layout_height="wrap_content"
+		android:layout_marginStart="@dimen/medium"
+		android:layout_marginEnd="@dimen/medium"
+		android:orientation="horizontal">
 
-	<!-- Cancel button -->
-	<com.google.android.material.button.MaterialButton
-		style="@style/Widget.AlarmOptionDialog.Button"
-		android:id="@+id/cancel_button"
-		android:layout_width="match_parent"
-		android:text="@string/action_cancel"
-		/>
+		<com.google.android.material.button.MaterialButton
+			style="@style/Widget.AlarmOptionDialog.Button"
+			android:id="@+id/cancel_button"
+			android:layout_width="0dp"
+			android:layout_marginStart="@dimen/zero"
+			android:layout_marginEnd="@dimen/tiny"
+			android:layout_weight="1"
+			android:text="@string/action_cancel"
+			/>
+
+		<com.google.android.material.button.MaterialButton
+			style="@style/Widget.AlarmOptionDialog.Button"
+			android:id="@+id/ok_button"
+			android:layout_width="0dp"
+			android:layout_marginStart="@dimen/zero"
+			android:layout_marginEnd="@dimen/zero"
+			android:layout_weight="1"
+			android:text="@string/action_ok"
+			app:backgroundTint="@color/accent"
+			/>
+	</LinearLayout>
 
 </LinearLayout>

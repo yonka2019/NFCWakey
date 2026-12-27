@@ -1,98 +1,139 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
+<androidx.constraintlayout.widget.ConstraintLayout
 	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
 	xmlns:tools="http://schemas.android.com/tools"
 	android:id="@+id/act_alarm"
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
-	android:paddingStart="?dialogPreferredPadding"
-	android:paddingEnd="?dialogPreferredPadding"
-	tools:ignore="UseCompoundDrawables">
+	android:background="@color/black"
+	android:clipChildren="false"
+	android:clipToPadding="false"
+	tools:ignore="Overdraw,UseCompoundDrawables">
 
-	<LinearLayout
+	<!-- Space for the system bars -->
+	<androidx.constraintlayout.widget.Guideline
+		android:id="@+id/guide_top"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:orientation="horizontal"
+		app:layout_constraintGuide_begin="@dimen/zero"
+		/>
+
+	<androidx.constraintlayout.widget.Guideline
+		android:id="@+id/guide_bottom"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:orientation="horizontal"
+		app:layout_constraintGuide_end="@dimen/zero"
+		/>
+
+	<!-- Sunrise -->
+	<com.sudox.nfcwakey.alarm.activealarm.NacSunriseView
+		android:id="@+id/sunrise"
 		android:layout_width="match_parent"
-		android:layout_height="fill_parent"
-		android:gravity="center"
-		android:orientation="vertical">
+		android:layout_height="0dp"
+		android:layout_marginBottom="@dimen/ringing_horizon_buttons"
+		android:importantForAccessibility="no"
+		app:layout_constraintTop_toTopOf="parent"
+		app:layout_constraintBottom_toTopOf="@id/snooze"
+		/>
 
-		<TextView
-			android:id="@+id/title"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_marginBottom="@dimen/large"
-			android:textColor="@color/white_dull"
-			android:textSize="@dimen/tsz_xhuge"
-			android:text="@string/title_alarm_activity"
-			/>
-
-		<ImageView
-			android:id="@+id/icon"
-			android:layout_width="@dimen/isz_attention"
-			android:layout_height="@dimen/isz_attention"
-			android:src="@drawable/alarm"
-			android:contentDescription="@null"
-			/>
-
-		<TextView
-			android:id="@+id/instructions"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="@dimen/large"
-			android:textColor="@color/white_dull"
-			android:textSize="@dimen/tsz_small"
-			android:text="@string/description_alarm_activity"
-			/>
-
-		<LinearLayout
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="@dimen/large"
-			android:layout_marginBottom="@dimen/large"
-			android:orientation="horizontal">
-
-			<Button
-				android:id="@+id/snooze"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:background="?android:attr/selectableItemBackground"
-				android:text="@string/action_alarm_snooze"
-				/>
-
-			<Button
-				android:id="@+id/dismiss"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:background="?android:attr/selectableItemBackground"
-				android:text="@string/action_alarm_dismiss"
-				/>
-
-		</LinearLayout>
-
-	</LinearLayout>
-
-	<RelativeLayout
+	<!-- Title -->
+	<TextView
+		android:id="@+id/title"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_alignParentBottom="true"
-		android:layout_marginBottom="@dimen/xxlarge">
+		android:layout_marginStart="@dimen/large"
+		android:layout_marginEnd="@dimen/large"
+		android:fontFamily="sans-serif-medium"
+		android:gravity="center_horizontal"
+		android:text="@string/title_alarm_activity"
+		android:textColor="@color/white"
+		android:textSize="@dimen/tsz_xhuge"
+		app:layout_constraintVertical_chainStyle="packed"
+		app:layout_constraintVertical_bias="0.35"
+		app:layout_constraintTop_toBottomOf="@id/guide_top"
+		app:layout_constraintBottom_toTopOf="@id/icon"
+		/>
 
-		<TextView
-			android:id="@+id/music_title"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_marginStart="@dimen/normal"
-			android:layout_marginEnd="@dimen/normal"
-			android:layout_centerHorizontal="true"
-			android:focusable="true"
-			android:focusableInTouchMode="true"
-			android:singleLine="true"
-			android:scrollHorizontally="true"
-			android:ellipsize="marquee"
-			android:marqueeRepeatLimit ="marquee_forever"
-			android:textColor="@color/white"
-			android:textSize="@dimen/tsz_normal"
-			/>
+	<ImageView
+		android:id="@+id/icon"
+		android:layout_width="@dimen/ringing_icon"
+		android:layout_height="@dimen/ringing_icon"
+		android:layout_marginTop="@dimen/large"
+		android:contentDescription="@null"
+		android:src="@drawable/alarm"
+		app:tint="@color/white"
+		app:layout_constraintTop_toBottomOf="@id/title"
+		app:layout_constraintBottom_toTopOf="@id/instructions"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"
+		/>
 
-	</RelativeLayout>
+	<TextView
+		android:id="@+id/instructions"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="@dimen/large"
+		android:layout_marginStart="@dimen/large"
+		android:layout_marginEnd="@dimen/large"
+		android:gravity="center_horizontal"
+		android:text="@string/description_alarm_activity"
+		android:textColor="@color/white"
+		android:textSize="@dimen/tsz_normal"
+		app:layout_constraintTop_toBottomOf="@id/icon"
+		app:layout_constraintBottom_toTopOf="@id/streak_message"
+		/>
 
-</RelativeLayout>
+	<!-- Streak -->
+	<TextView
+		style="@style/My.Alarm.Active.Streak"
+		android:id="@+id/streak_message"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:visibility="gone"
+		android:layout_marginTop="@dimen/large"
+		app:layout_constraintTop_toBottomOf="@id/instructions"
+		app:layout_constraintBottom_toTopOf="@id/snooze"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"
+		/>
+
+	<!-- Snooze/dismiss -->
+	<com.google.android.material.button.MaterialButton
+		style="@style/My.Alarm.Active.WideButton"
+		android:id="@+id/snooze"
+		android:layout_width="match_parent"
+		android:layout_marginBottom="@dimen/nudge"
+		android:text="@string/action_alarm_snooze"
+		android:textColor="@color/white"
+		app:backgroundTint="@color/gray_light"
+		app:layout_constraintBottom_toTopOf="@id/dismiss"
+		app:layout_goneMarginBottom="@dimen/large"
+		/>
+
+	<com.google.android.material.button.MaterialButton
+		style="@style/My.Alarm.Active.WideButton"
+		android:id="@+id/dismiss"
+		android:layout_width="match_parent"
+		android:layout_marginBottom="@dimen/large"
+		android:text="@string/action_alarm_dismiss"
+		app:layout_constraintBottom_toTopOf="@id/music_title"
+		/>
+
+	<!-- Alarm name -->
+	<TextView
+		style="@style/My.Alarm.Active.Name"
+		android:id="@+id/music_title"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginStart="@dimen/large"
+		android:layout_marginEnd="@dimen/large"
+		android:layout_marginBottom="@dimen/large"
+		android:focusable="true"
+		android:focusableInTouchMode="true"
+		app:layout_constraintBottom_toTopOf="@id/guide_bottom"
+		/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

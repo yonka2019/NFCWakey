@@ -16,14 +16,14 @@
 		app:popUpToInclusive="true" />
 
 	<action
-		android:id="@+id/action_global_nacShowTimersFragment"
-		app:destination="@id/nacShowTimersFragment"
+		android:id="@+id/action_global_nacWakeyFragment"
+		app:destination="@id/nacWakeyFragment"
 		app:popUpTo="@id/nacShowAlarmsFragment"
 		app:popUpToInclusive="false" />
 
 	<action
-		android:id="@+id/action_global_nacWakeyFragment"
-		app:destination="@id/nacWakeyFragment"
+		android:id="@+id/action_global_nacStatisticsFragment"
+		app:destination="@id/nacStatisticsFragment"
 		app:popUpTo="@id/nacShowAlarmsFragment"
 		app:popUpToInclusive="false" />
 
@@ -36,81 +36,29 @@
 	<!-- Show alarms -->
 	<fragment
 		android:id="@+id/nacShowAlarmsFragment"
-		android:name="com.nfcalarmclock.alarm.NacShowAlarmsFragment"
+		android:name="com.sudox.nfcwakey.alarm.NacShowAlarmsFragment"
 		android:label="@string/app_name" >
 		<action
 			android:id="@+id/action_nacShowAlarmsFragment_to_nacAlarmMainMediaPickerFragment"
 			app:destination="@id/nacAlarmMainMediaPickerFragment" />
 	</fragment>
 
-	<!-- Show timers -->
-	<fragment
-		android:id="@+id/nacShowTimersFragment"
-		android:name="com.nfcalarmclock.timer.NacShowTimersFragment"
-		android:label="@string/title_timer_main" >
-		<action
-			android:id="@+id/action_nacShowTimersFragment_to_nacAddTimerFragment"
-			app:destination="@id/nacAddTimerFragment" />
-		<action
-			android:id="@+id/action_nacShowTimersFragment_to_nacActiveTimerFragment"
-			app:destination="@id/nacActiveTimerFragment" />
-		<action
-			android:id="@+id/action_nacShowTimersFragment_to_nacEditTimerFragment"
-			app:destination="@id/nacEditTimerFragment" />
-	</fragment>
-
-	<!-- Add timer-->
-	<fragment
-		android:id="@+id/nacAddTimerFragment"
-		android:name="com.nfcalarmclock.timer.addedit.NacAddTimerFragment"
-		android:label="@string/title_timer_add" >
-		<action
-			android:id="@+id/action_nacAddTimerFragment_to_nacActiveTimerFragment"
-			app:destination="@id/nacActiveTimerFragment" />
-		<action
-			android:id="@+id/action_nacAddTimerFragment_to_nacTimerMainMediaPickerFragment"
-			app:destination="@id/nacTimerMainMediaPickerFragment" />
-	</fragment>
-
-	<!-- Edit timer-->
-	<fragment
-		android:id="@+id/nacEditTimerFragment"
-		android:name="com.nfcalarmclock.timer.addedit.NacEditTimerFragment"
-		android:label="@string/title_timer_edit" >
-		<action
-			android:id="@+id/action_nacEditTimerFragment_to_nacActiveTimerFragment"
-			app:destination="@id/nacActiveTimerFragment" />
-		<action
-			android:id="@+id/action_nacEditTimerFragment_to_nacTimerMainMediaPickerFragment"
-			app:destination="@id/nacTimerMainMediaPickerFragment" />
-	</fragment>
-
-	<!-- Active timer-->
-	<fragment
-		android:id="@+id/nacActiveTimerFragment"
-		android:name="com.nfcalarmclock.timer.active.NacActiveTimerFragment"
-		android:label="@string/title_timer_active" />
-
 	<!-- Sleep (Wakey) -->
 	<fragment
 		android:id="@+id/nacWakeyFragment"
-		android:name="com.nfcalarmclock.wakey.NacWakeyFragment"
+		android:name="com.sudox.nfcwakey.wakey.NacWakeyFragment"
 		android:label="@string/word_sleep" />
 
 	<!-- Media pickers -->
 	<fragment
 		android:id="@+id/nacAlarmMainMediaPickerFragment"
-		android:name="com.nfcalarmclock.alarm.options.mediapicker.NacAlarmMainMediaPickerFragment"
-		android:label="@string/title_select_media" />
-	<fragment
-		android:id="@+id/nacTimerMainMediaPickerFragment"
-		android:name="com.nfcalarmclock.timer.options.mediapicker.NacTimerMainMediaPickerFragment"
+		android:name="com.sudox.nfcwakey.alarm.options.mediapicker.NacAlarmMainMediaPickerFragment"
 		android:label="@string/title_select_media" />
 
 	<!-- Settings -->
 	<fragment
 		android:id="@+id/nacMainSettingFragment"
-		android:name="com.nfcalarmclock.settings.NacMainSettingFragment"
+		android:name="com.sudox.nfcwakey.settings.NacMainSettingFragment"
 		android:label="@string/title_settings" >
 		<action
 			android:id="@+id/action_nacMainSettingFragment_to_nacGeneralSettingFragment"
@@ -122,9 +70,6 @@
 			android:id="@+id/action_nacMainSettingFragment_to_nacNfcTagSettingFragment"
 			app:destination="@id/nacNfcTagSettingFragment" />
 		<action
-			android:id="@+id/action_nacMainSettingFragment_to_nacStatisticsSettingFragment"
-			app:destination="@id/nacStatisticsSettingFragment" />
-		<action
 			android:id="@+id/action_nacMainSettingFragment_to_nacAboutSettingFragment"
 			app:destination="@id/nacAboutSettingFragment" />
 		<action
@@ -133,7 +78,7 @@
 	</fragment>
 	<fragment
 		android:id="@+id/nacGeneralSettingFragment"
-		android:name="com.nfcalarmclock.settings.NacGeneralSettingFragment"
+		android:name="com.sudox.nfcwakey.settings.NacGeneralSettingFragment"
 		android:label="@string/title_setting_general" >
 		<action
 			android:id="@+id/action_nacGeneralSettingFragment_to_nacAlarmMainMediaPickerFragment2"
@@ -141,27 +86,27 @@
 	</fragment>
 	<fragment
 		android:id="@+id/nacAppearanceSettingFragment"
-		android:name="com.nfcalarmclock.settings.NacAppearanceSettingFragment"
+		android:name="com.sudox.nfcwakey.settings.NacAppearanceSettingFragment"
 		android:label="@string/title_setting_appearance" />
 	<fragment
 		android:id="@+id/nacNfcTagSettingFragment"
-		android:name="com.nfcalarmclock.settings.nfc.NacNfcTagSettingFragment"
+		android:name="com.sudox.nfcwakey.settings.nfc.NacNfcTagSettingFragment"
 		android:label="@string/title_setting_manage_nfc_tags" />
 	<fragment
-		android:id="@+id/nacStatisticsSettingFragment"
-		android:name="com.nfcalarmclock.statistics.NacStatisticsSettingFragment"
+		android:id="@+id/nacStatisticsFragment"
+		android:name="com.sudox.nfcwakey.statistics.NacStatisticsFragment"
 		android:label="@string/title_setting_statistics" />
 	<fragment
 		android:id="@+id/nacAboutSettingFragment"
-		android:name="com.nfcalarmclock.settings.NacAboutSettingFragment"
+		android:name="com.sudox.nfcwakey.settings.NacAboutSettingFragment"
 		android:label="@string/title_setting_about" />
 	<fragment
 		android:id="@+id/nacAlarmMainMediaPickerFragment2"
-		android:name="com.nfcalarmclock.alarm.options.mediapicker.NacAlarmMainMediaPickerFragment"
+		android:name="com.sudox.nfcwakey.alarm.options.mediapicker.NacAlarmMainMediaPickerFragment"
 		android:label="@string/title_select_media" />
 	<fragment
 		android:id="@+id/nacHelpSettingFragment"
-		android:name="com.nfcalarmclock.settings.NacHelpSettingFragment"
+		android:name="com.sudox.nfcwakey.settings.NacHelpSettingFragment"
 		android:label="@string/title_setting_help">
 		<action
 			android:id="@+id/action_nacHelpSettingFragment_to_nacLogsFragment"
@@ -169,11 +114,11 @@
 	</fragment>
 	<fragment
 		android:id="@+id/nacLogsFragment"
-		android:name="com.nfcalarmclock.log.NacLogsFragment"
+		android:name="com.sudox.nfcwakey.log.NacLogsFragment"
 		android:label="@string/title_logs" />
 	<fragment
 		android:id="@+id/nacOnboardingFragment"
-		android:name="com.nfcalarmclock.onboarding.NacOnboardingFragment"
+		android:name="com.sudox.nfcwakey.onboarding.NacOnboardingFragment"
 		android:label="NacOnboardingFragment" />
 
 </navigation>

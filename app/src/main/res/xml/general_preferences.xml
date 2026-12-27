@@ -4,18 +4,18 @@
 	xmlns:app="http://schemas.android.com/apk/res-auto">
 
 	<!-- Default alarm -->
-	<com.nfcalarmclock.settings.preference.NacPreferenceCategory
+	<com.sudox.nfcwakey.settings.preference.NacPreferenceCategory
 		android:title="@string/title_default_alarm">
 
-		<com.nfcalarmclock.card.NacCardPreference
+		<com.sudox.nfcwakey.card.NacCardPreference
 			android:key="@string/key_default_alarm_card"
 			app:allowDividerAbove="false"
 			app:allowDividerBelow="true"
 			/>
-	</com.nfcalarmclock.settings.preference.NacPreferenceCategory>
+	</com.sudox.nfcwakey.settings.preference.NacPreferenceCategory>
 
 	<!-- Sinric Pro -->
-	<com.nfcalarmclock.settings.preference.NacPreferenceCategory
+	<com.sudox.nfcwakey.settings.preference.NacPreferenceCategory
 		android:key="@string/key_sinric_category"
 		android:title="@string/title_sinric">
 
@@ -58,13 +58,13 @@
 			app:allowDividerAbove="false"
 			app:allowDividerBelow="true"
 			/>
-	</com.nfcalarmclock.settings.preference.NacPreferenceCategory>
+	</com.sudox.nfcwakey.settings.preference.NacPreferenceCategory>
 
 	<!-- Miscellaneous -->
-	<com.nfcalarmclock.settings.preference.NacPreferenceCategory
+	<com.sudox.nfcwakey.settings.preference.NacPreferenceCategory
 		android:title="@string/title_misc">
 
-		<com.nfcalarmclock.settings.preference.NacSwitchPreference
+		<com.sudox.nfcwakey.settings.preference.NacSwitchPreference
 			android:title="@string/title_toggle_alarms_with_airplane_mode"
 			android:key="@string/key_misc_should_airplane_mode_skip_alarms"
 			android:summaryOn="@string/description_toggle_alarms_with_airplane_mode_true"
@@ -73,6 +73,6 @@
 			app:allowDividerAbove="false"
 			app:allowDividerBelow="true"
 			/>
-	</com.nfcalarmclock.settings.preference.NacPreferenceCategory>
+	</com.sudox.nfcwakey.settings.preference.NacPreferenceCategory>
 
 </PreferenceScreen>

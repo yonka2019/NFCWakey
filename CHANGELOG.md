@@ -1,5 +1,21 @@
 # Changelog
 
+## [v13.0.0] : 2026-12-27
+
+- Changed: new name **NFC Wakey Alarm**, new icon, new package `com.sudox.nfcwakey`. It is a separate app: Export in the old one, Import in this one.
+- Changed: new look on every screen. Pure black, dark gray cards, blue accent. Sunrise on the alarm screen.
+- Added: streak of alarms without a snooze. In Statistics, on the alarm screen and after a dismiss.
+- Added: time to get up, snoozes included.
+- Added: **Statistics** tab, animated. It was a page in Settings.
+- Added: **Decrease each snooze by** (Alarm › Snooze). Never under 1 minute.
+- Fixed: one swipe could count as two dismisses or two snoozes.
+- Fixed: the default alarm did not save **Volume snooze**.
+- Fixed: the top of the page could be hidden after an alarm.
+- Changed: an import from the old app keeps the new default colors. Colors you picked still come over.
+- Changed: file names are `NFCWakey-<version>` (APK and AAB).
+- Removed: timers.
+- Changed: alarm database schema 54. Existing timers are deleted.
+
 ## [v12.8.1] : 2026-12-19
 
 - Added: **Sleep** tab (Wakey sleep-cycle calculator). Wake time → bedtimes. "Sleep now" → wake times.

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<dimen name="day_size">44dp</dimen>
+	<dimen name="tsz_time_open">72dp</dimen>
+
+</resources>

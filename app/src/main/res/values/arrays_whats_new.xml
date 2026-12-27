@@ -2,6 +2,13 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<string-array name="whats_new_items" tools:ignore="InconsistentArrays">
+		<item>13.0.0</item>
+		<item>New name: &lt;b>NFC Wakey Alarm&lt;/b>. New icon and look, pure black.</item>
+		<item>Added &lt;b>streak&lt;/b> of alarms without a snooze.</item>
+		<item>Added &lt;b>time to get up&lt;/b>, snoozes included.</item>
+		<item>New &lt;b>Statistics&lt;/b> tab. It was in Settings.</item>
+		<item>Added &lt;b>Decrease each snooze by&lt;/b> in the Snooze options.</item>
+		<item>Removed &lt;b>timers&lt;/b>.</item>
 		<item>12.8.1</item>
 		<item>New &lt;b>Sleep&lt;/b> tab: bedtimes for a wake time, or wake times if you sleep now. Tap one to add an alarm.</item>
 		<item>12.7.16</item>

@@ -2,8 +2,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<!-- App -->
-	<string name="app_name">Réveil NFC</string>
-	<string name="app_developer">Gabe Gonzalez</string>
+	<string name="app_name">NFC Wakey Alarm</string>
+	<string name="app_developer">SudoX</string>
 
 	<!-- Consolidate -->
 	<string name="version">Version</string>
@@ -39,35 +39,13 @@
 	<string name="word_of">de</string>
 	<string name="word_alarm">Alarme</string>
 	<string name="word_alarms">Alarmes</string>
-	<string name="word_timer">Minuteur</string>
-	<string name="word_timers">Minuteurs</string>
 	<string name="word_reminder">Rappel</string>
-	<string name="word_more">Plus</string>
 	<string name="word_allow">Permettre</string>
 	<string name="word_back">Retour</string>
 	<string name="word_next">Suivant</string>
 	<string name="word_finish">Finir</string>
 	<string name="word_once">Une fois</string>
 	<string name="word_unlimited">Illimité</string>
-	<string name="letter_h">h</string>
-	<string name="letter_m">m</string>
-	<string name="letter_s">s</string>
-	<string name="number00">00</string>
-	<string name="number0">0</string>
-	<string name="number1">1</string>
-	<string name="number2">2</string>
-	<string name="number3">3</string>
-	<string name="number4">4</string>
-	<string name="number5">5</string>
-	<string name="number6">6</string>
-	<string name="number7">7</string>
-	<string name="number8">8</string>
-	<string name="number9">9</string>
-
-	<!-- Timer add time -->
-	<string name="timer_add_1min">+ 1m</string>
-	<string name="timer_add_30sec">+ 30s</string>
-	<string name="timer_add_5sec">+ 5s</string>
 
 	<!-- States -->
 	<string name="state_unknown">Inconnu</string>
@@ -79,9 +57,6 @@
 	<string name="action_alarm_dismiss_early">congédier tôt</string>
 	<string name="action_alarm_copy">Copie</string>
 	<string name="action_alarm_delete">Supprimer</string>
-	<string name="action_timer_pause">Pause</string>
-	<string name="action_timer_resume">CV</string>
-	<string name="action_timer_stop">Arrêt</string>
 	<string name="action_yes">Oui</string>
 	<string name="action_no">Non</string>
 	<string name="action_ok">D\'accord</string>
@@ -130,7 +105,7 @@
 	<string name="label_snoozed_statistic">snoozé</string>
 	<string name="label_created_statistic_header">Temps créé</string>
 	<string name="label_deleted_statistic_header">Heure de suppression, Nom, Heure de l\'alarme</string>
-	<string name="label_dismissed_statistic_header">Heure de départ, Nom, Heure de l\'alarme, NFC utilisé</string>
+	<string name="label_dismissed_statistic_header">Heure de départ, Nom, Heure de l\'alarme, NFC utilisé,Time To Get Up (seconds)</string>
 	<string name="label_missed_statistic_header">Heure de retard, Nom, Heure de l\'alarme</string>
 	<string name="label_snoozed_statistic_header">Durée de la répétition, Nom, Heure de l\'alarme, Durée de la répétition (secondes)</string>
 	<string name="label_clock_widget">Horloge</string>
@@ -158,22 +133,15 @@
 	<string name="message_no_alarms_scheduled">Aucune alarme programmée.</string>
 	<string name="message_alarm_repeat_disabled">Ne pas répéter l\'alarme</string>
 	<string name="message_alarm_repeat_enabled">Répéter l\'alarme</string>
-	<string name="message_timer_repeat_disabled">Ne pas répéter la minuterie</string>
-	<string name="message_timer_repeat_enabled">Minuteur répétitif</string>
 	<string name="message_vibrate_disabled">Désactiver les vibrations</string>
 	<string name="message_vibrate_enabled">Vibrer</string>
 	<string name="message_flashlight_disabled">N\'utilisez pas de lampe torche</string>
 	<string name="message_flashlight_enabled">Utilisez une lampe de poche</string>
 	<string name="message_alarm_copy">Alarme copiée</string>
-	<string name="message_timer_copy">Copie du minuteur</string>
 	<string name="message_alarm_delete">Alarme supprimée</string>
-	<string name="message_timer_delete">Minuteur supprimé</string>
 	<string name="message_alarm_restore">Alarme rétablie</string>
-	<string name="message_timer_restore">Minuterie restaurée</string>
 	<string name="message_alarm_dismiss">Alarme désactivée</string>
 	<string name="message_alarm_snooze">Réveil retardé</string>
-	<string name="message_timer_dismiss">Minuteur désactivé</string>
-	<string name="message_statistics_started_on">Les statistiques ont commencé le</string>
 	<string name="message_bullet">\u2022</string>
 	<string name="message_required">Requis</string>
 	<string name="message_optional">Facultatif</string>
@@ -182,8 +150,7 @@
 	<string name="message_reset_statistics">Es-tu certain de vouloir réinitialiser toutes les statistiques ?</string>
 	<string name="message_tts_current_time">Heure actuelle</string>
 	<string name="message_tts_alarm_name">Nom de l\'alarme</string>
-	<string name="message_tts_timer_name">Nom de la minuterie</string>
-	<string name="message_statistics_email_subject">Statistiques du réveil NFC</string>
+	<string name="message_statistics_email_subject">Statistiques de NFC Wakey Alarm</string>
 	<string name="message_skip_general_alarm">L\'alarme sera ignorée.</string>
 	<string name="message_skip_named_alarm">&lt;b&gt;%1$s&lt;/b&gt; sera ignoré.</string>
 	<string name="message_skip_airplane_mode_alarm">Alarme ignorée en raison du mode avion</string>
@@ -212,7 +179,6 @@
 	<string name="error_message_active_delete">Impossible de supprimer une alarme active</string>
 	<string name="error_message_active_modify">Impossible de modifier une alarme active</string>
 	<string name="error_message_max_alarms">Nombre maximal d\'alarmes créées</string>
-	<string name="error_message_max_timers">Nombre maximal de minuteries créées</string>
 	<string name="error_message_nfc_mismatch">L\'étiquette NFC ne correspond pas à l\'étiquette enregistrée.</string>
 	<string name="error_message_nfc_unsupported">Votre appareil ne supporte pas la technologie NFC.</string>
 	<string name="error_message_nfc_name_exists">Ce nom est déjà utilisé.</string>
@@ -226,7 +192,6 @@
 	<string name="error_message_play_audio">Impossible de lire l\'audio</string>
 	<string name="error_message_google_play_billing">Erreur lors de la connexion au Google Play Store</string>
 	<string name="error_message_text_to_speech_audio_focus">Impossible d\'utiliser la synthèse vocale</string>
-	<string name="error_message_enter_timer_duration">Entrez une durée</string>
 	<string name="error_message_unable_to_volume_dismiss_nfc_alarm">Impossible de désactiver l\'alarme NFC avec le bouton de volume</string>
 	<string name="error_message_unable_to_email">Impossible de rédiger un courriel</string>
 	<string name="error_message_unable_to_email_statistics">Impossible d\'envoyer les statistiques par courriel</string>
@@ -254,10 +219,6 @@
 	<string name="error_message_out_of_memory">Je n\'ai plus de mémoire — veuillez m\'envoyer un courriel pour que je puisse comprendre pourquoi cela se produit.</string>
 
 	<!-- Titles -->
-	<string name="title_timer_main">Minuterie NFC</string>
-	<string name="title_timer_add">Ajouter une minuterie</string>
-	<string name="title_timer_edit">Minuteur de modification</string>
-	<string name="title_timer_active">Minuteur actif</string>
 	<string name="title_select_media">Sélection des médias</string>
 	<string name="title_settings">Paramètres</string>
 	<string name="title_options">Options</string>
@@ -266,7 +227,6 @@
 	<string name="title_scan_nfc_tag">Numériser l\'étiquette NFC</string>
 	<string name="title_select_nfc_tag">Sélectionner les étiquettes NFC</string>
 	<string name="title_nfc_tag_dismiss_order">Ordre de rejet</string>
-	<string name="title_start_timer_on_nfc_tag_scan">Démarrer la minuterie sur la numérisation</string>
 	<string name="title_add_or_replace_nfc_tag">Ajouter ou remplacer…</string>
 	<string name="title_using_nfc_tag">Utilisation d\'une étiquette NFC:</string>
 	<string name="title_save_nfc_tag">Enregistrer l\'étiquette NFC</string>
@@ -277,15 +237,9 @@
 	<string name="title_select_next_alarm_format">Choisissez un format</string>
 	<string name="title_folder_selected">Vous avez sélectionné un dossier</string>
 	<string name="title_active_alarms">Alarmes actives</string>
-	<string name="title_active_timers">Minuteurs actifs</string>
 	<string name="title_upcoming_reminders">Prochains rappels</string>
-	<string name="title_dismissed_alarms">Alarmes désactivées</string>
 	<string name="title_missed_alarm">Alarme manquée</string>
 	<string name="title_missed_alarms">Alarmes manquées</string>
-	<string name="title_snoozed_alarms">Réveils retardés</string>
-	<string name="title_created_alarms">Alarmes créées</string>
-	<string name="title_deleted_alarms">Alarmes supprimées</string>
-	<string name="title_current_alarms">Actuel</string>
 	<string name="title_set_date">Fixer une date</string>
 	<string name="title_set_time">Définir l\'heure</string>
 	<string name="title_select_start_date">Sélectionnez la date de début</string>
@@ -386,8 +340,8 @@
 	<string name="description_onboarding_permission_post_notifications_request">Nécessaire au fonctionnement des alarmes. Permet à l\'application de démarrer et de rester active même lorsqu\'elle n\'est pas déjà au premier plan.</string>
 	<string name="description_onboarding_permission_system_alert_window_request">Il s\'agit d\'une autorisation spéciale. Elle permet d\'afficher l\'écran d\'alarme et de diffuser le son. Elle est requise uniquement sur Android 15 ou en cas de problème spécifique à l\'appareil empêchant le fonctionnement des alarmes.</string>
 	<string name="description_onboarding_how_to_use_features">Certaines choses peuvent être cachées ou déroutantes. Voici comment procéder.</string>
-	<string name="description_onboarding_how_to_copy_and_delete">Faites glisser une alarme ou une minuterie vers la droite pour la copier et vers la gauche pour la supprimer.</string>
-	<string name="description_onboarding_how_to_get_more_options">Appuyez longuement sur presque n\'importe quel bouton d\'une alarme/minuterie étendue pour accéder à plus d\'options. Vous pouvez même essayer sur une carte d\'alarme pour obtenir des options comme «Passer l\'alarme suivante» et plus encore.</string>
+	<string name="description_onboarding_how_to_copy_and_delete">Faites glisser une alarme vers la droite pour la copier et vers la gauche pour la supprimer.</string>
+	<string name="description_onboarding_how_to_get_more_options">Appuyez longuement sur presque n\'importe quel bouton d\'une alarme étendue pour accéder à plus d\'options. Vous pouvez même essayer sur une carte d\'alarme pour obtenir des options comme «Passer l\'alarme suivante» et plus encore.</string>
 	<string name="description_onboarding_how_to_change_appearance">Allez dans Paramètres > Apparence pour trouver toutes les options de personnalisation et donner à l\'application l\'apparence que vous souhaitez.</string>
 	<string name="description_slide_to_snooze">Glissez pour faire la grasse matinée</string>
 	<string name="description_slide_to_dismiss">Faites glisser pour fermer</string>
@@ -395,7 +349,6 @@
 	<string name="description_no_notification">Ne pas afficher les notifications.</string>
 	<string name="description_upcoming_reminder">Rappel concernant les alarmes à venir qui vont se déclencher.</string>
 	<string name="description_active_alarm">Alarmes présentement actives.</string>
-	<string name="description_active_timer">Minuteurs actuellement actifs.</string>
 	<string name="description_missed_alarm">Alarmes à désactivation automatique.</string>
 	<string name="description_skipped_alarm">Alarmes ignorées.</string>
 	<string name="description_color">Couleur hexadécimale</string>
@@ -405,12 +358,8 @@
 	<string name="description_should_show_card_button_labels_false">Les boutons afficheront seulement l\'icône.</string>
 	<string name="description_media">Musique ou sonnerie</string>
 	<string name="description_scan_nfc_tag_alarm">La lecture de l\'étiquette NFC sera nécessaire pour désactiver cette alarme lorsqu\'elle se déclenchera.</string>
-	<string name="description_scan_nfc_tag_timer">La lecture de l\'étiquette NFC sera nécessaire pour désactiver cette minuterie lorsqu\'elle sonnera.</string>
 	<string name="description_select_nfc_tag_alarm">Sélectionnez une étiquette NFC qui sera nécessaire pour désactiver cette alarme lorsqu\'elle se déclenchera. Si plusieurs étiquettes sont sélectionnées, elles pourront aussi servir à désactiver l\'alarme.</string>
-	<string name="description_select_nfc_tag_timer">Sélectionnez une étiquette NFC qui sera nécessaire pour arrêter cette minuterie lorsqu\'elle sonnera. Si plusieurs étiquettes sont sélectionnées, elles peuvent aussi servir à arrêter le minuteur.</string>
 	<string name="description_nfc_tag_dismiss_order">Ordre dans lequel les étiquettes NFC ci-dessus doivent être ignorées. Activer cette option signifie que toutes les étiquettes NFC sélectionnées devront être scannées pour être ignorées.</string>
-	<string name="description_start_timer_on_single_nfc_tag_scan">Lorsque l\'application est en cours d\'exécution et que l\'étiquette NFC est scannée (pas sur cet écran), le minuteur se déclenchera automatiquement.</string>
-	<string name="description_start_timer_on_multiple_nfc_tag_scan">Lorsque l\'application est en cours d\'exécution et que l\'une des étiquettes NFC sélectionnées est numérisée (pas sur cet écran), le minuteur se déclenchera automatiquement.</string>
 	<string name="description_add_or_replace_nfc_tag">L\'étiquette NFC doit-elle être ajoutée à la liste des étiquettes NFC pouvant désactiver cette alarme, ou doit-elle remplacer les étiquettes NFC déjà utilisées par cette alarme?</string>
 	<string name="description_save_nfc_tag">Vous pouvez réutiliser cette étiquette NFC, sans avoir à la scanner à nouveau, en lui donnant un nom.</string>
 	<string name="description_repeat_frequency">Répéter l\'alarme à une fréquence donnée (toutes les X minutes). Remarque: Choisir des minutes, des heures ou des jours effacera tous les jours de l\'alarme.</string>
@@ -421,21 +370,15 @@
 	<string name="description_flashlight_brightness_level">Niveau de luminosité de la lampe torche.</string>
 	<string name="description_flashlight_blink_on_off">Faire clignoter la lampe de poche à intervalles réguliers.</string>
 	<string name="description_text_to_speech_what_to_say_alarm">Que dire de la synthèse vocale lorsque l\'alarme est activée?</string>
-	<string name="description_text_to_speech_what_to_say_timer">Que dire de la synthèse vocale lorsque la minuterie est active ?</string>
 	<string name="description_text_to_speech_speak_frequency">À quelle fréquence répéter les éléments sélectionnés ci-dessus?</string>
 	<string name="description_text_to_speech_speech_rate">À quelle vitesse la synthèse vocale doit-elle parler ?</string>
 	<string name="description_volume_gradually_increase_volume_alarm">Augmenter le volume de l\'alarme à une fréquence définie.</string>
-	<string name="description_volume_gradually_increase_volume_timer">Augmentez le volume de la minuterie à une fréquence définie.</string>
 	<string name="description_volume_restrict_volume_alarm">Le volume ne peut pas être réduit lorsque l\'alarme se déclenche.</string>
-	<string name="description_volume_restrict_volume_timer">Le volume ne peut pas être réduit quand la minuterie sonne.</string>
 	<string name="description_dismiss_options_auto_dismiss_alarm">Désactivation automatique de l\'alarme après une durée définie.</string>
-	<string name="description_dismiss_options_auto_dismiss_timer">Désactiver la minuterie automatiquement après une durée définie.</string>
 	<string name="description_dismiss_options_dismiss_early">Désactivez l\'alarme le plus tôt possible, avant qu\'elle ne se déclenche.</string>
 	<string name="description_dismiss_options_dismiss_early_notification">Afficher une notification lorsque l\'alarme peut être désactivée prématurément.</string>
 	<string name="description_dismiss_options_delete_after_dismissed_alarm">L\'alarme sera retirée une fois qu\'elle aura été désactivée.</string>
-	<string name="description_dismiss_options_delete_after_dismissed_timer">Le minuteur sera supprimé une fois qu\'il aura été désactivé.</string>
 	<string name="description_dismiss_options_volume_dismiss_alarm">Désactivez l\'alarme en appuyant sur le bouton d\'augmentation ou de diminution du volume.</string>
-	<string name="description_dismiss_options_volume_dismiss_timer">Désactivez la minuterie en appuyant sur le bouton d\'augmentation ou de diminution du volume.</string>
 	<string name="description_snooze_options_auto_snooze">Répéter l\'alarme automatiquement après une durée définie.</string>
 	<string name="description_snooze_options_max_snooze">Nombre maximal de fois où l\'alarme peut être reportée.</string>
 	<string name="description_snooze_options_snooze_duration">Durée pendant laquelle le réveil peut être repoussé.</string>
@@ -450,7 +393,6 @@
 	<string name="description_setting_appearance">Personnalisez l\'apparence de l\'application</string>
 	<string name="description_setting_about">Renseignements sur l\'application</string>
 	<string name="description_setting_help">N\'hésitez pas à me faire part de tout problème ou suggestion.</string>
-	<string name="description_setting_statistics">Découvrez combien de temps vous avez dormi, et plus encore</string>
 	<string name="description_setting_manage_nfc_tags">Supprimer ou renommer les étiquettes NFC enregistrées</string>
 	<string name="description_setting_support">Votre appui serait grandement apprécié, mais sans aucune obligation! Cette application restera toujours gratuite.</string>
 	<string name="description_setting_import_export">Importez ou exportez toutes vos données enregistrées</string>
@@ -506,7 +448,6 @@
 	<string name="message_share_logs_with_developer">Veuillez m\'envoyer les journaux par courriel afin que je puisse déterminer la cause du problème.</string>
 	<string name="message_send_email">N\'hésitez pas à m\'envoyer un courriel pour tout problème, question ou suggestion.</string>
 	<string name="description_audio_sources_alarm">Le canal audio sur lequel diffuser l\'alarme.</string>
-	<string name="description_audio_sources_timer">Le canal audio sur lequel diffuser le minuteur.</string>
 	<string name="description_widget_alarm_example">L\'alarme affichée dans l\'aperçu n\'est qu\'un exemple.</string>
 	<string name="description_text_to_speech_voice">La voix à utiliser pour la synthèse vocale.</string>
 	<string name="description_only_show_app_alarms">Seules les alarmes provenant de cette application s\'afficheront dans le widget.</string>
@@ -514,7 +455,6 @@
 
 	<!-- Content descriptions -->
 	<string name="cd_alarm_list">La liste des alarmes s\'affichera ici.</string>
-	<string name="cd_timer_list">La liste des minuteries s\'affichera ici.</string>
 	<string name="cd_nfc_tag_list">La liste des étiquettes NFC s\'affichera ici.</string>
 	<string name="cd_fab_add_alarm">Ajouter une nouvelle alarme.</string>
 	<string name="cd_fab_launch_system_file_browser">Lancer l\'explorateur de fichiers système.</string>
@@ -531,7 +471,6 @@
 	<string name="cd_request_permission_schedule_exact_alarm">Demande de programmation d\'alarmes précises.</string>
 	<string name="cd_request_permission_system_alert_window">Demander la permission d\'afficher l\'application par-dessus les autres applications.</string>
 	<string name="cd_whats_new">Liste des nouveautés de cette version de l\'application.</string>
-	<string name="cd_scan_nfc">Numériser une étiquette NFC.</string>
 	<string name="cd_alarm_slider_arrow">Indication pour faire glisser votre doigt.</string>
 	<string name="cd_dismiss_alarm">Désactivez l\'alarme.</string>
 	<string name="cd_snooze_alarm">Repousser le réveil.</string>
@@ -657,9 +596,9 @@
 
 	<!-- Plural misc -->
 	<plurals name="import_cleared_media_due_to_not_found">
-		<item quantity="one">Prise en charge supprimée dans l\'alarme/minuterie %1$d en raison d\'un support introuvable</item>
-		<item quantity="many">Prise en charge supprimée dans %1$d alarmes/minuteries en raison d\'un support introuvable</item>
-		<item quantity="other">Prise en charge supprimée dans %1$d alarmes/minuteries en raison d\'un support introuvable</item>
+		<item quantity="one">Prise en charge supprimée dans l\'alarme %1$d en raison d\'un support introuvable</item>
+		<item quantity="many">Prise en charge supprimée dans %1$d alarmes en raison d\'un support introuvable</item>
+		<item quantity="other">Prise en charge supprimée dans %1$d alarmes en raison d\'un support introuvable</item>
 	</plurals>
 
 	<string name="float_duration_seconds">{count, plural, one{{count} seconde} other{{count} secondes}}</string>

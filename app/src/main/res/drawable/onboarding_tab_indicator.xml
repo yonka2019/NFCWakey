@@ -5,7 +5,7 @@
 	<item android:state_selected="true">
 		<inset android:inset="@dimen/nudge">
 			<shape android:shape="oval">
-				<solid android:color="@color/orange" />
+				<solid android:color="@color/accent" />
 				<size android:width="10dp" android:height="10dp" />
 			</shape>
 		</inset>
@@ -15,7 +15,7 @@
 	<item android:state_selected="false">
 		<inset android:inset="@dimen/nudge">
 			<shape android:shape="oval">
-				<solid android:color="@color/gray_dark2" />
+				<solid android:color="@color/gray_bar" />
 				<size android:width="10dp" android:height="10dp" />
 			</shape>
 		</inset>
