@@ -14,6 +14,8 @@
 	<color name="gray_dark2">#1a1a1a</color>
 	<color name="gray">#1e1e1e</color>
 	<color name="gray_light">#282828</color>
+	<color name="card">#0d0d0f</color>
+	<color name="card_open">#131316</color>
 	<color name="track_off">#383838</color>
 	<color name="gray_bar">#66666b</color>
 	<color name="accent">#4da3ff</color>
@@ -22,6 +24,7 @@
 	<color name="red_light">#ff8a7f</color>
 	<color name="yellow">#ffe3a6</color>
 	<color name="green">#5ed39a</color>
+	<color name="green_dull">#23804c</color>
 	<color name="white">#f2f2f2</color>
 	<color name="white_dull">#a8a8ad</color>
 	<color name="white_duller">#85858a</color>

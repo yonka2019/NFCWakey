@@ -8,7 +8,6 @@ import androidx.preference.PreferenceViewHolder
 import com.google.android.material.button.MaterialButton
 import com.sudox.nfcwakey.R
 import com.sudox.nfcwakey.shared.NacSharedPreferences
-import com.sudox.nfcwakey.view.showLabel
 
 /**
  * Preference for selecting whether card button's should have labels or not.
@@ -138,7 +137,7 @@ class NacCardButtonLabelsPreference @JvmOverloads constructor(
 	 */
 	private fun setupExampleCardButton()
 	{
-		exampleButton.showLabel(shouldShowCardButtonLabels, R.string.action_alarm_snooze, iconId = R.drawable.snooze)
+		exampleButton.text = if (shouldShowCardButtonLabels) context.getString(R.string.action_alarm_snooze) else ""
 	}
 
 }

@@ -536,7 +536,6 @@
 	<string name="cd_fab_add_alarm">Add a new alarm.</string>
 	<string name="cd_fab_launch_system_file_browser">Launch system file browser.</string>
 	<string name="cd_expand_alarm">Expand an alarm.</string>
-	<string name="cd_collapse_alarm" tools:ignore="MissingTranslation">Collapse an alarm.</string>
 	<string name="cd_volume_icon">Change the volume of an alarm.</string>
 	<string name="cd_volume_slider">Slide to change the volume of an alarm.</string>
 	<string name="cd_alarm_options">Change alarm-specific options.</string>

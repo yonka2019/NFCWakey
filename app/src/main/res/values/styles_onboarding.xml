@@ -75,9 +75,21 @@
 
 	<!-- Navigation (next/back) button -->
 	<style name="Widget.MyOnboarding.Navigation.Button" parent="@style/Widget.Material3.Button.TextButton">
+		<item name="android:layout_marginStart">@dimen/large</item>
+		<item name="android:layout_marginEnd">@dimen/large</item>
+		<item name="android:minHeight">56dp</item>
+		<item name="android:minWidth">96dp</item>
+		<item name="android:insetTop">@dimen/zero</item>
+		<item name="android:insetBottom">@dimen/zero</item>
 		<item name="android:textColor">@color/accent</item>
 		<item name="android:textSize">@dimen/tsz_normal</item>
-		<item name="android:text">@string/word_allow</item>
+	</style>
+
+	<!-- Next/finish button. Wide, and away from the edge, where the phone's back swipe starts -->
+	<style name="Widget.MyOnboarding.Navigation.Button.Next">
+		<item name="android:minWidth">144dp</item>
+		<item name="android:textColor">@color/ink</item>
+		<item name="backgroundTint">@color/accent</item>
 	</style>
 
 </resources>

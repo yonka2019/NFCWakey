@@ -2,13 +2,15 @@
 <selector
 	xmlns:android="http://schemas.android.com/apk/res/android">
 
+	<!-- Sinric Pro on -->
 	<item
 		android:state_checked="true"
-		android:color="@color/white"
+		android:color="@color/green"
 		/>
 
+	<!-- Sinric Pro off -->
 	<item
-		android:color="@color/gray_light"
+		android:color="@color/white_duller"
 		/>
 
 </selector>

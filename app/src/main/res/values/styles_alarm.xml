@@ -1,60 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+	<!-- Time on the card -->
+	<style name="My.Alarm.Time" parent="Widget.TextView.Primary">
+		<item name="android:fontFamily">sans-serif-light</item>
+		<item name="android:fontFeatureSettings">tnum</item>
+		<item name="android:letterSpacing">-0.02</item>
+	</style>
+
 	<!-- Days -->
 	<style name="My.Alarm.Days" parent="">
-		<item name="android:layout_marginTop">@dimen/tiny</item>
+		<item name="android:layout_marginTop">@dimen/nudge</item>
+		<item name="android:layout_marginBottom">@dimen/nudge</item>
+		<item name="android:layout_marginStart">@dimen/small</item>
+		<item name="android:layout_marginEnd">@dimen/small</item>
 	</style>
 
 	<!-- Toggle buttons -->
-	<style name="My.Alarm.ToggleButtons" parent="Widget.Material3.Button.UnelevatedButton">
+	<style name="My.Alarm.ToggleButtons" parent="Widget.Button.Icon">
 		<item name="android:checkable">true</item>
-		<item name="android:insetTop">@dimen/zero</item>
-		<item name="android:insetBottom">@dimen/zero</item>
-		<item name="android:paddingStart">@dimen/twoline</item>
-		<item name="android:paddingEnd">@dimen/twoline</item>
-		<item name="android:paddingTop">@dimen/zero</item>
-		<item name="android:paddingBottom">@dimen/zero</item>
-		<item name="android:minWidth">@dimen/zero</item>
-		<item name="android:fontFamily">sans-serif</item>
-		<item name="android:letterSpacing">0</item>
-		<item name="android:maxLines">1</item>
-		<item name="android:ellipsize">end</item>
-		<item name="android:textSize">@dimen/tsz_caption</item>
-		<item name="cornerRadius">@dimen/radius_tile</item>
+		<item name="android:scrollbars">none</item>
+		<item name="android:textColor">@color/white_dull</item>
+		<item name="android:textSize">@dimen/tsz_label</item>
+		<item name="backgroundTint">@android:color/transparent</item>
 		<item name="iconGravity">textTop</item>
 		<item name="iconPadding">@dimen/nudge</item>
-		<item name="iconSize">@dimen/isz_normal</item>
+		<item name="iconSize">@dimen/isz_large</item>
+		<item name="iconTint">@color/card_toggle_button</item>
 	</style>
 
 	<!-- Option buttons -->
-	<style name="My.Alarm.OptionButtons" parent="Widget.Material3.Button.UnelevatedButton">
-		<item name="android:insetTop">@dimen/zero</item>
-		<item name="android:insetBottom">@dimen/zero</item>
-		<item name="android:paddingStart">@dimen/tiny</item>
-		<item name="android:paddingEnd">@dimen/tiny</item>
-		<item name="android:minWidth">@dimen/zero</item>
-		<item name="android:letterSpacing">0</item>
-		<item name="android:maxLines">1</item>
-		<item name="android:ellipsize">end</item>
-		<item name="android:textColor">@color/white</item>
-		<item name="android:textSize">@dimen/tsz_small</item>
-		<item name="backgroundTint">@color/gray_light</item>
-		<item name="cornerRadius">@dimen/radius_pill</item>
-		<item name="iconGravity">textStart</item>
-		<item name="iconPadding">@dimen/zero</item>
+	<style name="My.Alarm.OptionButtons" parent="Widget.Button.Icon">
+		<item name="android:scrollbars">none</item>
+		<item name="android:textColor">@color/white_dull</item>
+		<item name="android:textSize">@dimen/tsz_label</item>
+		<item name="iconGravity">textTop</item>
+		<item name="iconPadding">@dimen/nudge</item>
 		<item name="iconSize">@dimen/isz_normal</item>
 		<item name="iconTint">@color/white</item>
-	</style>
-
-	<!-- Media and name rows -->
-	<style name="My.Alarm.RowButtons" parent="Widget.Button.Text.Row">
-		<item name="android:minHeight">@dimen/row_height</item>
-		<item name="android:textColor">@color/white</item>
-		<item name="android:textSize">@dimen/tsz_normal</item>
-		<item name="iconPadding">@dimen/normal</item>
-		<item name="iconSize">@dimen/isz_normal</item>
-		<item name="iconTint">@color/white_dull</item>
 	</style>
 
 	<!-- Ringing alarm: texts -->

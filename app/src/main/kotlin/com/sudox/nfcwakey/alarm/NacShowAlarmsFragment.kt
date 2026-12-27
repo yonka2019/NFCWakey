@@ -6,16 +6,11 @@ import android.content.IntentFilter
 import android.os.Bundle
 import android.os.Handler
 import android.provider.AlarmClock
-import android.text.style.RelativeSizeSpan
-import android.text.style.TypefaceSpan
 import android.view.LayoutInflater
 import android.view.MenuInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.annotation.OptIn
-import androidx.core.text.buildSpannedString
-import androidx.core.text.inSpans
 import androidx.core.view.MenuCompat
 import androidx.core.view.get
 import androidx.core.view.isNotEmpty
@@ -29,7 +24,6 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.OnScrollListener
-import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.BaseTransientBottomBar
@@ -92,8 +86,8 @@ import com.sudox.nfcwakey.view.quickToast
 import com.sudox.nfcwakey.view.showSnackbar
 import com.sudox.nfcwakey.widget.refreshAllWidgets
 import dagger.hilt.android.AndroidEntryPoint
-import java.util.Calendar
 import kotlinx.coroutines.launch
+import java.util.Calendar
 
 /**
  * Show all alarms.
@@ -140,16 +134,6 @@ class NacShowAlarmsFragment
 	 * Bottom navigation.
 	 */
 	private lateinit var bottomNavigation: BottomNavigationView
-
-	/**
-	 * Sky above the alarms.
-	 */
-	private lateinit var skyAppBar: AppBarLayout
-
-	/**
-	 * Time of the next alarm.
-	 */
-	private lateinit var nextTimeTextView: TextView
 
 	/**
 	 * Next alarm text view.
@@ -558,8 +542,6 @@ class NacShowAlarmsFragment
 		// Set member variables
 		val context = requireContext()
 		sharedPreferences = NacSharedPreferences(context)
-		skyAppBar = view.findViewById(R.id.sky_app_bar)
-		nextTimeTextView = view.findViewById(R.id.tv_next_time)
 		nextAlarmTextView = view.findViewById(R.id.tv_next_alarm)
 		floatingActionButton = requireActivity().findViewById(R.id.floating_action_button)
 		bottomNavigation = requireActivity().findViewById(R.id.bottom_navigation)
@@ -605,9 +587,6 @@ class NacShowAlarmsFragment
 			}
 
 		})
-
-		// Keep the room for a card that is still open
-		skyAppBar.setExpanded(alarmViewModel.expandedAlarmIds.isEmpty(), false)
 
 		// Setup
 		setupLiveDataObservers()
@@ -694,36 +673,6 @@ class NacShowAlarmsFragment
 	}
 
 	/**
-	 * Get the time of the next alarm, with a small AM or PM when needed.
-	 */
-	private fun getNextTimeText(nextAlarm: NacNextAlarm?): CharSequence
-	{
-		// There is no next alarm
-		if (nextAlarm == null)
-		{
-			return ""
-		}
-
-		// Get the time. This is the end of the snooze when the alarm is snoozed
-		val context = requireContext()
-		val hour = nextAlarm.calendar.get(Calendar.HOUR_OF_DAY)
-		val time = NacCalendar.getClockTime(context, hour, nextAlarm.calendar.get(Calendar.MINUTE))
-		val meridian = NacCalendar.getMeridian(context, hour)
-
-		return if (meridian.isEmpty())
-		{
-			time
-		}
-		else
-		{
-			buildSpannedString {
-				append(time)
-				inSpans(RelativeSizeSpan(0.22f), TypefaceSpan("sans-serif")) { append(" $meridian") }
-			}
-		}
-	}
-
-	/**
 	 * Restore the recyclerview saved state.
 	 */
 	private fun restoreRecyclerViewState()
@@ -754,9 +703,6 @@ class NacShowAlarmsFragment
 
 		// Set the message in the text view
 		nextAlarmTextView.text = message
-
-		// Set the time
-		nextTimeTextView.text = getNextTimeText(nextAlarm)
 
 		// Check if the next alarm message should be refreshed
 		if (shouldRefreshNextAlarmMessage(nextAlarm))
@@ -849,12 +795,6 @@ class NacShowAlarmsFragment
 				{
 					// TODO: This could be the cause of poor performance when there are a lot of alarms?
 					alarmCardAdapterLiveData.sort()
-
-					// Bring the sky back, unless the list is scrolled
-					if (!recyclerView.canScrollVertically(-1))
-					{
-						skyAppBar.setExpanded(true)
-					}
 				}
 
 				// Highlight the alarm card if it was recently updated and then remove it
@@ -869,9 +809,6 @@ class NacShowAlarmsFragment
 
 			// Expanded listener. Add the ID to the expanded list
 			card.onCardExpandedListener = OnCardExpandedListener { _, alarm ->
-
-				// Make room for the open card
-				skyAppBar.setExpanded(false)
 				alarmViewModel.expandedAlarmIds.add(alarm.id)
 			}
 
@@ -1370,9 +1307,6 @@ class NacShowAlarmsFragment
 				{
 					recentlyCopiedAlarmIds = null
 				}
-
-				// Make room for the alarm
-				skyAppBar.setExpanded(false)
 
 				// Find the first and last currently visible indices
 				val linearLayoutManager = recyclerView.layoutManager as LinearLayoutManager

@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-	<dimen name="sky_height">148dp</dimen>
-	<dimen name="sky_time_height">84dp</dimen>
-	<dimen name="sky_time_top">8dp</dimen>
-	<dimen name="sky_message_top">98dp</dimen>
-	<dimen name="tsz_next_alarm">76dp</dimen>
-
 	<dimen name="ringing_button">88dp</dimen>
 	<dimen name="ringing_horizon">12dp</dimen>
 	<dimen name="ringing_horizon_buttons">12dp</dimen>

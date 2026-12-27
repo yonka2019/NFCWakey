@@ -1,5 +1,11 @@
 # Changelog
 
+## [v13.0.3] : 2026-12-27
+
+- Changed: the Alarms page has the design of the old app again (cards, next alarm line, + in the center), in blue.
+- Changed: default color of the days is blue, of the name light gray.
+- Fixed: Next and Back on the first-start pages were hard to tap. Bigger, and away from the screen edge.
+
 ## [v13.0.1] : 2026-12-27
 
 - First signed build of NFC Wakey Alarm.

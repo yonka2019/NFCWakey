@@ -7,7 +7,7 @@
 	android:layout_marginTop="@dimen/tiny"
 	android:clickable="true"
 	android:focusable="true"
-	app:cardBackgroundColor="?attr/colorCard"
+	app:cardBackgroundColor="@color/black"
 	app:cardCornerRadius="@dimen/radius_card"
 	app:cardElevation="0dp"
 	app:strokeWidth="0dp">

@@ -2,6 +2,9 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<string-array name="whats_new_items" tools:ignore="InconsistentArrays">
+		<item>13.0.3</item>
+		<item>&lt;b>Alarms&lt;/b> page has the old design again, in blue.</item>
+		<item>Fixed &lt;b>Next&lt;/b> being hard to tap on the first start.</item>
 		<item>13.0.1</item>
 		<item>New name: &lt;b>NFC Wakey Alarm&lt;/b>. New icon and look, pure black.</item>
 		<item>Added &lt;b>streak&lt;/b> of alarms without a snooze.</item>

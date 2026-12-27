@@ -65,8 +65,8 @@
 		<item name="snackbarButtonStyle">@style/Widget.SnackbarButton</item>
 
 		<!-- Card -->
-		<item name="colorCard">@color/black</item>
-		<item name="colorCardExpanded">@color/gray_dark</item>
+		<item name="colorCard">@color/card</item>
+		<item name="colorCardExpanded">@color/card_open</item>
 
 		<!-- Activity background -->
 		<item name="android:windowBackground">@color/black</item>
@@ -359,8 +359,8 @@
 
 	<!-- NacDayButton -->
 	<style name="NacDayButton">
-		<item name="nacWidth">@dimen/day_size</item>
-		<item name="nacHeight">@dimen/day_size</item>
+		<item name="nacWidth">@dimen/isz_large</item>
+		<item name="nacHeight">@dimen/isz_large</item>
 	</style>
 
 	<!-- NacColorPicker -->

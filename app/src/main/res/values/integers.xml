@@ -9,8 +9,8 @@
 
 	<integer name="default_color">0xfff2f2f2</integer>
 	<integer name="default_theme_color">0xff4da3ff</integer>
-	<integer name="default_name_color">0xffa8a8ad</integer>
-	<integer name="default_days_color">0xffa8a8ad</integer>
+	<integer name="default_name_color">0xffc9ccd3</integer>
+	<integer name="default_days_color">0xff4da3ff</integer>
 	<integer name="default_time_color">0xfff2f2f2</integer>
 	<integer name="default_am_color">0xffa8a8ad</integer>
 	<integer name="default_pm_color">0xffa8a8ad</integer>
@@ -20,6 +20,9 @@
 	<integer name="default_start_week_on_index">0</integer>
 	<integer name="default_next_alarm_format_index">0</integer>
 
+	<integer name="duration_day_button_off">200</integer>
+	<integer name="duration_day_button_alpha_on">280</integer>
+	<integer name="duration_day_button_text_on">300</integer>
 	<integer name="duration_card_color">150</integer>
 	<integer name="duration_card_color_highlight">400</integer>
 

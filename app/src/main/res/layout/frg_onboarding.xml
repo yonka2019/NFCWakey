@@ -35,7 +35,7 @@
 
 	<!-- Next/finish button -->
 	<com.google.android.material.button.MaterialButton
-		style="@style/Widget.MyOnboarding.Navigation.Button"
+		style="@style/Widget.MyOnboarding.Navigation.Button.Next"
 		android:id="@+id/onboarding_next_button"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"

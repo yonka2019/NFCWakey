@@ -2,12 +2,13 @@ package com.sudox.nfcwakey.alarm.card
 
 import android.animation.Animator
 import android.animation.AnimatorInflater
+import android.animation.ObjectAnimator
 import android.content.Context
 import android.content.res.ColorStateList
-import android.util.TypedValue
 import android.view.View
 import android.view.View.MeasureSpec
 import android.view.View.OnCreateContextMenuListener
+import android.view.ViewGroup
 import android.view.ViewGroup.MarginLayoutParams
 import android.view.animation.AccelerateInterpolator
 import android.widget.ImageView
@@ -20,11 +21,9 @@ import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
-import androidx.core.view.updateLayoutParams
 import androidx.media3.common.util.UnstableApi
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.color.MaterialColors
-import com.google.android.material.math.MathUtils.lerp
 import com.sudox.nfcwakey.R
 import com.sudox.nfcwakey.alarm.db.NacAlarm
 import com.sudox.nfcwakey.alarm.options.sinric.NacSinric
@@ -38,9 +37,7 @@ import com.sudox.nfcwakey.view.performHapticFeedback
 import com.sudox.nfcwakey.view.quickToast
 import com.sudox.nfcwakey.view.setupProgressAndThumbColor
 import com.sudox.nfcwakey.view.setupRippleColor
-import com.sudox.nfcwakey.view.setupSwitchColor
-import com.sudox.nfcwakey.view.setupToggleColor
-import com.sudox.nfcwakey.view.showLabel
+import com.sudox.nfcwakey.view.setupCardSwitchColor
 import java.util.EnumSet
 
 /**
@@ -358,15 +355,9 @@ class NacAlarmCardHolder(root: View)
 	private val expandButton: MaterialButton = root.findViewById(R.id.nac_expand)
 
 	/**
-	 * The button to collapse the alarm card, at the bottom of the expanded alarm.
+	 * The other button to expand the alarm card (there are 2).
 	 */
-	private val collapseButton: MaterialButton = root.findViewById(R.id.nac_collapse)
-
-	/**
-	 * Text size of the time when the card is collapsed and expanded.
-	 */
-	private val collapsedTimeSize: Float = root.resources.getDimension(R.dimen.tsz_time)
-	private val expandedTimeSize: Float = root.resources.getDimension(R.dimen.tsz_time_open)
+	private val expandOtherButton: MaterialButton = root.findViewById(R.id.nac_expand_other)
 
 	/**
 	 * Card animator for collapsing and expanding.
@@ -382,6 +373,11 @@ class NacAlarmCardHolder(root: View)
 	 * Color animator for highlighting the card.
 	 */
 	private var highlightAnimator: Animator? = null
+
+	/**
+	 * Expand/collapse icon animator.
+	 */
+	private var expandCollapseAnimator: ObjectAnimator? = null
 
 	/**
 	 * Listener for when the alarm options button is clicked.
@@ -797,11 +793,13 @@ class NacAlarmCardHolder(root: View)
 	 */
 	private fun doCollapse()
 	{
-		// Show what only the collapsed card has
-		setTimeSize(collapsedTimeSize)
-		summaryView.visibility = View.VISIBLE
-		expandButton.visibility = View.VISIBLE
-		setSwitchMargin(0)
+		// Animate rotation of the expand/collapse button
+		expandCollapseAnimator?.cancel()
+		expandCollapseAnimator = ObjectAnimator.ofFloat(expandButton, "rotation", expandButton.rotation, 0f)
+			.apply {
+				duration = 250
+				start()
+			}
 
 		// Setup the expanded view
 		expandedView.visibility = View.GONE
@@ -830,23 +828,17 @@ class NacAlarmCardHolder(root: View)
 	}
 
 	/**
-	 * Set the space after the switch. It is next to the edge when the expand button is hidden.
-	 */
-	private fun setSwitchMargin(margin: Int)
-	{
-		switch.updateLayoutParams<MarginLayoutParams> { marginEnd = margin }
-	}
-
-	/**
 	 * Expand the alarm card without any animations.
 	 */
 	private fun doExpand()
 	{
-		// Hide what only the collapsed card has
-		setTimeSize(expandedTimeSize)
-		summaryView.visibility = View.GONE
-		expandButton.visibility = View.GONE
-		setSwitchMargin(context.resources.getDimensionPixelSize(R.dimen.tiny))
+		// Animate rotation of the expand/collapse button
+		expandCollapseAnimator?.cancel()
+		expandCollapseAnimator = ObjectAnimator.ofFloat(expandButton, "rotation", expandButton.rotation, 180f)
+			.apply {
+				duration = 300
+				start()
+			}
 
 		// Hide the extra summary view
 		extraBelowSummaryView.visibility = View.GONE
@@ -965,18 +957,19 @@ class NacAlarmCardHolder(root: View)
 	 */
 	override fun initColors()
 	{
+		setDividerColor()
 		timeView.setTextColor(sharedPreferences.timeColor)
-		switch.setupSwitchColor(sharedPreferences)
+		switch.setupCardSwitchColor(sharedPreferences)
 		deleteAlarmAfterDismissedIcon.imageTintList = ColorStateList.valueOf(sharedPreferences.deleteAfterDismissedColor)
 		skipNextAlarmIcon.imageTintList = ColorStateList.valueOf(sharedPreferences.skipNextAlarmColor)
 		summaryDaysView.setTextColor(sharedPreferences.daysColor)
 		summaryNameView.setTextColor(sharedPreferences.nameColor)
 		dismissButton.setupRippleColor(sharedPreferences)
 		dayOfWeek.dayButtons.forEach { it.button?.setupRippleColor(sharedPreferences) }
-		repeatButton.setupToggleColor(sharedPreferences)
-		vibrateButton.setupToggleColor(sharedPreferences)
-		nfcButton.setupToggleColor(sharedPreferences)
-		flashlightButton.setupToggleColor(sharedPreferences)
+		repeatButton.setupRippleColor(sharedPreferences)
+		vibrateButton.setupRippleColor(sharedPreferences)
+		nfcButton.setupRippleColor(sharedPreferences)
+		flashlightButton.setupRippleColor(sharedPreferences)
 		mediaButton.setupRippleColor(sharedPreferences)
 		volumeSeekBar.setupProgressAndThumbColor(sharedPreferences)
 		nameButton.setupRippleColor(sharedPreferences)
@@ -984,12 +977,7 @@ class NacAlarmCardHolder(root: View)
 		snoozeOptionsButton.setupRippleColor(sharedPreferences)
 		alarmOptionsButton.setupRippleColor(sharedPreferences)
 		expandButton.setupRippleColor(sharedPreferences)
-		collapseButton.setupRippleColor(sharedPreferences)
-		dismissEarlyButton.setupRippleColor(sharedPreferences)
 		sinricButton.setupRippleColor(sharedPreferences)
-		sinricButton.iconTint = ColorStateList(
-			arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-			intArrayOf(sharedPreferences.themeColor, ContextCompat.getColor(context, R.color.white_duller)))
 	}
 
 	/**
@@ -1104,10 +1092,20 @@ class NacAlarmCardHolder(root: View)
 		// or will alarm soon (so "Dismiss early" should be shown)
 		val extraVis = if (shouldShowExtraView()) View.VISIBLE else View.GONE
 
+		// The extra view should be hidden so show the expand button on its
+		// normal row (the summary row)
+		val expandVis = if (extraVis == View.GONE) View.VISIBLE else View.INVISIBLE
+
 		// Set the extra view visibility
 		if (extraBelowSummaryView.visibility != extraVis)
 		{
 			extraBelowSummaryView.visibility = extraVis
+		}
+
+		// Set the expand button visibility
+		if (expandButton.visibility != expandVis)
+		{
+			expandButton.visibility = expandVis
 		}
 
 		// Set the extra view visibility
@@ -1235,6 +1233,34 @@ class NacAlarmCardHolder(root: View)
 	}
 
 	/**
+	 * Set the divider color.
+	 */
+	private fun setDividerColor()
+	{
+		// Get the dividers
+		val headerDivider = root.findViewById<ViewGroup>(R.id.nac_divider_header)
+		val optionsDivider1 = root.findViewById<View>(R.id.nac_options_divider)
+		val optionsDivider2 = root.findViewById<View>(R.id.nac_options_divider2)
+
+		// Get the color
+		val themeColor = ColorStateList.valueOf(sharedPreferences.themeColor)
+
+		// Iterate over each header divider (the 3 dots)
+		for (i in 0 until headerDivider.childCount)
+		{
+			// Get one of the dots
+			val view = headerDivider.getChildAt(i)
+
+			// Set the color
+			view.backgroundTintList = themeColor
+		}
+
+		// Set the delete divider color
+		optionsDivider1.backgroundTintList = themeColor
+		optionsDivider2.backgroundTintList = themeColor
+	}
+
+	/**
 	 * Set the background color for when the card is expanded.
 	 */
 	private fun setExpandedBackgroundColor()
@@ -1264,7 +1290,7 @@ class NacAlarmCardHolder(root: View)
 	}
 
 	/**
-	 * Refresh the Sinric Pro button: theme color when on, gray when off. Hidden when the
+	 * Refresh the Sinric Pro button: green when on, gray when off. Hidden when the
 	 * Sinric Pro keys are not set.
 	 */
 	fun refreshSinricButton()
@@ -1441,10 +1467,7 @@ class NacAlarmCardHolder(root: View)
 	private fun setSummaryDaysView()
 	{
 		// Get the string from the alarm
-		val days = alarm!!.toDayString(context, sharedPreferences.startWeekOn)
-
-		// The name comes right after the days
-		val string = if (alarm!!.nameNormalized.isNotEmpty()) "$days," else days
+		val string = alarm!!.toDayString(context, sharedPreferences.startWeekOn)
 
 		// Check if the alarm string and the string in the view are different
 		if (summaryDaysView.text != string)
@@ -1467,7 +1490,6 @@ class NacAlarmCardHolder(root: View)
 		{
 			// Set the new value
 			summaryNameView.text = name
-			setSummaryDaysView()
 		}
 	}
 
@@ -1515,29 +1537,6 @@ class NacAlarmCardHolder(root: View)
 			// Set the new state of the switch
 			switch.isChecked = enabled
 		}
-
-		// Set the alpha of the time and summary
-		setEnabledAlpha()
-	}
-
-	/**
-	 * Dim the time and summary of a disabled alarm.
-	 */
-	private fun setEnabledAlpha()
-	{
-		val alpha = if (alarm!!.isEnabled) 1f else 0.6f
-
-		timeView.alpha = alpha
-		meridianView.alpha = alpha
-		summaryView.alpha = alpha
-	}
-
-	/**
-	 * Set the text size of the time.
-	 */
-	private fun setTimeSize(size: Float)
-	{
-		timeView.setTextSize(TypedValue.COMPLEX_UNIT_PX, size)
 	}
 
 	/**
@@ -1651,18 +1650,28 @@ class NacAlarmCardHolder(root: View)
 	 */
 	private fun setupButtonLabels()
 	{
-		val shouldShow = sharedPreferences.shouldShowCardButtonLabels
-
-		// Icon and label, or only the icon
-		repeatButton.showLabel(shouldShow, R.string.title_alarm_repeat)
-		vibrateButton.showLabel(shouldShow, R.string.title_alarm_vibrate)
-		nfcButton.showLabel(shouldShow, R.string.title_alarm_nfc)
-		flashlightButton.showLabel(shouldShow, R.string.action_alarm_option_flashlight)
-
-		// Label, or only the icon
-		dismissOptionsButton.showLabel(shouldShow, R.string.action_alarm_dismiss, iconId = R.drawable.dismiss)
-		snoozeOptionsButton.showLabel(shouldShow, R.string.action_alarm_snooze, iconId = R.drawable.snooze)
-		alarmOptionsButton.showLabel(shouldShow, R.string.title_settings, iconId = R.drawable.settings)
+		// Show labels
+		if (sharedPreferences.shouldShowCardButtonLabels)
+		{
+			repeatButton.text = context.resources.getString(R.string.title_alarm_repeat)
+			vibrateButton.text = context.resources.getString(R.string.title_alarm_vibrate)
+			nfcButton.text = context.resources.getString(R.string.title_alarm_nfc)
+			flashlightButton.text = context.resources.getString(R.string.action_alarm_option_flashlight)
+			dismissOptionsButton.text = context.resources.getString(R.string.action_alarm_dismiss)
+			snoozeOptionsButton.text = context.resources.getString(R.string.action_alarm_snooze)
+			alarmOptionsButton.text = context.resources.getString(R.string.title_settings)
+		}
+		// Only show icons. Do not show labels
+		else
+		{
+			repeatButton.text = ""
+			vibrateButton.text = ""
+			nfcButton.text = ""
+			flashlightButton.text = ""
+			dismissOptionsButton.text = ""
+			snoozeOptionsButton.text = ""
+			alarmOptionsButton.text = ""
+		}
 	}
 
 	/**
@@ -1673,12 +1682,6 @@ class NacAlarmCardHolder(root: View)
 	{
 		// Collapse listener
 		cardAnimator.onAnimateCollapseListener = NacHeightAnimator.OnAnimateCollapseListener { animator ->
-
-			// Shrink the time together with the card
-			if (expandedView.isVisible)
-			{
-				setTimeSize(lerp(expandedTimeSize, collapsedTimeSize, animator.animatedFraction))
-			}
 
 			// Check if this is the last update of the animation
 			if (animator.isLastUpdate)
@@ -1720,8 +1723,6 @@ class NacAlarmCardHolder(root: View)
 				callOnCardExpandedListener()
 			}
 
-			// Grow the time together with the card
-			setTimeSize(lerp(collapsedTimeSize, expandedTimeSize, animator.animatedFraction))
 		}
 	}
 
@@ -1730,9 +1731,17 @@ class NacAlarmCardHolder(root: View)
 	 */
 	private fun setupCardExpandCollapseClickListeners()
 	{
+		// id == R.id.nac_header
+		// id == R.id.nac_summary
+		// id == R.id.nac_dismiss_parent
+		// id == R.id.nac_expand
+		// id == R.id.nac_expand_other
+		// id == R.id.nac_divider_header
+
 		// List of all the views that need the same on click listener for the card
-		val allCardViews = listOf(headerView, summaryView, extraBelowSummaryView,
-			expandButton, collapseButton)
+		val headerDivider = root.findViewById<ViewGroup>(R.id.nac_divider_header)
+		val allCardViews = listOf(headerView, summaryView, headerDivider,
+			extraBelowSummaryView, expandButton, expandOtherButton)
 
 		// Iterate over all the main card views that will control expanding and
 		// collapsing the alarm
@@ -2138,7 +2147,6 @@ class NacAlarmCardHolder(root: View)
 				alarm!!.isEnabled = state
 
 				// Setup the views
-				setEnabledAlpha()
 				setSummaryDaysView()
 				setSummarySkipNextAlarmIcon()
 
@@ -2307,8 +2315,13 @@ class NacAlarmCardHolder(root: View)
 		// or will alarm soon (so "Dismiss early" should be shown),
 		val extraVis = if (shouldShowExtraView()) View.VISIBLE else View.GONE
 
-		// The view does NOT have the correct and expected visibility
+		// The extra view should be hidden so show the expand button on its
+		// normal row (the summary row)
+		val expandVis = if (extraVis == View.GONE) View.VISIBLE else View.INVISIBLE
+
+		// The views are NOT the correct and expected visibilities
 		return (extraBelowSummaryView.visibility != extraVis)
+			|| (expandButton.visibility != expandVis)
 	}
 
 	/**

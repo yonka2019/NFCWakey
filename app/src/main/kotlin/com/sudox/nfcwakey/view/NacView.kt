@@ -350,47 +350,18 @@ fun MaterialButton.setupThemeColor(sharedPreferences: NacSharedPreferences, them
 }
 
 /**
- * Setup the colors of a MaterialButton that can be on or off.
+ * Setup the color of the switch on an alarm card: thumb in the theme color, dark track.
  */
-fun MaterialButton.setupToggleColor(sharedPreferences: NacSharedPreferences)
+fun SwitchCompat.setupCardSwitchColor(sharedPreferences: NacSharedPreferences)
 {
 	// Get the colors of the two states
 	val themeColor = sharedPreferences.themeColor
-	val backgroundColors = intArrayOf(themeColor, ContextCompat.getColor(context, R.color.gray_light))
-	val contentColors = intArrayOf(calcContrastColor(themeColor), ContextCompat.getColor(context, R.color.white))
-
-	// Get the IDs of the two states
+	val themeDark = ColorUtils.blendARGB(themeColor, Color.BLACK, 0.6f)
 	val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf(-android.R.attr.state_checked))
-	val contentStateList = ColorStateList(states, contentColors)
 
 	// Set the colors
-	this.backgroundTintList = ColorStateList(states, backgroundColors)
-	this.iconTint = contentStateList
-	this.setTextColor(contentStateList)
-	this.setupRippleColor(sharedPreferences)
-}
-
-/**
- * Show the label of a MaterialButton, or only its icon.
- *
- * @param iconId Icon to show instead of the label. By default, the icon that is
- *               already in the button is always shown, above the label.
- */
-fun MaterialButton.showLabel(shouldShow: Boolean, textId: Int, iconId: Int = 0)
-{
-	this.text = if (shouldShow) resources.getString(textId) else ""
-
-	// The icon is replaced by the label
-	if (iconId != 0)
-	{
-		if (shouldShow) this.icon = null else this.setIconResource(iconId)
-	}
-	// The icon is above the label, or alone in the center
-	else
-	{
-		this.iconGravity = if (shouldShow) MaterialButton.ICON_GRAVITY_TEXT_TOP else MaterialButton.ICON_GRAVITY_TEXT_START
-		this.iconPadding = if (shouldShow) resources.getDimensionPixelSize(R.dimen.nudge) else 0
-	}
+	this.thumbTintList = ColorStateList(states, intArrayOf(themeColor, Color.GRAY))
+	this.trackTintList = ColorStateList(states, intArrayOf(themeDark, Color.DKGRAY))
 }
 
 /**
