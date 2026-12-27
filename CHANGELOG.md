@@ -1,5 +1,9 @@
 # Changelog
 
+## [v13.0.8] : 2026-12-28
+
+- Changed: app icon: sun docked to the left edge, waves to the right.
+
 ## [v13.0.7] : 2026-12-28
 
 - Changed: default color of the alarm name, AM and PM is green `#54AD90`, not gray. Colors you picked stay.
