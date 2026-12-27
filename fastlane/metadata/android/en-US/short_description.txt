@@ -1,1 +1,1 @@
-Customizable and feature-rich alarm clock app.
+Alarm clock with NFC dismiss, sleep cycles and a wake-up streak. No ads.

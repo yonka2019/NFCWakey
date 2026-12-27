@@ -24,6 +24,17 @@
 			app:allowDividerAbove="true"
 			/>
 
+		<Preference
+			android:title="@string/title_privacy_policy"
+			android:summary="@string/description_privacy_policy"
+			app:iconSpaceReserved="false"
+			app:allowDividerAbove="true">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://github.com/yonka2019/NFCWakey/blob/main/PRIVACY.md"
+				/>
+		</Preference>
+
 	</com.sudox.nfcwakey.settings.preference.NacPreferenceCategory>
 
 	<!-- Permissions -->

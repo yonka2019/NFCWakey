@@ -55,15 +55,6 @@
 		android:summary="@string/description_setting_help"
 		/>
 
-	<!-- Support -->
-	<Preference
-		android:layout="@layout/nac_preference_main"
-		android:icon="@drawable/favorite"
-		android:key="@string/key_settings_support"
-		android:title="@string/title_setting_support"
-		android:summary="@string/description_setting_support"
-		/>
-
 	<!-- Import/export -->
 	<Preference
 		android:layout="@layout/nac_preference_main"

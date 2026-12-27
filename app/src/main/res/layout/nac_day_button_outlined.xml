@@ -20,7 +20,7 @@
 			android:insetBottom="0dp"
 			android:maxLines="1"
 			android:maxLength="1"
-			android:textColor="@color/gray_light"
+			android:textColor="@color/off"
 			android:textSize="@dimen/tsz_normal"
 			android:text=""
 			android:enabled="false"

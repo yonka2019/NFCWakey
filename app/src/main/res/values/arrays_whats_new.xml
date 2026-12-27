@@ -2,6 +2,10 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<string-array name="whats_new_items" tools:ignore="InconsistentArrays">
+		<item>13.0.6</item>
+		<item>Days and buttons that are off are easier to read.</item>
+		<item>Smoother alarm cards and &lt;b>Sleep&lt;/b> pages.</item>
+		<item>Added &lt;b>Privacy policy&lt;/b> in &lt;b>Settings > About&lt;/b>.</item>
 		<item>13.0.4</item>
 		<item>&lt;b>Sleep&lt;/b> tab: sleep cycles are shown as a ring. Buttons are navy.</item>
 		<item>New &lt;b>clock font&lt;/b>.</item>

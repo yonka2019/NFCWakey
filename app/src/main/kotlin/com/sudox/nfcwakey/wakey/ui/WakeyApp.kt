@@ -2,6 +2,9 @@ package com.sudox.nfcwakey.wakey.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
+import androidx.compose.animation.core.VisibilityThreshold
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -19,6 +22,7 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.IntOffset
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -44,6 +48,17 @@ sealed interface Screen {
     data class Results(val mode: Mode, val wakeTime: LocalTime?) : Screen
     data object Settings : Screen
 }
+
+/** How deep a page is. Tells forward from Back. */
+private val Screen.depth: Int
+    get() = when (this) {
+        Screen.Home -> 0
+        is Screen.Picker, Screen.Settings -> 1
+        is Screen.Results -> 2
+    }
+
+/** No overshoot, about 0.35 s. */
+private val PageSpring = spring(stiffness = 320f, visibilityThreshold = IntOffset.VisibilityThreshold)
 
 /** Survives configuration changes. Every case stores only Bundle-safe primitives. */
 private val ScreenSaver: Saver<Screen, Any> = listSaver(
@@ -114,7 +129,13 @@ fun WakeyApp(store: SettingsStore, onSetAlarm: (ZonedDateTime, String) -> Unit) 
                     if (reduced) {
                         fadeIn(tween(0)) togetherWith fadeOut(tween(0))
                     } else {
-                        fadeIn(tween(220)) togetherWith fadeOut(tween(160))
+                        // The next page comes from the end side, Back returns the same way.
+                        val forward = targetState.depth > initialState.depth
+                        val towards = if (forward) SlideDirection.Start else SlideDirection.End
+                        (slideIntoContainer(towards, PageSpring) { if (forward) it else it / 3 } +
+                            fadeIn(tween(220))) togetherWith
+                            (slideOutOfContainer(towards, PageSpring) { if (forward) it / 3 else it } +
+                                fadeOut(tween(160)))
                     }
                 },
                 label = "screen",

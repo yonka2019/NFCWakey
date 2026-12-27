@@ -1,11 +1,8 @@
 package com.sudox.nfcwakey.settings
 
-import android.animation.AnimatorInflater
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.preference.Preference
 import com.sudox.nfcwakey.R
@@ -13,11 +10,8 @@ import com.sudox.nfcwakey.log.NacLog
 import com.sudox.nfcwakey.settings.importexport.NacExportService
 import com.sudox.nfcwakey.settings.importexport.NacImportExportDialog
 import com.sudox.nfcwakey.settings.importexport.NacImportService
-import com.sudox.nfcwakey.support.NacSupportSetting
 import com.sudox.nfcwakey.system.NacCalendar
-import com.sudox.nfcwakey.view.quickToast
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.launch
 
 /**
  * Main setting fragment.
@@ -44,23 +38,6 @@ class NacMainSettingFragment
 	}
 
 	/**
-	 * Setup the Support preference icon.
-	 */
-	private fun animateSupportIcon()
-	{
-		// Get the preference
-		val preference = findPreference<Preference>(getString(R.string.key_settings_support))
-
-		// Inflate the animator
-		val context = requireContext()
-		val animator = AnimatorInflater.loadAnimator(context, R.animator.support_development)
-
-		// Animate the drawable
-		animator.setTarget(preference!!.icon!!)
-		animator.start()
-	}
-
-	/**
 	 * Called when the preferences are created.
 	 */
 	override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?)
@@ -75,7 +52,6 @@ class NacMainSettingFragment
 
 		// Setup the icons
 		setupIcons()
-		setupSupportIcon()
 	}
 
 	/**
@@ -91,7 +67,6 @@ class NacMainSettingFragment
 		val manageNfcTagsKey = getString(R.string.key_settings_manage_nfc_tags)
 		val aboutKey = getString(R.string.key_settings_about)
 		val helpKey = getString(R.string.key_settings_help)
-		val supportKey = getString(R.string.key_settings_support)
 		val importExportKey = getString(R.string.key_settings_import_export)
 
 		var destinationId: Int
@@ -159,18 +134,7 @@ class NacMainSettingFragment
 			}
 
 			// Other
-			else ->
-			{
-				// Support
-				if (preferenceKey == supportKey)
-				{
-					// Show the support flow
-					showSupportFlow()
-				}
-
-				// Default return
-				return super.onPreferenceTreeClick(preference)
-			}
+			else -> return super.onPreferenceTreeClick(preference)
 		}
 
 		// Show the fragment that was selected above
@@ -205,62 +169,4 @@ class NacMainSettingFragment
 		NacLog.i("Determining whether to show manage NFC tags preference. visible=${preference?.isVisible}")
 	}
 
-	/**
-	 * Setup the Support preference icon.
-	 */
-	private fun setupSupportIcon()
-	{
-		// Do nothing. The user has not shown their support
-		if (!sharedPreferences!!.wasAppSupported)
-		{
-			return
-		}
-
-		// Prepare the preference
-		val context = requireContext()
-		val preference = findPreference<Preference>(getString(R.string.key_settings_support))
-		val color = ContextCompat.getColor(context, R.color.red)
-
-		// Change the color of the icon to show that the user has shown their support
-		preference!!.icon!!.setTint(color)
-	}
-
-	/**
-	 * Show the support flow.
-	 */
-	private fun showSupportFlow()
-	{
-		NacLog.i("Showing support flow")
-
-		// Get the support setting
-		val fragmentActivity = requireActivity()
-		val support = NacSupportSetting(fragmentActivity)
-
-		// Setup the listener
-		support.onSupportEventListener = NacSupportSetting.OnSupportEventListener {
-
-			// Make sure the following things are run on the UI thread
-			lifecycleScope.launch {
-
-				// Check if app has not been supported yet
-				if (!sharedPreferences!!.wasAppSupported)
-				{
-
-					 // Show a toast saying thank you
-					quickToast(fragmentActivity, R.string.message_support_thank_you)
-
-					// Save that the app was supported in shared preferences
-					sharedPreferences!!.wasAppSupported = true
-
-					// Re-draw the support icon
-					animateSupportIcon()
-				}
-
-			}
-
-		}
-
-		// Start the support flow
-		support.start()
-	}
 }

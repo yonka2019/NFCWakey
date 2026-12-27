@@ -1,5 +1,19 @@
 # Changelog
 
+## [v13.0.6] : 2026-12-27
+
+- App: same as 13.0.5.
+- Changed: Google Play listing: new texts, screenshots, icon and banner.
+
+## [v13.0.5] : 2026-12-27
+
+- Changed: days and buttons that are off are a clear gray, not almost black.
+- Changed: an alarm card tapped while it opens or closes turns around from where it is.
+- Changed: Sleep pages slide in from the side, and back the same way. No movement if the phone's animations are off.
+- Changed: rounder time boxes, more space in the NFC ring, rounded glow on the tabs.
+- Added: Privacy policy in Settings › About.
+- Removed: Support development in Settings, with the Google Play billing permission.
+
 ## [v13.0.4] : 2026-12-27
 
 - Changed: the buttons of the Sleep tab are navy, not gray.

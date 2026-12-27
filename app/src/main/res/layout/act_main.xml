@@ -70,6 +70,8 @@
 		app:backgroundTint="@color/black"
 		app:elevation="@dimen/zero"
 		app:itemActiveIndicatorStyle="@null"
+		app:itemBackground="@drawable/tab_ripple"
+		app:itemRippleColor="@null"
 		app:itemIconSize="@dimen/isz_normal"
 		app:itemIconTint="@color/bottom_navigation_view_color"
 		app:itemTextAppearanceActive="@style/TextAppearance.Tab"

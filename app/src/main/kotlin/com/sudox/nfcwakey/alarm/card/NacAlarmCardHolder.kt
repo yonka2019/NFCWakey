@@ -10,7 +10,7 @@ import android.view.View.MeasureSpec
 import android.view.View.OnCreateContextMenuListener
 import android.view.ViewGroup
 import android.view.ViewGroup.MarginLayoutParams
-import android.view.animation.AccelerateInterpolator
+import android.view.animation.DecelerateInterpolator
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.SeekBar
@@ -533,7 +533,7 @@ class NacAlarmCardHolder(root: View)
 	init
 	{
 		// Set the interpolator for the animator
-		cardAnimator.interpolator = AccelerateInterpolator()
+		cardAnimator.interpolator = DecelerateInterpolator(2f)
 
 		// Initialize the colors and listeners
 		initColors()
@@ -719,8 +719,9 @@ class NacAlarmCardHolder(root: View)
 		cancelHighlight()
 
 		// Setup the animator
+		val fromHeight = stopCardAnimator() ?: heightExpanded
 		cardAnimator.animationType = NacHeightAnimator.AnimationType.COLLAPSE
-		cardAnimator.setHeights(heightExpanded, heightCollapsed)
+		cardAnimator.setHeights(fromHeight, heightCollapsed)
 		cardAnimator.duration = COLLAPSE_DURATION.toLong()
 
 		// Start the animator
@@ -771,8 +772,20 @@ class NacAlarmCardHolder(root: View)
 	 */
 	private fun doCardClick()
 	{
+		// Still moving. Turn around from the current height
+		if (cardAnimator.isRunning)
+		{
+			if (cardAnimator.animationType == NacHeightAnimator.AnimationType.COLLAPSE)
+			{
+				expand()
+			}
+			else
+			{
+				collapse()
+			}
+		}
 		// Collapsed
-		if (isCollapsed)
+		else if (isCollapsed)
 		{
 			expand()
 		}
@@ -876,13 +889,31 @@ class NacAlarmCardHolder(root: View)
 		cancelHighlight()
 
 		// Setup the animator
+		val fromHeight = stopCardAnimator() ?: heightCollapsed
 		cardAnimator.animationType = NacHeightAnimator.AnimationType.EXPAND
-		cardAnimator.setHeights(heightCollapsed, heightExpanded)
+		cardAnimator.setHeights(fromHeight, heightExpanded)
 		cardAnimator.duration = EXPAND_DURATION.toLong()
 		cardAnimator.onAnimationEndedListener = onEnd
 
 		// Start the animator
 		cardAnimator.start()
+	}
+
+	/**
+	 * Stop the card animator if it is running.
+	 *
+	 * @return The height the card stopped at, or null if it was not moving.
+	 */
+	private fun stopCardAnimator(): Int?
+	{
+		if (!cardAnimator.isRunning)
+		{
+			return null
+		}
+
+		cardAnimator.cancel()
+
+		return cardView.layoutParams.height
 	}
 
 	/**
@@ -1330,7 +1361,7 @@ class NacAlarmCardHolder(root: View)
 		{
 			// Get the message and alpha of the alarm
 			message = context.resources.getString(R.string.description_media)
-			alpha = 0.3f
+			alpha = OFF_ALPHA
 		}
 
 		// Check if the media button text and the alarm message are different
@@ -1399,7 +1430,7 @@ class NacAlarmCardHolder(root: View)
 		}
 
 		// Get the alpha that the view should be
-		val alpha = if (alarm!!.nameNormalized.isNotEmpty()) 1.0f else 0.3f
+		val alpha = if (alarm!!.nameNormalized.isNotEmpty()) 1.0f else OFF_ALPHA
 
 		// Check if the text in the view and alarm are different
 		if (nameButton.text != message)
@@ -2378,6 +2409,11 @@ class NacAlarmCardHolder(root: View)
 		 * Expand duration.
 		 */
 		private const val EXPAND_DURATION = 250
+
+		/**
+		 * Alpha of the media and name when they are not set.
+		 */
+		private const val OFF_ALPHA = 0.6f
 
 	}
 

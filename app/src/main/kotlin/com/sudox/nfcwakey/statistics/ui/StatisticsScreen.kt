@@ -516,7 +516,10 @@ private fun NfcRing(state: NacStatisticsUiState, accent: Color, part: Float) {
             ring(NightSurfaceHigh, 1f)
             if (share * part > 0f) ring(accent, share * part)
         }
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             BigNumber(count(state.dismissedWithNfc, part), 32.dp)
             Text(stringResource(R.string.label_with_nfc), color = NightTextMuted, fontSize = 13.sp, lineHeight = 16.sp)
         }

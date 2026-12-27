@@ -39,8 +39,8 @@ android {
 		// 26: Wakey (Sleep tab) uses java.time
 		minSdk = 26
 		targetSdk = 36
-		versionCode = 674
-		versionName = "13.0.4"
+		versionCode = 676
+		versionName = "13.0.6"
 	}
 
 	// Configuration for signing the app on release builds. The keystore.properties file must exist
@@ -216,8 +216,7 @@ dependencies {
 	// Google Play Build Variant
 	// ------------------------------------------------------------------------
 
-	// Google Play billing and in-app review
-	googleplayImplementation("com.android.billingclient:billing:9.1.0")
+	// Google Play in-app review
 	googleplayImplementation("com.google.android.play:review:2.0.2")
 	googleplayImplementation("com.google.android.play:review-ktx:2.0.2")
 
