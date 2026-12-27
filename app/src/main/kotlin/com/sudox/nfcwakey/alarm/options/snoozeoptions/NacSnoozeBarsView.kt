@@ -35,7 +35,7 @@ class NacSnoozeBarsView @JvmOverloads constructor(
 		color = ContextCompat.getColor(context, R.color.white)
 		textAlign = Paint.Align.CENTER
 		textSize = resources.getDimension(R.dimen.tsz_normal)
-		typeface = ResourcesCompat.getFont(context, R.font.jost)
+		typeface = ResourcesCompat.getFont(context, R.font.plex_sans)
 		fontVariationSettings = "'wght' 300"
 	}
 

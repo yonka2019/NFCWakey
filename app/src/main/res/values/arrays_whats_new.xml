@@ -2,6 +2,10 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<string-array name="whats_new_items" tools:ignore="InconsistentArrays">
+		<item>13.0.4</item>
+		<item>&lt;b>Sleep&lt;/b> tab: sleep cycles are shown as a ring. Buttons are navy.</item>
+		<item>New &lt;b>clock font&lt;/b>.</item>
+		<item>App icon without the black strip at the bottom.</item>
 		<item>13.0.3</item>
 		<item>&lt;b>Alarms&lt;/b> page has the old design again, in blue.</item>
 		<item>Fixed &lt;b>Next&lt;/b> being hard to tap on the first start.</item>

@@ -11,11 +11,14 @@ val NightBase = Color(0xFF000000)
 val NightSky = Color(0xFF0B1022)
 val NightSurface = Color(0xFF141414)
 val NightSurfaceHigh = Color(0xFF282828)
+
+// Buttons of the Sleep tab. Navy, to fit its night sky
+val NightButton = Color(0xFF1D2238)
+
 val NightOutline = Color(0xFF383838)
 val NightText = Color(0xFFF2F2F2)
 val NightTextMuted = Color(0xFFA8A8AD)
 val NightGray = Color(0xFF8A8A90)
-val SleepBar = Color(0xFF66666B)
 val MoonLight = Color(0xFFD6D6DB)
 
 // The one accent of the app, used for wake moments and the best option.

@@ -26,6 +26,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.sudox.nfcwakey.wakey.core.SettingsStore
 import com.sudox.nfcwakey.wakey.core.WakeySettings
 import com.sudox.nfcwakey.wakey.ui.theme.LocalReducedMotion
+import com.sudox.nfcwakey.wakey.ui.theme.SleepColors
 import com.sudox.nfcwakey.wakey.ui.theme.WakeyTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -77,7 +78,7 @@ fun WakeyApp(store: SettingsStore, onSetAlarm: (ZonedDateTime, String) -> Unit) 
     val scope = rememberCoroutineScope()
     val is24h = DateFormat.is24HourFormat(LocalContext.current)
 
-    WakeyTheme {
+    WakeyTheme(SleepColors) {
         var screen: Screen by rememberSaveable(stateSaver = ScreenSaver) {
             mutableStateOf(Screen.Home)
         }

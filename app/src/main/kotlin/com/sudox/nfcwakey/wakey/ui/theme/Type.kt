@@ -13,11 +13,11 @@ import com.sudox.nfcwakey.R
 // "tnum" keeps digits the same width so times do not jitter as they tick.
 private const val TABULAR = "tnum"
 
-/** Jost, light. Only for clock digits and big numbers. */
+/** IBM Plex Sans, light. Only for clock digits and big numbers. */
 @OptIn(ExperimentalTextApi::class)
 val Digits = FontFamily(
     Font(
-        R.font.jost,
+        R.font.plex_sans,
         weight = FontWeight.Light,
         variationSettings = FontVariation.Settings(FontVariation.weight(300)),
     ),

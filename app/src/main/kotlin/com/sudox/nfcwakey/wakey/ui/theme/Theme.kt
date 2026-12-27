@@ -5,6 +5,7 @@ import android.database.ContentObserver
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
@@ -85,13 +86,22 @@ private val WakeyColors = darkColorScheme(
     inverseOnSurface = NightBase,
 )
 
+/** Sleep tab: navy buttons, instead of the gray of the Statistics tab. */
+val SleepColors = WakeyColors.copy(
+    primaryContainer = NightButton,
+    surfaceVariant = NightButton,
+    surfaceContainerHighest = NightButton,
+    tertiaryContainer = NightButton,
+    secondaryContainer = NightButton,
+)
+
 /**
  * Wakey has exactly one theme. There is no light scheme and no theme setting:
  * the app exists to be opened in a dark room. The system bars are forced to
  * light icons because the ground is always dark.
  */
 @Composable
-fun WakeyTheme(content: @Composable () -> Unit) {
+fun WakeyTheme(colors: ColorScheme = WakeyColors, content: @Composable () -> Unit) {
     val reducedMotion = rememberReducedMotion()
 
     val view = LocalView.current
@@ -108,7 +118,7 @@ fun WakeyTheme(content: @Composable () -> Unit) {
 
     CompositionLocalProvider(LocalReducedMotion provides reducedMotion) {
         MaterialTheme(
-            colorScheme = WakeyColors,
+            colorScheme = colors,
             typography = WakeyTypography,
             content = content,
         )

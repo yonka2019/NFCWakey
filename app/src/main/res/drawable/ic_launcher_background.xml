@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Night sky above the dark ground -->
+<!-- Night sky -->
 <vector
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:aapt="http://schemas.android.com/aapt"
@@ -8,23 +8,18 @@
 	android:viewportWidth="108"
 	android:viewportHeight="108">
 
-	<path android:pathData="M0 0H108V74H0Z">
+	<path android:pathData="M0 0H108V108H0Z">
 		<aapt:attr name="android:fillColor">
 			<gradient
 				android:type="linear"
 				android:startX="54"
 				android:startY="0"
 				android:endX="54"
-				android:endY="74"
+				android:endY="90"
 				android:startColor="#1A2350"
 				android:endColor="#4A3566"
 				/>
 		</aapt:attr>
 	</path>
-
-	<path
-		android:pathData="M0 74H108V108H0Z"
-		android:fillColor="#0A0F24"
-		/>
 
 </vector>

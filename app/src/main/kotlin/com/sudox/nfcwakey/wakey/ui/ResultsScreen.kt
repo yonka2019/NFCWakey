@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -36,25 +37,33 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import android.text.format.DateFormat
 import com.sudox.nfcwakey.wakey.core.Quality
 import com.sudox.nfcwakey.wakey.core.SleepMath
 import com.sudox.nfcwakey.wakey.core.SleepOption
 import com.sudox.nfcwakey.wakey.core.WakeySettings
+import com.sudox.nfcwakey.wakey.ui.theme.Digits
+import com.sudox.nfcwakey.wakey.ui.theme.NightButton
+import com.sudox.nfcwakey.wakey.ui.theme.NightGray
 import com.sudox.nfcwakey.wakey.ui.theme.NightSky
-import com.sudox.nfcwakey.wakey.ui.theme.SleepBar
 import kotlinx.coroutines.launch
 import java.time.LocalTime
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
+import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.roundToInt
 
 @Composable
 fun ResultsScreen(
@@ -101,7 +110,9 @@ fun ResultsScreen(
         }
     }
 
-    val maxSleep = options.maxOfOrNull { it.sleepDuration.toMinutes() } ?: 1L
+    // All rings have the same number of parts. More than 6 only for a long favorite sleep time.
+    val ringParts = options.maxOfOrNull { ceil(cyclesOf(it, settings.cycleMinutes)).toInt() }
+        ?.coerceAtLeast(SleepMath.CYCLE_COUNTS.first()) ?: 1
 
     val title = when (mode) {
         Mode.WAKE_AT -> "Go to bed at"
@@ -195,11 +206,8 @@ fun ResultsScreen(
                 items(options, key = { it.cycles }) { option ->
                     OptionRow(
                         option = option,
-                        maxSleep = maxSleep,
-                        cycleMinutes = settings.cycleMinutes,
-                        // Every bedtime leads to the same wake-up time, and the
-                        // other way around, so the bars line up on that side.
-                        alignment = if (mode == Mode.WAKE_AT) Alignment.End else Alignment.Start,
+                        cycles = cyclesOf(option, settings.cycleMinutes),
+                        ringParts = ringParts,
                         timeText = option.at.format(fmt),
                         onClick = {
                             val label = when (mode) {
@@ -229,95 +237,113 @@ fun ResultsScreen(
     }
 }
 
-/** One option: the time, how long you sleep, and a bar for each sleep cycle. */
+/** One option: a ring of sleep cycles, the time, and how long you sleep. */
 @Composable
 private fun OptionRow(
     option: SleepOption,
-    maxSleep: Long,
-    cycleMinutes: Int,
-    alignment: Alignment.Horizontal,
+    cycles: Float,
+    ringParts: Int,
     timeText: String,
     onClick: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
-    val durationText = durationText(option)
     val tierText = when {
         option.isPast -> "Passed"
         option.quality == Quality.IDEAL -> "Ideal"
         option.quality == Quality.OK -> "OK"
         else -> "Short"
     }
-    val accent = if (option.isBest) scheme.primary else scheme.onSurfaceVariant
 
-    Column(
+    Row(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 4.dp, vertical = 10.dp)
+            .padding(horizontal = 4.dp, vertical = 8.dp)
             .alpha(if (option.isPast) 0.6f else 1f),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        CycleRing(
+            cycles = cycles,
+            parts = ringParts,
+            color = if (option.isBest) scheme.primary else NightGray,
+        )
+        Spacer(Modifier.size(14.dp))
+        Column(Modifier.weight(1f)) {
             Text(
                 timeText,
                 style = MaterialTheme.typography.displayMedium,
                 color = scheme.onBackground,
-                modifier = Modifier.alignByBaseline(),
             )
-            Spacer(Modifier.size(12.dp))
             Text(
-                if (option.cycles == 0) durationText else "$durationText, ${option.cycles} cycles",
+                durationText(option),
                 style = MaterialTheme.typography.bodyMedium,
                 color = scheme.onSurfaceVariant,
-                modifier = Modifier
-                    .weight(1f)
-                    .alignByBaseline(),
             )
-            Row(Modifier.alignByBaseline(), verticalAlignment = Alignment.CenterVertically) {
-                if (option.isFavorite) {
-                    Icon(
-                        Icons.Filled.Star,
-                        contentDescription = "Your sleep time",
-                        tint = scheme.primary,
-                        modifier = Modifier
-                            .padding(end = 6.dp)
-                            .size(18.dp),
-                    )
-                }
-                Text(
-                    if (option.isBest) "$tierText, best" else tierText,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = accent,
-                )
-            }
         }
-        Spacer(Modifier.height(10.dp))
-        SleepBars(
-            minutes = option.sleepDuration.toMinutes(),
-            cycleMinutes = cycleMinutes,
-            color = if (option.isBest) scheme.primary else SleepBar,
-            modifier = Modifier
-                .align(alignment)
-                .fillMaxWidth(option.sleepDuration.toMinutes() / maxSleep.toFloat())
-                .height(14.dp),
+        Spacer(Modifier.size(8.dp))
+        if (option.isFavorite) {
+            Icon(
+                Icons.Filled.Star,
+                contentDescription = "Your sleep time",
+                tint = scheme.primary,
+                modifier = Modifier
+                    .padding(end = 6.dp)
+                    .size(18.dp),
+            )
+        }
+        Text(
+            if (option.isBest) "$tierText, best" else tierText,
+            style = MaterialTheme.typography.labelLarge,
+            color = if (option.isBest) scheme.primary else scheme.onSurfaceVariant,
         )
     }
 }
 
-/** A pill for each sleep cycle. The last one is shorter when a cycle is cut off. */
+/** A ring with a part for each sleep cycle, and the number of cycles in it. */
 @Composable
-private fun SleepBars(minutes: Long, cycleMinutes: Int, color: Color, modifier: Modifier) {
-    Canvas(modifier) {
-        val gap = 3.dp.toPx()
-        val cycle = size.width * cycleMinutes / minutes.coerceAtLeast(1)
-        var x = 0f
-        while (x < size.width - 1f) {
-            val w = (minOf(cycle, size.width - x) - gap).coerceAtLeast(1f)
-            drawRoundRect(color, Offset(x, 0f), Size(w, size.height), CornerRadius(size.height / 2))
-            x += cycle
+private fun CycleRing(cycles: Float, parts: Int, color: Color) {
+    val whole = cycles.roundToInt()
+    val number = if (abs(cycles - whole) < 0.05f) "$whole" else "%.1f".format(cycles)
+
+    Box(
+        Modifier
+            .size(64.dp)
+            .clearAndSetSemantics { contentDescription = "$number cycles" },
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(Modifier.fillMaxSize()) {
+            val stroke = 7.dp.toPx()
+            val part = 360f / parts
+            val gap = part * 0.2f
+            for (i in 0 until parts) {
+                val start = -90f + i * part + gap / 2
+                fun arc(color: Color, filled: Float) = drawArc(
+                    color = color,
+                    startAngle = start,
+                    sweepAngle = (part - gap) * filled,
+                    useCenter = false,
+                    topLeft = Offset(stroke / 2, stroke / 2),
+                    size = Size(size.width - stroke, size.height - stroke),
+                    style = Stroke(stroke),
+                )
+                arc(NightButton, 1f)
+                arc(color, (cycles - i).coerceIn(0f, 1f))
+            }
         }
+        Text(
+            number,
+            // Has to fit in the ring, so it does not grow with the font size of the phone
+            fontSize = with(LocalDensity.current) { (if (number.length < 3) 20.dp else 17.dp).toSp() },
+            fontFamily = Digits,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
     }
 }
+
+/** Sleep cycles of an option. Not a whole number for the user's own sleep time. */
+private fun cyclesOf(option: SleepOption, cycleMinutes: Int): Float =
+    option.sleepDuration.toMinutes() / cycleMinutes.toFloat()
 
 /** Duration.toMinutesPart() is API 31; minSdk is 26, so split by hand. */
 private fun durationText(option: SleepOption): String {

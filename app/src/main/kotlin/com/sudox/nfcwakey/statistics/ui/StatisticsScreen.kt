@@ -251,7 +251,7 @@ private fun BigNumber(text: String, size: Dp) {
     val fontSize = with(LocalDensity.current) { size.toSp() }
     Text(
         text,
-        // Jost has a lot of room above and below its digits. Take only the height of a digit.
+        // The font has a lot of room above and below its digits. Take only the height of a digit.
         Modifier.layout { measurable, constraints ->
             val number = measurable.measure(constraints)
             val height = (size.toPx() * 0.72f).roundToInt()

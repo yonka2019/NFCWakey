@@ -7,12 +7,13 @@
 	android:viewportWidth="108"
 	android:viewportHeight="108">
 
-	<!-- Fits inside a round icon -->
+	<!-- Fits inside a round icon, moved up to its middle -->
 	<group
 		android:pivotX="54"
 		android:pivotY="74"
 		android:scaleX="0.86"
-		android:scaleY="0.86">
+		android:scaleY="0.86"
+		android:translateY="-3">
 
 		<path
 			android:pathData="M37 74A17 17 0 0 1 71 74Z"

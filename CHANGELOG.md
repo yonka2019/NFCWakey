@@ -1,5 +1,12 @@
 # Changelog
 
+## [v13.0.4] : 2026-12-27
+
+- Changed: the buttons of the Sleep tab are navy, not gray.
+- Changed: clock font is IBM Plex Sans (Sleep tab, Statistics, ringing alarm).
+- Changed: sleep cycles are shown as a ring with the number in it, not bars.
+- Changed: app icon without the black strip at the bottom.
+
 ## [v13.0.3] : 2026-12-27
 
 - Changed: the Alarms page has the design of the old app again (cards, next alarm line, + in the center), in blue.
