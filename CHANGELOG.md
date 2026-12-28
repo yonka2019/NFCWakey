@@ -1,5 +1,9 @@
 # Changelog
 
+## [v13.0.11] : 2026-12-28
+
+- App: same as 13.0.10. New build number only.
+
 ## [v13.0.10] : 2026-12-28
 
 - Changed: app icon: the W of Wakey as one thin wave.
