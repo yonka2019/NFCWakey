@@ -1,5 +1,13 @@
 # Changelog
 
+## [v13.0.10] : 2026-12-28
+
+- Changed: app icon: the W of Wakey as one thin wave.
+
+## [v13.0.9] : 2026-12-28
+
+- Changed: app icon: four thin NFC waves, no sun.
+
 ## [v13.0.8] : 2026-12-28
 
 - Changed: app icon: sun docked to the left edge, waves to the right.

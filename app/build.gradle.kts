@@ -39,8 +39,8 @@ android {
 		// 26: Wakey (Sleep tab) uses java.time
 		minSdk = 26
 		targetSdk = 36
-		versionCode = 678
-		versionName = "13.0.8"
+		versionCode = 680
+		versionName = "13.0.10"
 	}
 
 	// Configuration for signing the app on release builds. The keystore.properties file must exist

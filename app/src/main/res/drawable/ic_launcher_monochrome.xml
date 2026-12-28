@@ -7,17 +7,12 @@
 	android:viewportWidth="108"
 	android:viewportHeight="108">
 
-	<!-- Docked to the left edge. The visible part of an icon starts at x = 18 -->
 	<path
-		android:pathData="M18 34A20 20 0 0 1 18 74A20 20 0 0 1 18 34Z"
-		android:fillColor="#FFFFFF"
-		/>
-
-	<path
-		android:pathData="M43.6 34A32.5 32.5 0 0 1 43.6 74M53.5 26.3A45 45 0 0 1 53.5 81.7"
+		android:pathData="M28.97 42.65C33.07 50.38 34.44 65.85 40.35 65.85C46.72 65.85 48.54 42.19 54.00 42.19C59.46 42.19 61.28 65.85 67.65 65.85C73.56 65.85 74.93 50.38 79.03 42.65"
 		android:strokeColor="#FFFFFF"
-		android:strokeWidth="5.6"
+		android:strokeWidth="3.82"
 		android:strokeLineCap="round"
+		android:strokeLineJoin="round"
 		/>
 
 </vector>

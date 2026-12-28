@@ -2,6 +2,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<string-array name="whats_new_items" tools:ignore="InconsistentArrays">
+		<item>13.0.10</item>
+		<item>New app icon: a W drawn as one wave.</item>
 		<item>13.0.8</item>
 		<item>App icon: sun on the left edge, waves to the right.</item>
 		<item>13.0.7</item>
