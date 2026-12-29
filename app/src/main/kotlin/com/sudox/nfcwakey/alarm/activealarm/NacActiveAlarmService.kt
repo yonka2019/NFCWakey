@@ -4,7 +4,6 @@ import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.database.sqlite.SQLiteException
 import android.os.Binder
 import android.os.Build
 import android.os.Handler
@@ -31,7 +30,6 @@ import com.sudox.nfcwakey.qr.needsQr
 import com.sudox.nfcwakey.shared.NacSharedPreferences
 import com.sudox.nfcwakey.statistics.NacAlarmStatisticRepository
 import com.sudox.nfcwakey.statistics.calcTimeToDismiss
-import com.sudox.nfcwakey.statistics.calcWakeStreak
 import com.sudox.nfcwakey.statistics.formatWakeTime
 import com.sudox.nfcwakey.system.NacLifecycleService
 import com.sudox.nfcwakey.system.addAlarm
@@ -166,26 +164,13 @@ class NacActiveAlarmService
 	}
 
 	/**
-	 * Build the message to show after a dismiss, with the time it took to get up and the
-	 * streak.
+	 * Build the message to show after a dismiss, with the time it took to get up.
 	 */
-	private suspend fun buildDismissMessage(message: String, timeToDismiss: Long?): String
+	private fun buildDismissMessage(message: String, timeToDismiss: Long?): String
 	{
-		// The streak is only nice to have, so it must never get in the way of a dismiss
-		val streak = try
-		{
-			calcWakeStreak(statisticRepository.getWakeEvents()).current
-		}
-		catch (e: SQLiteException)
-		{
-			NacLog.e("Unable to get the streak", throwable = e)
-			0
-		}
-
 		return listOfNotNull(
 			message,
-			timeToDismiss?.let { getString(R.string.message_up_in, resources.formatWakeTime(it)) },
-			streak.takeIf { it > 0 }?.let { "\uD83D\uDD25 " + getString(R.string.message_streak, it) }
+			timeToDismiss?.let { getString(R.string.message_up_in, resources.formatWakeTime(it)) }
 		).joinToString(" · ")
 	}
 

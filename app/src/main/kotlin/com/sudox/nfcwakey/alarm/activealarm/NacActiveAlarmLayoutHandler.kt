@@ -51,12 +51,14 @@ import kotlin.math.abs
  * @param alarm Alarm.
  * @param onAlarmActionListener Listener for an alarm action.
  * @param isCameraBroken Whether the camera does not work, so the QR code cannot be scanned.
+ * @param screen Which screen to show.
  */
 class NacActiveAlarmLayoutHandler(
 	activity: AppCompatActivity,
 	private val alarm: NacAlarm?,
 	private val onAlarmActionListener: OnAlarmActionListener,
-	isCameraBroken: Boolean
+	isCameraBroken: Boolean,
+	private val screen: NacAlarmScreen = NacAlarmScreen.from(NacSharedPreferences(activity).alarmScreen)
 )
 {
 
@@ -74,11 +76,6 @@ class NacActiveAlarmLayoutHandler(
 	 * Shared preferences.
 	 */
 	private val sharedPreferences = NacSharedPreferences(activity)
-
-	/**
-	 * Which screen to show.
-	 */
-	private val screen = NacAlarmScreen.from(sharedPreferences.alarmScreen)
 
 	/**
 	 * Whether the alarm should use NFC or not.

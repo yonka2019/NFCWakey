@@ -1,5 +1,10 @@
 # Changelog
 
+## [v13.2.0] : 2026-12-29
+
+- Added: **Preview** in Settings › Appearance › **Look**: see an alarm screen in full size, without sound.
+- Changed: the message after a dismiss does not show the streak.
+
 ## [v13.1.1] : 2026-12-29
 
 - App: same as 13.1.0. New build number only.

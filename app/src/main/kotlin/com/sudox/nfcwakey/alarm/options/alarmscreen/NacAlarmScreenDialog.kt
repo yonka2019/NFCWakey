@@ -3,7 +3,9 @@ package com.sudox.nfcwakey.alarm.options.alarmscreen
 import android.widget.RadioButton
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.children
+import com.google.android.material.button.MaterialButton
 import com.sudox.nfcwakey.R
+import com.sudox.nfcwakey.alarm.activealarm.NacAlarmPreviewActivity
 import com.sudox.nfcwakey.alarm.activealarm.NacAlarmSceneView
 import com.sudox.nfcwakey.alarm.activealarm.NacAlarmScreen
 import com.sudox.nfcwakey.alarm.db.NacAlarm
@@ -15,6 +17,11 @@ import com.sudox.nfcwakey.alarm.options.NacRadioButtonPromptDialog
 class NacAlarmScreenDialog
 	: NacRadioButtonPromptDialog()
 {
+
+	/**
+	 * Layout resource ID.
+	 */
+	override val layoutId: Int = R.layout.dlg_alarm_screen
 
 	/**
 	 * Title string resource ID.
@@ -67,6 +74,19 @@ class NacAlarmScreenDialog
 			button.setCompoundDrawablesRelativeWithIntrinsicBounds(
 				null, null, scene.toBitmap(w, h).toDrawable(resources), null)
 		}
+	}
+
+	/**
+	 * Setup the button to see the selected screen in full size.
+	 */
+	override fun setupExtraButtons(alarm: NacAlarm)
+	{
+		val previewButton: MaterialButton = dialog!!.findViewById(R.id.preview_button)
+
+		setupSecondaryButton(previewButton, listener = {
+			val selected = radioGroup.children.indexOfFirst { it.id == radioGroup.checkedRadioButtonId }
+			NacAlarmPreviewActivity.start(requireContext(), selected)
+		})
 	}
 
 	companion object

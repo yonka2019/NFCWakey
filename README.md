@@ -5,7 +5,7 @@ Based on [NFC Alarm Clock](https://github.com/gabeg805/NFC-Alarm-Clock) by Gabri
 Customizable and feature-rich alarm clock app that allows you to:
 
 * Customize the colors of your alarms
-* 6 alarm screens, and what is shown on them (Settings › Appearance)
+* 6 alarm screens with a preview, and what is shown on them (Settings › Appearance)
 * Swipe to copy/delete an alarm
 * Play your own music to wake up
 * Use an NFC tag/card to dismiss an alarm
@@ -51,7 +51,7 @@ New package (`com.sudox.nfcwakey`) = separate app. Your alarms do not move by th
 
 * Streak: alarms in a row dismissed without a snooze. A snooze or a missed alarm → 0.
 * Time to get up: from the alarm time until you dismiss it, snoozes included.
-* Shown in the **Statistics** tab, on the alarm screen and after you dismiss.
+* Shown in the **Statistics** tab. The streak is also on the alarm screen, the time after you dismiss.
 
 # Shrinking snooze
 

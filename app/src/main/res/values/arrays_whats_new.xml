@@ -2,6 +2,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<string-array name="whats_new_items" tools:ignore="InconsistentArrays">
+		<item>13.2.0</item>
+		<item>&lt;b>Preview&lt;/b> an alarm screen before you pick it, in Settings, Appearance, &lt;b>Look&lt;/b>.</item>
 		<item>13.1.1</item>
 		<item>Dismiss an alarm by scanning a &lt;b>QR code&lt;/b> or product barcode. Tap &lt;b>QR&lt;/b> on an alarm.</item>
 		<item>&lt;b>QR&lt;/b> on the default alarm in &lt;b>Settings > General&lt;/b>.</item>

@@ -144,6 +144,13 @@
 			android:taskAffinity=""
 			/>
 
+		<!-- Preview of an alarm screen -->
+		<activity
+			android:name=".alarm.activealarm.NacAlarmPreviewActivity"
+			android:theme="@style/AppTheme.NoActionBar"
+			android:exported="false"
+			/>
+
 		<!-- QR code of the app, scanned with the camera app of the phone -->
 		<activity
 			android:name=".qr.NacQrLinkActivity"
