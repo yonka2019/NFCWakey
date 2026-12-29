@@ -1,9 +1,13 @@
 package com.sudox.nfcwakey.settings
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.text.InputType
 import android.view.View
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.OptIn
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.media3.common.util.UnstableApi
@@ -13,6 +17,7 @@ import androidx.preference.EditTextPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceManager
 import com.sudox.nfcwakey.R
+import com.sudox.nfcwakey.alarm.db.NacAlarm
 import com.sudox.nfcwakey.alarm.options.NacAlarmOptionsDialog
 import com.sudox.nfcwakey.alarm.options.dismissoptions.NacDismissOptionsDialog
 import com.sudox.nfcwakey.alarm.options.name.NacNameDialog
@@ -31,6 +36,7 @@ import com.sudox.nfcwakey.system.getMediaType
 import com.sudox.nfcwakey.system.getRecursivelyPlayMedia
 import com.sudox.nfcwakey.system.getShuffleMedia
 import com.sudox.nfcwakey.system.media.buildLocalMediaPath
+import com.sudox.nfcwakey.view.quickToast
 import com.sudox.nfcwakey.view.toast
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -54,6 +60,12 @@ class NacGeneralSettingFragment
 	 * NFC tag view model.
 	 */
 	private val nfcTagViewModel: NacNfcTagViewModel by viewModels()
+
+	/**
+	 * Ask for the camera, to scan QR codes. When denied, the scanner asks again.
+	 */
+	private val requestCamera =
+		registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
 	/**
 	 * Called when the preference is created.
@@ -200,6 +212,29 @@ class NacGeneralSettingFragment
 	}
 
 	/**
+	 * Save the QR codes of the default alarm.
+	 */
+	private fun saveDefaultQr(pref: NacCardPreference, alarm: NacAlarm)
+	{
+		NacLog.i("Saving default alarm QR options. shouldUseQr=${alarm.shouldUseQr}")
+
+		sharedPreferences!!.shouldUseQr = alarm.shouldUseQr
+		sharedPreferences!!.qrCodeKeys = alarm.qrCodeKeys
+
+		// Refresh the button of the default alarm card
+		pref.card.alarm?.shouldUseQr = alarm.shouldUseQr
+		pref.card.alarm?.qrCodeKeys = alarm.qrCodeKeys
+		pref.card.refreshQrButton()
+
+		// Ask for the camera now, not when an alarm already rings
+		if (alarm.shouldUseQr && (ContextCompat.checkSelfPermission(requireContext(),
+				Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED))
+		{
+			requestCamera.launch(Manifest.permission.CAMERA)
+		}
+	}
+
+	/**
 	 * Setup the default alarm card.
 	 *
 	 * Note: Only actions that open up a dialog are here, otherwise, the simple stuff is
@@ -277,6 +312,7 @@ class NacGeneralSettingFragment
 					sharedPreferences!!.shouldShowDismissEarlyNotification = a.shouldShowDismissEarlyNotification
 					sharedPreferences!!.dismissEarlyTime = a.dismissEarlyTime
 					sharedPreferences!!.shouldDeleteAfterDismissed = a.shouldDeleteAfterDismissed
+					sharedPreferences!!.shouldVolumeDismiss = a.shouldVolumeDismiss
 
 				})
 				.show(childFragmentManager, NacDismissOptionsDialog.TAG)
@@ -307,6 +343,18 @@ class NacGeneralSettingFragment
 				})
 				.show(childFragmentManager, NacSnoozeOptionsDialog.TAG)
 
+		}
+
+		// QR on or off
+		pref.onCardUseQrChangedListener = NacCardPreference.OnCardUseQrChangedListener { alarm ->
+			saveDefaultQr(pref, alarm)
+			quickToast(requireContext(), if (alarm.shouldUseQr) R.string.message_qr_required else R.string.message_qr_optional)
+		}
+
+		// QR codes
+		pref.onCardQrCodesClickedListener = NacCardPreference.OnCardQrCodesClickedListener { alarm ->
+			NacAlarmOptionsDialog.quickNavigate(navController, R.id.nacQrDialog2, alarm)
+				?.observe(this) { a -> saveDefaultQr(pref, a) }
 		}
 
 		// TODO: Repeat, vibrate, NFC, and flashlight long click listener
@@ -368,6 +416,9 @@ class NacGeneralSettingFragment
 							sharedPreferences!!.nfcTagDismissOrder = a.nfcTagDismissOrder
 						}
 
+						// QR
+						R.id.nacQrDialog -> saveDefaultQr(pref, a)
+
 						// Flashlight
 						R.id.nacFlashlightOptionsDialog -> {
 							NacLog.i("Saving default alarm flashlight options")
@@ -390,7 +441,13 @@ class NacGeneralSettingFragment
 							sharedPreferences!!.shouldSayCurrentTime = a.shouldSayCurrentTime
 							sharedPreferences!!.shouldSayAlarmName = a.shouldSayName
 							sharedPreferences!!.ttsFrequency = a.ttsFrequency
+							sharedPreferences!!.ttsSpeechRate = a.ttsSpeechRate
 							sharedPreferences!!.ttsVoice = a.ttsVoice
+
+							// The note about no sound depends on it
+							pref.card.alarm?.shouldSayCurrentTime = a.shouldSayCurrentTime
+							pref.card.alarm?.shouldSayName = a.shouldSayName
+							pref.card.setMediaButton()
 						}
 
 						// Upcoming reminder

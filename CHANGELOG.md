@@ -1,5 +1,40 @@
 # Changelog
 
+## [v13.1.1] : 2026-12-29
+
+- App: same as 13.1.0. New build number only.
+
+## [v13.1.0] : 2026-12-28
+
+- Added: dismiss an alarm by scanning a **QR code** or product barcode. **QR** button on the alarm card, **Scan QR** on the alarm screen.
+- Added: create a QR code in the app, print or share it. The phone's own camera app stops the alarm too.
+- Added: Settings › **Manage QR codes**.
+- Added: **QR** on the default alarm in Settings › General. New alarms start with it.
+- Fixed: import cut a default alarm name at the first comma.
+- Fixed: alarm with the default sound was silent after a reboot, until the first unlock. No sound file → the phone's own alarm sound.
+- Fixed: moving the volume slider on a card swiped the card, and could delete the alarm.
+- Fixed: volume buttons did not dismiss or snooze.
+- Fixed: Undo right after a copy could leave an alarm that rings but is not in the list.
+- Fixed: Sinric Pro log was deleted at each app start.
+- Fixed: import skipped the default speech rate and widget text sizes.
+- Fixed: import of a damaged file crashed, or said "Import completed".
+- Added: Sleep settings are in the export.
+- Fixed: default alarm lost **Volume dismiss** and the speech rate.
+- Fixed: flashlight and vibration previews stayed on after Back.
+- Fixed: QR link said "Wrong code" when two alarms rang.
+- Fixed: QR codes and NFC tags could be saved without a name.
+- Changed: **Dismiss** in the notification opens the alarm screen, where you hold or slide.
+- Changed: **Cancel** in the time picker of a new alarm removes it.
+- Changed: the card says when an alarm has no sound.
+- Fixed: crash when opening the NFC options of an alarm that already has a tag (since 13.0.0).
+- Camera broken → the normal dismiss button shows up, also when NFC is on.
+- Added: 6 alarm screens: Sunrise (default), Rings, Moon night, Wave, Mountains, Aurora. Settings › Appearance › **Look**.
+- Changed: hold **Dismiss** for 1 second, or slide it on Moon night and Wave. Snooze is one tap.
+- Removed: the two old alarm screens. Everyone gets Sunrise.
+- Changed: the font of the whole app is **Rubik**.
+- New permission: `CAMERA`, only to read codes.
+- Database: version 55. Existing alarms start with QR off.
+
 ## [v13.0.11] : 2026-12-28
 
 - App: same as 13.0.10. New build number only.

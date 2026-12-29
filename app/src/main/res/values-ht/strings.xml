@@ -306,7 +306,6 @@
 	<string name="title_style">Style</string>
 	<string name="title_tweaks">Tweaks</string>
 	<string name="title_misc">Divès</string>
-	<string name="title_new_screen">Nouvo ekran</string>
 	<string name="title_show_alarm_name">Montre non alam</string>
 	<string name="title_show_current_date_and_time">Montre dat ak lè aktyèl la</string>
 	<string name="title_show_music_info">Montre enfòmasyon mizik</string>
@@ -343,9 +342,7 @@
 	<string name="description_onboarding_how_to_copy_and_delete">Glise yon alam adwat pou kopye epi agoch ​​pou efase.</string>
 	<string name="description_onboarding_how_to_get_more_options">Peze pandan yon bon bout tan sou prèske nenpòt bouton nan yon alam elaji pou jwenn plis opsyon. Ou ka menm eseye li sou yon kat alam pou jwenn opsyon tankou "Sote pwochen alam lan" ak plis ankò.</string>
 	<string name="description_onboarding_how_to_change_appearance">Ale nan Anviwònman > Aparans pou jwenn tout opsyon pèsonalizasyon yo, epi fè aplikasyon an sanble jan ou vle l la.</string>
-	<string name="description_slide_to_snooze">Glise pou snooze</string>
 	<string name="description_slide_to_dismiss">Glise pou ranvwaye</string>
-	<string name="description_alarm_activity">Eskane tag NFC pou ranvwaye alam la.</string>
 	<string name="description_no_notification">Pa montre notifikasyon.</string>
 	<string name="description_upcoming_reminder">Rapèl pou alam k ap vini yo ki pral aktif.</string>
 	<string name="description_active_alarm">Alam ki aktif kounye a.</string>
@@ -398,8 +395,6 @@
 	<string name="description_setting_import_export">Enpòte oswa ekspòte tout done ou sove yo</string>
 	<string name="description_toggle_alarms_with_airplane_mode_on">Dezaktive tout alam yo akòz chanjman mòd avyon.</string>
 	<string name="description_toggle_alarms_with_airplane_mode_off">Aktive tout alam yo akòz chanjman mòd avyon.</string>
-	<string name="description_use_new_screen_true">Sèvi ak nouvo ekran alam la, kote ou glise pou snooze oswa ranvwaye alam la.</string>
-	<string name="description_use_new_screen_false">Pa sèvi ak nouvo ekran alam la. Sèvi ak ekran orijinal la ak bouton senp pou snooze oswa ranvwaye alam la.</string>
 	<string name="description_alarm_screen_show_alarm_name_true">Montre non alam la nan ekran alam la.</string>
 	<string name="description_alarm_screen_show_alarm_name_false">Pa montre non alam.</string>
 	<string name="description_alarm_screen_show_current_date_and_time_true">Montre dat ak lè aktyèl la nan ekran alam la.</string>
@@ -471,10 +466,7 @@
 	<string name="cd_request_permission_schedule_exact_alarm">Mande pou pwograme alam egzak.</string>
 	<string name="cd_request_permission_system_alert_window">Mande pèmisyon pou montre aplikasyon an sou lòt aplikasyon yo.</string>
 	<string name="cd_whats_new">Lis atik ki nouvo nan vèsyon sa a nan aplikasyon an.</string>
-	<string name="cd_alarm_slider_arrow">Direksyon pou glise dwèt ou.</string>
 	<string name="cd_dismiss_alarm">Rejte alam la.</string>
-	<string name="cd_snooze_alarm">Ranpli alam la.</string>
-	<string name="cd_current_alarm_media_playing">Medya alam aktyèl la k ap jwe.</string>
 	<string name="cd_skip_next_alarm">Sote pwochen alam.</string>
 	<string name="cd_delete_alarm_after_dismissed">Efase alam apre li fin ranvwaye.</string>
 	<string name="cd_clock_widget_alarm_icon">Pwochen alam</string>

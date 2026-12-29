@@ -7,6 +7,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.preference.Preference
 import com.sudox.nfcwakey.R
 import com.sudox.nfcwakey.log.NacLog
+import com.sudox.nfcwakey.qr.hasCamera
 import com.sudox.nfcwakey.settings.importexport.NacExportService
 import com.sudox.nfcwakey.settings.importexport.NacImportExportDialog
 import com.sudox.nfcwakey.settings.importexport.NacImportService
@@ -50,6 +51,10 @@ class NacMainSettingFragment
 		// Setup the manage NFC tags preference
 		setupManageNfcTags()
 
+		// QR codes need a camera
+		findPreference<Preference>(getString(R.string.key_settings_manage_qr_codes))
+			?.isVisible = hasCamera(requireContext())
+
 		// Setup the icons
 		setupIcons()
 	}
@@ -65,6 +70,7 @@ class NacMainSettingFragment
 		val generalKey = getString(R.string.key_settings_general)
 		val appearanceKey = getString(R.string.key_settings_appearance)
 		val manageNfcTagsKey = getString(R.string.key_settings_manage_nfc_tags)
+		val manageQrCodesKey = getString(R.string.key_settings_manage_qr_codes)
 		val aboutKey = getString(R.string.key_settings_about)
 		val helpKey = getString(R.string.key_settings_help)
 		val importExportKey = getString(R.string.key_settings_import_export)
@@ -82,6 +88,9 @@ class NacMainSettingFragment
 
 			// Manage NFC tags
 			manageNfcTagsKey -> destinationId = R.id.action_nacMainSettingFragment_to_nacNfcTagSettingFragment
+
+			// Manage QR codes
+			manageQrCodesKey -> destinationId = R.id.action_nacMainSettingFragment_to_nacQrCodeSettingFragment
 
 			// About
 			aboutKey -> destinationId = R.id.action_nacMainSettingFragment_to_nacAboutSettingFragment

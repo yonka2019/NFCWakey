@@ -12,6 +12,7 @@ import androidx.navigation.fragment.findNavController
 import com.google.android.material.button.MaterialButton
 import com.sudox.nfcwakey.R
 import com.sudox.nfcwakey.alarm.db.NacAlarm
+import com.sudox.nfcwakey.qr.hasCamera
 import com.sudox.nfcwakey.system.navigate
 import com.sudox.nfcwakey.system.toBundle
 import com.sudox.nfcwakey.view.dialog.NacBottomSheetDialogFragment
@@ -34,6 +35,7 @@ open class NacAlarmOptionsDialog
 		{
 			R.id.option_flashlight -> R.id.nacFlashlightOptionsDialog
 			R.id.option_nfc -> R.id.nacScanNfcTagDialog
+			R.id.option_qr -> R.id.nacQrDialog
 			R.id.option_repeat -> R.id.nacRepeatOptionsDialog
 			R.id.option_vibrate -> R.id.nacVibrateOptionsDialog
 			R.id.option_audio_source -> R.id.nacAudioSourceDialog
@@ -94,6 +96,15 @@ open class NacAlarmOptionsDialog
 			{
 				// Hide the button
 				if (!sharedPreferences.shouldShowNfcButton)
+				{
+					v.visibility = View.GONE
+				}
+			}
+			// QR
+			else if (v.id == R.id.option_qr)
+			{
+				// Hide the button
+				if (!hasCamera(requireContext()))
 				{
 					v.visibility = View.GONE
 				}

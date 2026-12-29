@@ -19,6 +19,7 @@ import com.sudox.nfcwakey.system.media.NacAudioAttributes
 import com.sudox.nfcwakey.system.media.NacMedia
 import com.sudox.nfcwakey.system.media.abandonFocus
 import com.sudox.nfcwakey.system.media.findFirstValidLocalMedia
+import com.sudox.nfcwakey.system.media.findPhoneAlarmSound
 import com.sudox.nfcwakey.system.media.getSafeStreamVolume
 import com.sudox.nfcwakey.system.media.isMediaDirectory
 import com.sudox.nfcwakey.system.media.isMediaValid
@@ -214,7 +215,7 @@ class NacMediaPlayer(
 			// could be that the original media is a directory, which would not have any
 			// local media to play, so the expected behavior here would be to just play
 			// a random song in the local files directory
-			if (localUri.isMediaValid(context) && localFile.exists())
+			if (localUri.isMediaValid(context) && (localFile.length() > 0))
 			{
 				uri = localUri
 			}
@@ -316,18 +317,17 @@ class NacMediaPlayer(
 			NacLog.i("Attempting to find a random song to play in local files directory")
 
 			// Find a random song to play in the local files directory
-			// TODO: Should I use Settings.System.DEFAULT_ALARM_ALERT_URI?
+			// or, when there is none, the alarm sound of the phone. An alarm must not be silent
 			val uri = findFirstValidLocalMedia(context, alarm.localMediaPath.toUri())
+				?: findPhoneAlarmSound(context)
 
-			// Play the random song
 			if (uri != null)
 			{
 				playUri(context, uri)
 			}
-			// Unable to find a random song to play
 			else if (shouldShowToasts)
 			{
-				NacLog.e("Unable to find a random song to play")
+				NacLog.e("Unable to find any sound to play")
 				quickToast(context, R.string.error_message_play_audio)
 			}
 		}

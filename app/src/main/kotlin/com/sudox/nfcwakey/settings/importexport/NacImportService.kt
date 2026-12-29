@@ -4,17 +4,23 @@ import android.content.Context
 import android.content.Intent
 import androidx.lifecycle.lifecycleScope
 import com.sudox.nfcwakey.R
+import com.sudox.nfcwakey.alarm.db.NacAlarm
 import com.sudox.nfcwakey.db.NacAlarmDatabase
 import com.sudox.nfcwakey.log.NacLog
 import com.sudox.nfcwakey.shared.NacSharedPreferences
 import com.sudox.nfcwakey.system.NacLifecycleService
 import com.sudox.nfcwakey.system.file.unzipFile
+import com.sudox.nfcwakey.system.media.copyMissingMediaToDeviceEncryptedStorage
 import com.sudox.nfcwakey.view.quickToast
 import com.sudox.nfcwakey.view.toast
+import com.sudox.nfcwakey.wakey.core.SettingsStore
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.DataInputStream
 import java.io.File
+import java.io.IOException
 import java.io.InputStream
 
 /**
@@ -72,6 +78,27 @@ class NacImportService
 	}
 
 	/**
+	 * Check if a file is a SQLite database. Opening any other file would replace it with an
+	 * empty database.
+	 */
+	private fun isDatabaseFile(file: File): Boolean
+	{
+		val header = "SQLite format 3\u0000".toByteArray()
+		val bytes = ByteArray(header.size)
+
+		DataInputStream(file.inputStream()).use {
+			if (file.length() < header.size)
+			{
+				return false
+			}
+
+			it.readFully(bytes)
+		}
+
+		return bytes.contentEquals(header)
+	}
+
+	/**
 	 * Import the shared preferences and database files from a zip file.
 	 */
 	suspend fun import(context: Context, inputStream: InputStream)
@@ -83,40 +110,77 @@ class NacImportService
 		// because the file does not exist on this device
 		var clearedMediaNum = 0
 
-		NacLog.i("Unzipping import file")
+		// Whether anything was imported
+		var wasImported = false
+		var files = emptyList<File>()
 
-		// Unzip the files and iterate over each one
-		unzipFile(inputStream, context.filesDir).forEach {
+		try
+		{
+			NacLog.i("Unzipping import file")
 
-			// Create a file object
-			val file = File(it)
+			files = unzipFile(inputStream, context.filesDir).map { File(it) }
 
-			// CSV file
-			if (it.endsWith(".csv"))
-			{
-				NacLog.i("Importing shared preferences")
+			// The database first. When it is damaged, the settings stay as they are
+			files.filter { it.name.endsWith(".db") }.forEach { file ->
 
-				// Copy data from the imported csv file and then delete the file
-				sharedPreferences.copyFromCsv(context, file)
-				file.delete()
+				if (!isDatabaseFile(file))
+				{
+					throw IOException("Not a database")
+				}
 
-				// Set the refresh main activity flag
-				sharedPreferences.shouldRefreshMainActivity = true
-			}
-			// Database file
-			else if (it.endsWith(".db"))
-			{
 				NacLog.i("Importing database")
 
 				// Copy data from the imported database. Use regular context so that the
 				// imported database can be opened from the regular context filesDir
 				clearedMediaNum = NacAlarmDatabase.copyFromDb(context, file)
-				file.delete()
-
-				// Set the refresh main activity flag
-				sharedPreferences.shouldRefreshMainActivity = true
+				wasImported = true
 			}
 
+			files.filter { it.name.endsWith(".csv") }.forEach { file ->
+				NacLog.i("Importing shared preferences")
+
+				val count = sharedPreferences.copyFromCsv(context, file)
+				val sleepCount = SettingsStore(context.applicationContext).importCsv(file.readLines())
+
+				if (count + sleepCount > 0)
+				{
+					wasImported = true
+				}
+			}
+
+			// The import only has the names of the sounds
+			if (wasImported)
+			{
+				copyMissingMediaToDeviceEncryptedStorage(context,
+					NacAlarmDatabase.getInstance(context).alarmDao().getAllAlarms()
+						+ NacAlarm.build(sharedPreferences))
+			}
+		}
+		catch (e: CancellationException)
+		{
+			throw e
+		}
+		catch (e: Exception)
+		{
+			NacLog.e("Unable to import the file", throwable = e)
+			wasImported = false
+		}
+		finally
+		{
+			files.forEach { it.delete() }
+		}
+
+		// Alarms or settings can have changed, also when a later part failed
+		sharedPreferences.shouldRefreshMainActivity = true
+
+		// Not an export of this app, or it is damaged
+		if (!wasImported)
+		{
+			withContext(Dispatchers.Main) {
+				quickToast(context, R.string.error_message_unable_to_open_import_export_stream)
+			}
+			stopThisService()
+			return
 		}
 
 		NacLog.i("Import completed")

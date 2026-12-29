@@ -31,6 +31,9 @@
 			android:id="@+id/action_nacAlarmOptionsDialog_to_nacScanNfcTagDialog"
 			app:destination="@id/nacScanNfcTagDialog" />
 		<action
+			android:id="@+id/action_nacAlarmOptionsDialog_to_nacQrDialog"
+			app:destination="@id/nacQrDialog" />
+		<action
 			android:id="@+id/action_nacAlarmOptionsDialog_to_nacRepeatOptionsDialog"
 			app:destination="@id/nacRepeatOptionsDialog" />
 		<action
@@ -61,6 +64,10 @@
 		android:id="@+id/nacUpcomingReminderDialog"
 		android:name="com.sudox.nfcwakey.alarm.options.upcomingreminder.NacUpcomingReminderDialog"
 		android:label="NacUpcomingReminderDialog" />
+	<dialog
+		android:id="@+id/nacQrDialog"
+		android:name="com.sudox.nfcwakey.alarm.options.qr.NacQrDialog"
+		android:label="NacQrDialog" />
 	<dialog
 		android:id="@+id/nacScanNfcTagDialog"
 		android:name="com.sudox.nfcwakey.alarm.options.nfc.NacScanNfcTagDialog"

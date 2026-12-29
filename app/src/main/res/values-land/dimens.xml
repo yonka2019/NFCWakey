@@ -1,14 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-	<dimen name="ringing_button">88dp</dimen>
-	<dimen name="ringing_horizon">12dp</dimen>
-	<dimen name="ringing_horizon_buttons">12dp</dimen>
-	<dimen name="ringing_icon">40dp</dimen>
-	<dimen name="ringing_nfc_bottom">68dp</dimen>
-	<dimen name="ringing_row_bottom">68dp</dimen>
+	<dimen name="ringing_button">56dp</dimen>
 	<dimen name="ringing_top">8dp</dimen>
 	<dimen name="tsz_ringing_time">80dp</dimen>
 	<dimen name="tsz_ringing_time_12_hour">72dp</dimen>
 
+	<dimen name="qr_frame">160dp</dimen>
 </resources>

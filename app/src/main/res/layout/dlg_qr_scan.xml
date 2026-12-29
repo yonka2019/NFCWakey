@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="@color/black">
+
+	<androidx.camera.view.PreviewView
+		android:id="@+id/qr_preview"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		app:implementationMode="compatible"
+		/>
+
+	<LinearLayout
+		android:id="@+id/qr_controls"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:clipToPadding="false"
+		android:gravity="center_horizontal"
+		android:orientation="vertical">
+
+		<!-- Where to hold the code -->
+		<FrameLayout
+			android:layout_width="match_parent"
+			android:layout_height="0dp"
+			android:layout_weight="1">
+
+			<View
+				android:id="@+id/qr_frame"
+				android:layout_width="@dimen/qr_frame"
+				android:layout_height="@dimen/qr_frame"
+				android:layout_gravity="center"
+				android:background="@drawable/qr_frame"
+				/>
+		</FrameLayout>
+
+		<!-- Message. Not at the top, because the notification of the alarm covers it -->
+		<TextView
+			android:id="@+id/qr_message"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginStart="@dimen/large"
+			android:layout_marginEnd="@dimen/large"
+			android:accessibilityLiveRegion="polite"
+			android:fontFamily="@font/text_medium"
+			android:gravity="center"
+			android:shadowColor="@color/black"
+			android:shadowRadius="8"
+			android:textColor="@color/white"
+			android:textSize="@dimen/tsz_large"
+			/>
+
+		<!-- Allow camera, or open the settings -->
+		<com.google.android.material.button.MaterialButton
+			style="@style/Widget.Material3.Button"
+			android:id="@+id/qr_action"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:minHeight="@dimen/touch"
+			android:layout_marginTop="@dimen/normal"
+			android:textColor="@color/black"
+			android:visibility="gone"
+			app:backgroundTint="@color/accent"
+			/>
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_margin="@dimen/large"
+			android:gravity="center"
+			android:orientation="horizontal">
+
+			<com.google.android.material.button.MaterialButton
+				style="@style/Widget.Material3.Button"
+				android:id="@+id/qr_close"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:minHeight="56dp"
+				android:minWidth="120dp"
+				android:text="@string/action_cancel"
+				android:textColor="@color/white"
+				android:textSize="@dimen/tsz_normal"
+				app:backgroundTint="@color/gray_light"
+				/>
+
+			<com.google.android.material.button.MaterialButton
+				style="@style/Widget.Material3.Button"
+				android:id="@+id/qr_torch"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginStart="@dimen/normal"
+				android:minHeight="56dp"
+				android:minWidth="120dp"
+				android:checkable="true"
+				android:text="@string/action_alarm_option_flashlight"
+				android:textColor="@color/white"
+				android:textSize="@dimen/tsz_normal"
+				android:visibility="gone"
+				app:backgroundTint="@color/gray_light"
+				app:icon="@drawable/flashlight_on_32"
+				app:iconTint="@color/white"
+				/>
+		</LinearLayout>
+	</LinearLayout>
+
+</FrameLayout>

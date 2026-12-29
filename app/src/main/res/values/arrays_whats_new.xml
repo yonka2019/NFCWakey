@@ -2,6 +2,18 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<string-array name="whats_new_items" tools:ignore="InconsistentArrays">
+		<item>13.1.1</item>
+		<item>Dismiss an alarm by scanning a &lt;b>QR code&lt;/b> or product barcode. Tap &lt;b>QR&lt;/b> on an alarm.</item>
+		<item>&lt;b>QR&lt;/b> on the default alarm in &lt;b>Settings > General&lt;/b>.</item>
+		<item>Create a QR code in the app and &lt;b>print&lt;/b> it.</item>
+		<item>Six alarm screens. Pick yours in Settings, Appearance, &lt;b>Look&lt;/b>.</item>
+		<item>Hold or slide to dismiss.</item>
+		<item>New font.</item>
+		<item>Fixed: crash in the &lt;b>NFC&lt;/b> options of an alarm with a tag.</item>
+		<item>Fixed: silent alarm after a &lt;b>reboot&lt;/b>, before the first unlock.</item>
+		<item>Fixed: the &lt;b>volume&lt;/b> slider on an alarm, and dismiss or snooze with the volume buttons.</item>
+		<item>&lt;b>Dismiss&lt;/b> in the notification opens the alarm screen.</item>
+		<item>&lt;b>Cancel&lt;/b> on a new alarm removes it.</item>
 		<item>13.0.10</item>
 		<item>New app icon: a W drawn as one wave.</item>
 		<item>13.0.8</item>

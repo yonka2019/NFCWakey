@@ -27,7 +27,7 @@
 		android:layout_marginStart="@dimen/large"
 		android:layout_marginEnd="@dimen/large"
 		android:layout_marginBottom="@dimen/small"
-		android:fontFamily="sans-serif-medium"
+		android:fontFamily="@font/text_medium"
 		android:textColor="@color/white"
 		android:textSize="@dimen/tsz_xxlarge"
 		android:visibility="gone"

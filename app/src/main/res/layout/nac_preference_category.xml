@@ -5,7 +5,7 @@
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
 	android:accessibilityHeading="true"
-	android:fontFamily="sans-serif-medium"
+	android:fontFamily="@font/text_medium"
 	android:paddingStart="@dimen/large"
 	android:paddingEnd="@dimen/large"
 	android:paddingTop="@dimen/large"

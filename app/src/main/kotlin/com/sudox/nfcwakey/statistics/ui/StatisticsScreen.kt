@@ -58,7 +58,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.drawText
@@ -70,7 +69,7 @@ import com.sudox.nfcwakey.R
 import com.sudox.nfcwakey.statistics.NacStatisticsUiState
 import com.sudox.nfcwakey.statistics.NacWakeTime
 import com.sudox.nfcwakey.statistics.formatWakeTime
-import com.sudox.nfcwakey.wakey.ui.theme.Digits
+import com.sudox.nfcwakey.wakey.ui.theme.Rubik
 import com.sudox.nfcwakey.wakey.ui.theme.LocalReducedMotion
 import com.sudox.nfcwakey.wakey.ui.theme.NightBase
 import com.sudox.nfcwakey.wakey.ui.theme.NightSky
@@ -257,9 +256,8 @@ private fun BigNumber(text: String, size: Dp) {
             val height = (size.toPx() * 0.72f).roundToInt()
             layout(number.width, height) { number.place(-(size.toPx() * 0.05f).roundToInt(), height - number[FirstBaseline]) }
         },
-        color = NightText, fontFamily = Digits, fontWeight = FontWeight.Light,
+        color = NightText, fontFamily = Rubik, fontWeight = FontWeight.Light,
         fontSize = fontSize, letterSpacing = fontSize * -0.03f,
-        style = TextStyle(fontFeatureSettings = "tnum"),
         maxLines = 1, softWrap = false,
     )
 }
@@ -283,12 +281,12 @@ private fun Number(value: String, label: String, modifier: Modifier = Modifier, 
             buildAnnotatedString {
                 append(value)
                 if (unit.isNotEmpty()) {
-                    withStyle(SpanStyle(fontFamily = FontFamily.Default, fontWeight = FontWeight.Normal, fontSize = 16.sp, letterSpacing = 0.sp)) {
+                    withStyle(SpanStyle(fontFamily = Rubik, fontWeight = FontWeight.Normal, fontSize = 16.sp, letterSpacing = 0.sp)) {
                         append(" $unit")
                     }
                 }
             },
-            color = NightText, fontFamily = Digits, fontWeight = FontWeight.Light,
+            color = NightText, fontFamily = Rubik, fontWeight = FontWeight.Light,
             fontSize = 34.sp, lineHeight = 38.sp, letterSpacing = (-0.6).sp,
             maxLines = 1, softWrap = false,
         )
@@ -398,7 +396,7 @@ private fun Bar(day: NacWakeTime, longest: Long, accent: Color, part: Float) {
         else -> formatHours(shown)
     }
     val text = measurer.measure(
-        label, TextStyle(color = NightText, fontFamily = FontFamily.Default, fontSize = 14.sp), maxLines = 1, softWrap = false,
+        label, TextStyle(color = NightText, fontFamily = Rubik, fontSize = 14.sp), maxLines = 1, softWrap = false,
     )
 
     Canvas(Modifier.fillMaxWidth().height(128.dp)) {

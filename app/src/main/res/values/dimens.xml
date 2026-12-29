@@ -63,17 +63,17 @@
 	<dimen name="fab_margin">88dp</dimen>
 	<dimen name="top_bar_height">64dp</dimen>
 	<dimen name="bottom_nav_height">76dp</dimen>
-	<dimen name="ringing_button">96dp</dimen>
-	<dimen name="ringing_horizon">34dp</dimen>
-	<dimen name="ringing_horizon_buttons">46dp</dimen>
-	<dimen name="ringing_icon">72dp</dimen>
-	<dimen name="ringing_nfc_bottom">120dp</dimen>
-	<dimen name="ringing_row_bottom">112dp</dimen>
+	<dimen name="ringing_button">64dp</dimen>
 	<dimen name="ringing_top">12dp</dimen>
+	<dimen name="alarm_screen_picture_width">40dp</dimen>
+	<dimen name="alarm_screen_picture_height">64dp</dimen>
 	<dimen name="snooze_bars_height">126dp</dimen>
 	<dimen name="dropdown_small">96dp</dimen>
 	<dimen name="dropdown_medium">108dp</dimen>
 	<dimen name="dropdown_large">124dp</dimen>
-	<dimen name="action_row_landscape_width">420dp</dimen>
+
+
+	<!-- Frame in which to hold a QR code. Smaller in landscape -->
+	<dimen name="qr_frame">240dp</dimen>
 
 </resources>

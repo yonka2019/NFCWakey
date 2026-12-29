@@ -306,7 +306,6 @@
 	<string name="title_style">শৈলী</string>
 	<string name="title_tweaks">Tweaks</string>
 	<string name="title_misc">বিবিধ</string>
-	<string name="title_new_screen">নতুন পর্দা</string>
 	<string name="title_show_alarm_name">অ্যালার্মের নাম দেখান</string>
 	<string name="title_show_current_date_and_time">বর্তমান তারিখ এবং সময় দেখান</string>
 	<string name="title_show_music_info">সঙ্গীত তথ্য দেখান</string>
@@ -343,9 +342,7 @@
 	<string name="description_onboarding_how_to_copy_and_delete">অ্যালার্ম কপি করতে ডানদিকে এবং মুছে ফেলতে বামদিকে সোয়াইপ করুন।</string>
 	<string name="description_onboarding_how_to_get_more_options">আরও বিকল্প পেতে, বর্ধিত অ্যালার্মের প্রায় যেকোনো বোতামে দীর্ঘক্ষণ চাপ দিন। এমনকি আপনি অ্যালার্ম কার্ডের উপরেও এটি ব্যবহার করে "পরবর্তী অ্যালার্ম এড়িয়ে যান" এবং আরও অনেক বিকল্প পেতে পারেন।</string>
 	<string name="description_onboarding_how_to_change_appearance">সমস্ত কাস্টমাইজেশন অপশন খুঁজে পেতে সেটিংস > অ্যাপিয়ারেন্স-এ যান এবং অ্যাপটিকে আপনার পছন্দমতো রূপ দিন।</string>
-	<string name="description_slide_to_snooze">স্নুজ করতে স্লাইড করুন</string>
 	<string name="description_slide_to_dismiss">খারিজ করতে স্লাইড করুন</string>
-	<string name="description_alarm_activity">অ্যালার্ম খারিজ করতে NFC ট্যাগ স্ক্যান করুন।</string>
 	<string name="description_no_notification">বিজ্ঞপ্তি দেখাবেন না।</string>
 	<string name="description_upcoming_reminder">আসন্ন অ্যালার্মগুলির জন্য অনুস্মারক যা সক্রিয় হতে চলেছে৷</string>
 	<string name="description_active_alarm">বর্তমানে সক্রিয় অ্যালার্ম।</string>
@@ -398,8 +395,6 @@
 	<string name="description_setting_import_export">আপনার সমস্ত সংরক্ষিত ডেটা আমদানি বা রপ্তানি করুন</string>
 	<string name="description_toggle_alarms_with_airplane_mode_on">এয়ারপ্লেন মোড পরিবর্তনের কারণে সমস্ত অ্যালার্ম নিষ্ক্রিয় করা হচ্ছে।</string>
 	<string name="description_toggle_alarms_with_airplane_mode_off">এয়ারপ্লেন মোড পরিবর্তনের কারণে সমস্ত অ্যালার্ম সক্রিয় করা হচ্ছে।</string>
-	<string name="description_use_new_screen_true">নতুন অ্যালার্ম স্ক্রীন ব্যবহার করুন, যেখানে আপনি অ্যালার্ম স্নুজ করতে বা খারিজ করতে সোয়াইপ করেন।</string>
-	<string name="description_use_new_screen_false">নতুন অ্যালার্ম স্ক্রিন ব্যবহার করবেন না। অ্যালার্ম স্নুজ বা খারিজ করতে সাধারণ বোতাম সহ আসল স্ক্রিনটি ব্যবহার করুন।</string>
 	<string name="description_alarm_screen_show_alarm_name_true">অ্যালার্ম স্ক্রিনে অ্যালার্মের নাম দেখান।</string>
 	<string name="description_alarm_screen_show_alarm_name_false">অ্যালার্মের নাম দেখাবেন না।</string>
 	<string name="description_alarm_screen_show_current_date_and_time_true">অ্যালার্ম স্ক্রিনে বর্তমান তারিখ এবং সময় দেখান।</string>
@@ -471,10 +466,7 @@
 	<string name="cd_request_permission_schedule_exact_alarm">সঠিক অ্যালার্ম শিডিউল করার জন্য অনুরোধ করুন।</string>
 	<string name="cd_request_permission_system_alert_window">অন্যান্য অ্যাপের উপরে অ্যাপ প্রদর্শনের জন্য অনুমতির অনুরোধ করুন।</string>
 	<string name="cd_whats_new">অ্যাপের এই সংস্করণে নতুন আইটেমগুলির তালিকা৷</string>
-	<string name="cd_alarm_slider_arrow">আপনার আঙুল সোয়াইপ করার দিকনির্দেশ।</string>
 	<string name="cd_dismiss_alarm">অ্যালার্ম খারিজ করুন।</string>
-	<string name="cd_snooze_alarm">অ্যালার্ম স্নুজ করুন।</string>
-	<string name="cd_current_alarm_media_playing">বর্তমান অ্যালার্ম মিডিয়া যে বাজছে।</string>
 	<string name="cd_skip_next_alarm">পরবর্তী অ্যালার্ম এড়িয়ে যান।</string>
 	<string name="cd_delete_alarm_after_dismissed">এটি খারিজ হওয়ার পরে অ্যালার্ম মুছুন।</string>
 	<string name="cd_clock_widget_alarm_icon">পরবর্তী অ্যালার্ম</string>

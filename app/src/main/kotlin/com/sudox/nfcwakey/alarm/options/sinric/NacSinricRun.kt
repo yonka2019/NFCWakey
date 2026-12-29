@@ -120,7 +120,7 @@ object NacSinricRunLog
 	/**
 	 * Name of the log file.
 	 */
-	private const val FILE_NAME = "sinric_runs.json"
+	const val FILE_NAME = "sinric_runs.json"
 
 	/**
 	 * Name of the old Google Home log file, deleted on first use.

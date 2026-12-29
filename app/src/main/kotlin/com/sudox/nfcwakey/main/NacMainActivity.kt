@@ -56,6 +56,8 @@ import com.sudox.nfcwakey.system.getDeviceProtectedStorageContext
 import com.sudox.nfcwakey.system.getSetAlarm
 import com.sudox.nfcwakey.system.media.buildLocalMediaPath
 import com.sudox.nfcwakey.system.media.copyMediaToDeviceEncryptedStorage
+import com.sudox.nfcwakey.system.media.copyMissingMediaToDeviceEncryptedStorage
+import com.sudox.nfcwakey.system.media.getLocalMediaFiles
 import com.sudox.nfcwakey.system.media.getMediaArtist
 import com.sudox.nfcwakey.system.media.getMediaTitle
 import com.sudox.nfcwakey.system.media.getMediaType
@@ -325,13 +327,17 @@ class NacMainActivity
 		// Get the device context
 		val deviceContext = getDeviceProtectedStorageContext(this)
 
-		// Get all the local media paths for each alarm
-		val allAlarmLocalMediaPaths = alarmViewModel.getAllAlarms().map { it.localMediaPath }
+		// Get all the local media paths for each alarm and for the default alarm
+		val allAlarms = alarmViewModel.getAllAlarms() + NacAlarm.build(sharedPreferences)
+		val allAlarmLocalMediaPaths = allAlarms.map { it.localMediaPath }
 
 		// Cleanup any extra media files that are not used by any alarm
-		deviceContext.filesDir.listFiles()
-			?.filter { !allAlarmLocalMediaPaths.contains(it.path) }
-			?.forEach { it.delete() }
+		getLocalMediaFiles(deviceContext)
+			.filter { !allAlarmLocalMediaPaths.contains(it.path) }
+			.forEach { it.delete() }
+
+		// Older versions deleted the media of the default alarm, and an import has no media
+		copyMissingMediaToDeviceEncryptedStorage(this, allAlarms)
 	}
 
 	/**
@@ -882,6 +888,7 @@ class NacMainActivity
 			toolbar.visibility = if ((destination.id == R.id.nacGeneralSettingFragment)
 				|| (destination.id == R.id.nacAppearanceSettingFragment)
 				|| (destination.id == R.id.nacNfcTagSettingFragment)
+				|| (destination.id == R.id.nacQrCodeSettingFragment)
 				|| (destination.id == R.id.nacAboutSettingFragment)
 				|| (destination.id == R.id.nacHelpSettingFragment)
 				|| (destination.id == R.id.nacLogsFragment)
@@ -936,6 +943,7 @@ class NacMainActivity
 				R.id.nacGeneralSettingFragment        -> R.id.bottom_navigation_settings
 				R.id.nacAppearanceSettingFragment     -> R.id.bottom_navigation_settings
 				R.id.nacNfcTagSettingFragment         -> R.id.bottom_navigation_settings
+				R.id.nacQrCodeSettingFragment         -> R.id.bottom_navigation_settings
 				R.id.nacAboutSettingFragment          -> R.id.bottom_navigation_settings
 				R.id.nacAlarmMainMediaPickerFragment2 -> R.id.bottom_navigation_settings
 				R.id.nacHelpSettingFragment           -> R.id.bottom_navigation_settings

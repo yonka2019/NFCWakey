@@ -267,7 +267,7 @@ open class NacSaveNfcTagDialog
 		editText.addTextChangedListener{
 
 			// Ok button should only be clickable when there is text in the editable
-			okButton.isEnabled = (it?.isNotEmpty() == true)
+			okButton.isEnabled = !it.isNullOrBlank()
 			okButton.alpha = calcAlpha(okButton.isEnabled)
 
 		}
@@ -279,7 +279,7 @@ open class NacSaveNfcTagDialog
 			// pressed
 			when (id)
 			{
-				EditorInfo.IME_ACTION_GO -> { onPrimaryButtonClicked(alarm) }
+				EditorInfo.IME_ACTION_GO -> { if (okButton.isEnabled) onPrimaryButtonClicked(alarm) }
 				else -> {}
 			}
 

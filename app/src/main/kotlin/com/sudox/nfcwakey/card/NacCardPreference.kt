@@ -85,6 +85,22 @@ class NacCardPreference @JvmOverloads constructor(
 	}
 
 	/**
+	 * Listener for when QR is turned on or off.
+	 */
+	fun interface OnCardUseQrChangedListener
+	{
+		fun onCardUseQrChanged(alarm: NacAlarm)
+	}
+
+	/**
+	 * Listener for when the QR codes should be shown.
+	 */
+	fun interface OnCardQrCodesClickedListener
+	{
+		fun onCardQrCodesClicked(alarm: NacAlarm)
+	}
+
+	/**
 	 * List of NFC tags.
 	 */
 	var allNfcTags: List<NacNfcTag> = emptyList()
@@ -113,6 +129,16 @@ class NacCardPreference @JvmOverloads constructor(
 	 * Listener for when the snooze options button is clicked.
 	 */
 	var onCardSnoozeOptionsClickedListener: OnCardSnoozeOptionsClickedListener? = null
+
+	/**
+	 * Listener for when QR is turned on or off.
+	 */
+	var onCardUseQrChangedListener: OnCardUseQrChangedListener? = null
+
+	/**
+	 * Listener for when the QR codes should be shown.
+	 */
+	var onCardQrCodesClickedListener: OnCardQrCodesClickedListener? = null
 
 	/**
 	 * Listener for when the card view holder is bound.
@@ -185,6 +211,19 @@ class NacCardPreference @JvmOverloads constructor(
 		card.onCardUseNfcChangedListener = NacAlarmCardHolder.OnCardUseNfcChangedListener { _, a ->
 			sharedPreferences.shouldUseNfc = a.shouldUseNfc
 			a.toastNfc(context, allNfcTags)
+		}
+
+		// QR
+		card.onCardUseQrChangedListener = NacAlarmCardHolder.OnCardUseQrChangedListener { _, a ->
+			onCardUseQrChangedListener?.onCardUseQrChanged(a)
+		}
+
+		// The long click of the other buttons does nothing here
+		card.onCardButtonLongClickedListener = NacAlarmCardHolder.OnCardButtonLongClickedListener { _, a, destinationId ->
+			if (destinationId == R.id.nacQrDialog2)
+			{
+				onCardQrCodesClickedListener?.onCardQrCodesClicked(a)
+			}
 		}
 
 		// Flashlight

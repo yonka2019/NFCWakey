@@ -307,7 +307,6 @@
 	<string name="title_style">Style</string>
 	<string name="title_tweaks">Tweaks</string>
 	<string name="title_misc">Miscellaneous</string>
-	<string name="title_new_screen">New screen</string>
 	<string name="title_show_alarm_name">Show alarm name</string>
 	<string name="title_show_current_date_and_time">Show current date and time</string>
 	<string name="title_show_music_info">Show music information</string>
@@ -422,9 +421,7 @@
 	<string name="description_onboarding_how_to_copy_and_delete">Swipe an alarm right to copy and left to delete.</string>
 	<string name="description_onboarding_how_to_get_more_options">Long press on almost any button in an expanded alarm to access more options.  You can even try it on an alarm card to get options like "Skip next alarm" and more.</string>
 	<string name="description_onboarding_how_to_change_appearance">Go to Settings > Appearance to find all the customization options, and get the app looking the way you want it to look.</string>
-	<string name="description_slide_to_snooze">Slide to snooze</string>
 	<string name="description_slide_to_dismiss">Slide to dismiss</string>
-	<string name="description_alarm_activity">Scan NFC tag to dismiss the alarm.</string>
 	<string name="description_no_notification">Do not show notifications.</string>
 	<string name="description_upcoming_reminder">Reminder for upcoming alarms that are about to be active.</string>
 	<string name="description_active_alarm">Alarms that are currently active.</string>
@@ -477,8 +474,6 @@
 	<string name="description_setting_import_export">Import or export all your saved data</string>
 	<string name="description_toggle_alarms_with_airplane_mode_on">Disabling all alarms due to airplane mode change.</string>
 	<string name="description_toggle_alarms_with_airplane_mode_off">Enabling all alarms due to airplane mode change.</string>
-	<string name="description_use_new_screen_true">Use the new alarm screen, where you swipe to snooze or dismiss the alarm.</string>
-	<string name="description_use_new_screen_false">Do not use the new alarm screen. Use the original screen with simple buttons to snooze or dismiss the alarm.</string>
 	<string name="description_alarm_screen_show_alarm_name_true">Show the alarm name in the alarm screen.</string>
 	<string name="description_alarm_screen_show_alarm_name_false">Do not show the alarm name.</string>
 	<string name="description_alarm_screen_show_current_date_and_time_true">Show the current date and time in the alarm screen.</string>
@@ -550,10 +545,7 @@
 	<string name="cd_request_permission_schedule_exact_alarm">Request to schedule exact alarms.</string>
 	<string name="cd_request_permission_system_alert_window">Request permission to display app over other apps.</string>
 	<string name="cd_whats_new">List of items that are new in this version of the app.</string>
-	<string name="cd_alarm_slider_arrow">Direction to swipe your finger.</string>
 	<string name="cd_dismiss_alarm">Dismiss the alarm.</string>
-	<string name="cd_snooze_alarm">Snooze the alarm.</string>
-	<string name="cd_current_alarm_media_playing">The current alarm media that is playing.</string>
 	<string name="cd_skip_next_alarm">Skip next alarm.</string>
 	<string name="cd_delete_alarm_after_dismissed">Delete alarm after it is dismissed.</string>
 	<string name="cd_clock_widget_alarm_icon">Next alarm</string>
@@ -663,5 +655,49 @@
 	</plurals>
 
 	<string name="float_duration_seconds">{count, plural, one{{count} second} other{{count} seconds}}</string>
+
+
+	<!-- QR code -->
+	<string name="title_alarm_qr" tools:ignore="MissingTranslation">QR</string>
+	<string name="title_qr_dismiss" tools:ignore="MissingTranslation">QR code</string>
+	<string name="description_qr_dismiss" tools:ignore="MissingTranslation">Only a chosen code stops this alarm. Keep it away from your bed.</string>
+	<string name="action_qr_scan_new" tools:ignore="MissingTranslation">Scan a code</string>
+	<string name="action_qr_create" tools:ignore="MissingTranslation">Create a QR code</string>
+	<string name="action_scan_qr" tools:ignore="MissingTranslation">Scan QR</string>
+	<string name="action_hold_to_dismiss" tools:ignore="MissingTranslation">Hold to dismiss</string>
+	<string name="action_snooze_left" translatable="false">%1$s %2$s</string>
+	<string name="title_look" tools:ignore="MissingTranslation">Look</string>
+	<string name="title_screen_sunrise" tools:ignore="MissingTranslation">Sunrise</string>
+	<string name="title_screen_rings" tools:ignore="MissingTranslation">Rings</string>
+	<string name="title_screen_moon" tools:ignore="MissingTranslation">Moon night (slide)</string>
+	<string name="title_screen_wave" tools:ignore="MissingTranslation">Wave (slide)</string>
+	<string name="title_screen_mountains" tools:ignore="MissingTranslation">Mountains</string>
+	<string name="title_screen_aurora" tools:ignore="MissingTranslation">Aurora</string>
+	<string name="description_alarm_screen" tools:ignore="MissingTranslation">Look of the screen when an alarm rings.</string>
+	<string name="action_print" tools:ignore="MissingTranslation">Print</string>
+	<string name="action_share" tools:ignore="MissingTranslation">Share</string>
+	<string name="action_allow_camera" tools:ignore="MissingTranslation">Allow camera</string>
+	<string name="title_qr_code" tools:ignore="MissingTranslation">QR code</string>
+	<string name="description_qr_show" tools:ignore="MissingTranslation">Works with this app and with the camera of your phone.</string>
+	<string name="title_name_qr" tools:ignore="MissingTranslation">Name the code</string>
+	<string name="message_name_qr" tools:ignore="MissingTranslation">Where is it? For example: Bathroom.</string>
+	<string name="title_rename_qr" tools:ignore="MissingTranslation">Rename QR code</string>
+	<string name="title_delete_qr" tools:ignore="MissingTranslation">Delete QR code</string>
+	<string name="message_delete_qr" tools:ignore="MissingTranslation">Alarms that only use this code will not need QR anymore.</string>
+	<string name="title_setting_manage_qr_codes" tools:ignore="MissingTranslation">Manage QR codes</string>
+	<string name="description_setting_manage_qr_codes" tools:ignore="MissingTranslation">Print, rename or delete saved codes</string>
+	<string name="message_qr_empty" tools:ignore="MissingTranslation">No codes yet. Tap QR on an alarm.</string>
+	<string name="message_qr_made_here" tools:ignore="MissingTranslation">Made in this app</string>
+	<string name="message_qr_scan" tools:ignore="MissingTranslation">Point the camera at the code</string>
+	<string name="message_no_sound" tools:ignore="MissingTranslation">No sound</string>
+	<string name="message_no_sound_vibrates" tools:ignore="MissingTranslation">No sound, vibrates only</string>
+	<string name="message_qr_wrong" tools:ignore="MissingTranslation">Wrong code</string>
+	<string name="message_qr_no_alarm" tools:ignore="MissingTranslation">No alarm is ringing</string>
+	<string name="message_qr_required" tools:ignore="MissingTranslation">Scan the QR code to dismiss</string>
+	<string name="message_qr_optional" tools:ignore="MissingTranslation">QR code off</string>
+	<string name="message_qr_camera_not_allowed" tools:ignore="MissingTranslation">The camera is needed to scan the code</string>
+	<string name="message_qr_camera_off" tools:ignore="MissingTranslation">The camera is turned off on this phone</string>
+	<string name="message_qr_camera_in_use" tools:ignore="MissingTranslation">Another app is using the camera</string>
+	<string name="message_qr_camera_broken" tools:ignore="MissingTranslation">The camera does not work</string>
 
 </resources>

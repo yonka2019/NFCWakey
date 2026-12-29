@@ -13,6 +13,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import java.time.LocalTime
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 /** How many wake times can be starred at once. */
@@ -40,6 +41,15 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
     name = "wakey",
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
 )
+
+/** Type of the Sleep settings in the CSV file of an export. Older versions skip it. */
+private const val CSV_TYPE = "Sleep"
+
+/** Name and value of each Sleep setting in the lines of an export. */
+internal fun parseSleepCsv(lines: List<String>): Map<String, String> = lines
+    .map { it.split(",", limit = 3) }
+    .filter { it.size == 3 && it[1] == CSV_TYPE }
+    .associate { it[0] to it[2] }
 
 class SettingsStore(private val context: Context) {
 
@@ -74,6 +84,33 @@ class SettingsStore(private val context: Context) {
                 throw cause
             }
         }
+
+    /** Settings that were changed, as lines for the CSV file of an export. */
+    suspend fun toCsv(): List<String> {
+        val prefs = try {
+            context.dataStore.data.first()
+        } catch (_: java.io.IOException) {
+            return emptyList()
+        }
+        return listOf(Keys.CYCLE, Keys.LATENCY, Keys.SLEEP, Keys.FAVORITES)
+            .mapNotNull { key -> prefs[key]?.let { "${key.name},$CSV_TYPE,$it" } }
+    }
+
+    /** Reads the lines of [toCsv] and skips all others. Returns how many were read. */
+    suspend fun importCsv(lines: List<String>): Int {
+        val values = parseSleepCsv(lines)
+        values["cycle_minutes"]?.toIntOrNull()?.let { setCycleMinutes(it) }
+        values["latency_minutes"]?.toIntOrNull()?.let { setLatencyMinutes(it) }
+        values["sleep_minutes"]?.toIntOrNull()?.let { setSleepMinutes(it) }
+        val favorites = values["favorites"].orEmpty().split("|")
+            .mapNotNull { raw -> raw.toIntOrNull()?.takeIf { it in 0 until 86_400 } }
+            .distinct()
+            .take(MAX_FAVORITES)
+        if (favorites.isNotEmpty()) {
+            context.dataStore.edit { it[Keys.FAVORITES] = favorites.joinToString("|") }
+        }
+        return values.size
+    }
 
     suspend fun setCycleMinutes(value: Int) {
         val clamped = value.coerceIn(SleepMath.MIN_CYCLE_MINUTES, SleepMath.MAX_CYCLE_MINUTES)

@@ -37,6 +37,15 @@
 		app:isPreferenceVisible="false"
 		/>
 
+	<!-- Manage QR codes -->
+	<Preference
+		android:layout="@layout/nac_preference_main"
+		android:icon="@drawable/qr_code_32"
+		android:key="@string/key_settings_manage_qr_codes"
+		android:title="@string/title_setting_manage_qr_codes"
+		android:summary="@string/description_setting_manage_qr_codes"
+		/>
+
 	<!-- About -->
 	<Preference
 		android:layout="@layout/nac_preference_main"

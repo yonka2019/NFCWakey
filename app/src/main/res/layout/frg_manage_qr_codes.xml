@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:layout_margin="@dimen/medium">
+
+	<androidx.recyclerview.widget.RecyclerView
+		android:id="@+id/qr_code_list"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:clipToPadding="false"
+		android:paddingBottom="@dimen/isz_attention"
+		android:scrollbars="vertical"
+		/>
+
+	<TextView
+		android:id="@+id/qr_code_empty"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_gravity="center"
+		android:gravity="center"
+		android:text="@string/message_qr_empty"
+		android:textColor="@color/white_dull"
+		android:textSize="@dimen/tsz_normal"
+		android:visibility="gone"
+		/>
+
+</FrameLayout>

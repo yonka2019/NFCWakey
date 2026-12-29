@@ -12,6 +12,7 @@ import com.sudox.nfcwakey.system.NacLifecycleService
 import com.sudox.nfcwakey.system.file.zipFiles
 import com.sudox.nfcwakey.system.getDeviceProtectedStorageContext
 import com.sudox.nfcwakey.view.quickToast
+import com.sudox.nfcwakey.wakey.core.SettingsStore
 import kotlinx.coroutines.launch
 import java.io.File
 import java.io.OutputStream
@@ -90,6 +91,9 @@ class NacExportService
 		sharedPreferences.writeToCsv(context, csvFile)
 
 		lifecycleScope.launch {
+
+			// Add the settings of the Sleep page, they are saved somewhere else
+			SettingsStore(applicationContext).toCsv().forEach { csvFile.appendText("$it\n") }
 
 			NacLog.i("Checkpointing the database")
 

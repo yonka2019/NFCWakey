@@ -306,7 +306,6 @@
 	<string name="title_style">शैली</string>
 	<string name="title_tweaks">बदलाव</string>
 	<string name="title_misc">मिश्रित</string>
-	<string name="title_new_screen">नई स्क्रीन</string>
 	<string name="title_show_alarm_name">अलार्म का नाम दिखाएं</string>
 	<string name="title_show_current_date_and_time">वर्तमान दिनांक और समय दिखाएँ</string>
 	<string name="title_show_music_info">संगीत जानकारी दिखाएं</string>
@@ -343,9 +342,7 @@
 	<string name="description_onboarding_how_to_copy_and_delete">अलार्म को कॉपी करने के लिए दाईं ओर स्वाइप करें और डिलीट करने के लिए बाईं ओर स्वाइप करें।</string>
 	<string name="description_onboarding_how_to_get_more_options">विस्तारित अलार्म में लगभग किसी भी बटन को देर तक दबाकर आप अधिक विकल्प प्राप्त कर सकते हैं। आप अलार्म कार्ड पर भी इसे आज़मा सकते हैं, जिससे आपको "अगला अलार्म छोड़ें" जैसे विकल्प मिलेंगे।</string>
 	<string name="description_onboarding_how_to_change_appearance">सभी अनुकूलन विकल्पों को खोजने के लिए सेटिंग्स > दिखावट पर जाएं और ऐप को अपनी इच्छानुसार प्रदर्शित करें।</string>
-	<string name="description_slide_to_snooze">स्नूज़ करने के लिए स्लाइड करें</string>
 	<string name="description_slide_to_dismiss">खारिज करने के लिए स्लाइड करें</string>
-	<string name="description_alarm_activity">अलार्म बंद करने के लिए NFC टैग को स्कैन करें।</string>
 	<string name="description_no_notification">अधिसूचनाएं न दिखाएं.</string>
 	<string name="description_upcoming_reminder">आगामी सक्रिय होने वाले अलार्मों के लिए अनुस्मारक।</string>
 	<string name="description_active_alarm">वर्तमान में सक्रिय अलार्म.</string>
@@ -398,8 +395,6 @@
 	<string name="description_setting_import_export">अपना समस्त सहेजा गया डेटा आयात या निर्यात करें</string>
 	<string name="description_toggle_alarms_with_airplane_mode_on">एयरप्लेन मोड में बदलाव के कारण सभी अलार्म निष्क्रिय किए जा रहे हैं।</string>
 	<string name="description_toggle_alarms_with_airplane_mode_off">एयरप्लेन मोड में बदलाव के कारण सभी अलार्म सक्रिय किए जा रहे हैं।</string>
-	<string name="description_use_new_screen_true">नई अलार्म स्क्रीन का उपयोग करें, जहां आप अलार्म को बंद करने या बंद करने के लिए स्वाइप कर सकते हैं।</string>
-	<string name="description_use_new_screen_false">नई अलार्म स्क्रीन का इस्तेमाल न करें। अलार्म को बंद करने या बंद करने के लिए साधारण बटन वाली मूल स्क्रीन का इस्तेमाल करें।</string>
 	<string name="description_alarm_screen_show_alarm_name_true">अलार्म स्क्रीन पर अलार्म का नाम दिखाएँ.</string>
 	<string name="description_alarm_screen_show_alarm_name_false">अलार्म का नाम न दिखाएं.</string>
 	<string name="description_alarm_screen_show_current_date_and_time_true">अलार्म स्क्रीन पर वर्तमान दिनांक और समय दिखाएँ।</string>
@@ -471,10 +466,7 @@
 	<string name="cd_request_permission_schedule_exact_alarm">सटीक अलार्म शेड्यूल करने का अनुरोध करें.</string>
 	<string name="cd_request_permission_system_alert_window">अन्य ऐप्स पर ऐप प्रदर्शित करने की अनुमति का अनुरोध करें.</string>
 	<string name="cd_whats_new">ऐप के इस संस्करण में नई वस्तुओं की सूची।</string>
-	<string name="cd_alarm_slider_arrow">अपनी उंगली स्वाइप करने का निर्देश.</string>
 	<string name="cd_dismiss_alarm">अलार्म बंद करें.</string>
-	<string name="cd_snooze_alarm">अलार्म को स्नूज़ करें।</string>
-	<string name="cd_current_alarm_media_playing">वर्तमान में चल रहा अलार्म मीडिया.</string>
 	<string name="cd_skip_next_alarm">अगला अलार्म छोड़ें.</string>
 	<string name="cd_delete_alarm_after_dismissed">अलार्म बंद होने के बाद उसे हटा दें.</string>
 	<string name="cd_clock_widget_alarm_icon">अगला अलार्म</string>

@@ -69,6 +69,8 @@
 	<string name="key_default_alarm_nfc_tag_id">pref_default_alarm_nfc_tag_id</string>
 	<string name="key_default_alarm_nfc_should_use_nfc_tag_dismiss_order">pref_should_use_nfc_tag_dismiss_order</string>
 	<string name="key_default_alarm_nfc_tag_dismiss_order">pref_default_alarm_nfc_tag_dismiss_order</string>
+	<string name="key_default_alarm_qr_should_use_qr">pref_use_qr</string>
+	<string name="key_default_alarm_qr_code_keys">pref_default_alarm_qr_code_keys</string>
 	<string name="key_default_alarm_flashlight_should_use_flashlight">pref_use_flashlight</string>
 	<string name="key_default_alarm_flashlight_strength_level">pref_flashlight_strength_level</string>
 	<string name="key_default_alarm_flashlight_gradually_increase_flashlight_strength_level_wait_time">pref_flashlight_gradually_increase_flashlight_strength_level_wait_time</string>
@@ -118,7 +120,7 @@
 
 
 	<!-- Alarm screen -->
-	<string name="key_use_new_alarm_screen">pref_use_new_alarm_screen</string>
+	<string name="key_alarm_screen">pref_alarm_screen</string>
 	<string name="key_alarm_screen_show_alarm_name">pref_alarm_info</string>
 	<string name="key_alarm_screen_show_current_date_and_time">pref_alarm_current_date_and_time</string>
 	<string name="key_alarm_screen_show_music_info">pref_alarm_music_info</string>
@@ -150,6 +152,7 @@
 	<!-- Statistics -->
 
 	<!-- Manage NFC tags -->
+	<string name="key_settings_manage_qr_codes">pref_screen_manage_qr_codes</string>
 	<string name="key_settings_manage_nfc_tags">pref_screen_manage_nfc_tags</string>
 	<string name="key_settings_should_show_manage_nfc_tags">pref_should_show_manage_nfc_tags</string>
 

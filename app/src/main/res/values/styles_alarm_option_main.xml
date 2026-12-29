@@ -8,7 +8,7 @@
 		<item name="android:insetBottom">@dimen/twoline</item>
 		<item name="android:paddingStart">@dimen/medium</item>
 		<item name="android:paddingEnd">@dimen/small</item>
-		<item name="android:fontFamily">sans-serif</item>
+		<item name="android:fontFamily">@font/text</item>
 		<item name="android:letterSpacing">0</item>
 		<item name="android:textAlignment">viewStart</item>
 		<item name="android:textColor">@color/white</item>

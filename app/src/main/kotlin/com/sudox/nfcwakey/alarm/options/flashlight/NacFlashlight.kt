@@ -60,6 +60,12 @@ fun toastReasonForCameraAccessFailure(
 	exception: CameraAccessException
 )
 {
+	// The QR scanner is open. Do not show this at every blink
+	if (exception.reason == CameraAccessException.CAMERA_IN_USE)
+	{
+		return
+	}
+
 	// Get the reason
 	val reason = getReasonForCameraAccessFailure(context, exception)
 	val message = context.getString(R.string.error_message_unable_to_access_flashlight, reason)

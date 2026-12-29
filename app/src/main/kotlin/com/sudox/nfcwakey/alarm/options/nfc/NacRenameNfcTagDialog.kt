@@ -4,12 +4,14 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.widget.addTextChangedListener
+import android.widget.TextView
+import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.sudox.nfcwakey.R
 import com.sudox.nfcwakey.nfc.db.NacNfcTag
+import com.sudox.nfcwakey.view.calcAlpha
 import com.sudox.nfcwakey.view.dialog.NacBottomSheetDialogFragment
 import com.sudox.nfcwakey.view.quickToast
 import com.sudox.nfcwakey.view.setupInputLayoutColor
@@ -33,6 +35,22 @@ class NacRenameNfcTagDialog
 	 * List of NFC tags.
 	 */
 	var allNfcTags: List<NacNfcTag> = ArrayList()
+		set(value)
+		{
+			field = value
+			usedNames = value.map { it.name }
+		}
+
+	/**
+	 * Names that cannot be used.
+	 */
+	var usedNames: List<String> = emptyList()
+
+	/**
+	 * Texts, so that this dialog can name other things too.
+	 */
+	var titleId: Int = R.string.title_rename_nfc_tag
+	var messageId: Int = R.string.message_rename_nfc_tag
 
 	/**
 	 * Listener for when the NFC tag is saved.
@@ -52,6 +70,15 @@ class NacRenameNfcTagDialog
 	}
 
 	/**
+	 * Set whether the done button can be used. Spaces only are not a name.
+	 */
+	private fun setDoneUsability(doneButton: MaterialButton, name: CharSequence?)
+	{
+		doneButton.isEnabled = !name.isNullOrBlank()
+		doneButton.alpha = calcAlpha(doneButton.isEnabled)
+	}
+
+	/**
 	 * Called when the dialog view is created.
 	 */
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?)
@@ -68,24 +95,16 @@ class NacRenameNfcTagDialog
 		val doneButton: MaterialButton = view.findViewById(R.id.done_nfc_tag)
 		val cancelButton: MaterialButton = view.findViewById(R.id.cancel_nfc_tag)
 
+		// Setup the texts
+		view.findViewById<TextView>(R.id.rename_title).setText(titleId)
+		view.findViewById<TextView>(R.id.rename_message).setText(messageId)
+
 		// Setup the input layout
 		inputLayout.setupInputLayoutColor(context, sharedPreferences)
 
-		// Listener for when the text in the EditText changes
-		editText.addTextChangedListener{
-
-			// Make sure the editable is valid and has text
-			if (it?.isNotEmpty() == true)
-			{
-				doneButton.isEnabled = true
-				doneButton.alpha = 1.0f
-			}
-			// Editable is null or does not have a name entered
-			else
-			{
-				doneButton.isEnabled = false
-				doneButton.alpha = 0.4f
-			}
+		// The done button can only be used when there is a name
+		editText.doAfterTextChanged {
+			setDoneUsability(doneButton, it)
 		}
 
 		// Setup the done button
@@ -95,7 +114,7 @@ class NacRenameNfcTagDialog
 			val name = editText.text.toString().trim()
 
 			// Check if the NFC tag name already exists
-			if (allNfcTags.any { it.name == name })
+			if (name in usedNames)
 			{
 				// Show an error toast
 				quickToast(requireContext(), R.string.error_message_nfc_name_exists)
@@ -109,6 +128,9 @@ class NacRenameNfcTagDialog
 			dismiss()
 
 		})
+
+		// There is no name yet
+		setDoneUsability(doneButton, editText.text)
 
 		// Setup the cancel button
 		setupSecondaryButton(cancelButton)

@@ -11,16 +11,18 @@
 
 	<!-- Title -->
 	<TextView
+		android:id="@+id/delete_title"
 		style="@style/Widget.TextView.Primary"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:textSize="@dimen/tsz_large"
-		android:fontFamily="sans-serif-medium"
+		android:fontFamily="@font/text_medium"
 		android:text="@string/title_delete_nfc_tag"
 		/>
 
 	<!-- Description -->
 	<TextView
+		android:id="@+id/delete_message"
 		style="@style/Widget.TextView.Primary"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"

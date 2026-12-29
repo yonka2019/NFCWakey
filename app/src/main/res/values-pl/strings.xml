@@ -306,7 +306,6 @@
 	<string name="title_style">Styl</string>
 	<string name="title_tweaks">Udoskonalenia</string>
 	<string name="title_misc">Różnorodny</string>
-	<string name="title_new_screen">Nowy ekran</string>
 	<string name="title_show_alarm_name">Pokaż nazwę alarmu</string>
 	<string name="title_show_current_date_and_time">Pokaż aktualną datę i godzinę</string>
 	<string name="title_show_music_info">Pokaż informacje o muzyce</string>
@@ -343,9 +342,7 @@
 	<string name="description_onboarding_how_to_copy_and_delete">Przesuń alarm w prawo, aby skopiować, lub w lewo, aby usunąć.</string>
 	<string name="description_onboarding_how_to_get_more_options">Naciśnij i przytrzymaj niemal dowolny przycisk w rozszerzonym alarmie, aby uzyskać dostęp do większej liczby opcji. Możesz nawet wypróbować tę funkcję na karcie alarmu, aby uzyskać opcje takie jak „Pomiń następny alarm” i inne.</string>
 	<string name="description_onboarding_how_to_change_appearance">Przejdź do Ustawienia > Wygląd, aby znaleźć wszystkie opcje personalizacji i dostosować wygląd aplikacji do swoich potrzeb.</string>
-	<string name="description_slide_to_snooze">Przesuń, aby drzemać</string>
 	<string name="description_slide_to_dismiss">Przesuń, aby zamknąć</string>
-	<string name="description_alarm_activity">Zeskanuj znacznik NFC, aby wyłączyć alarm.</string>
 	<string name="description_no_notification">Nie pokazuj powiadomień.</string>
 	<string name="description_upcoming_reminder">Przypomnienie o nadchodzących alarmach, które mają być aktywne.</string>
 	<string name="description_active_alarm">Alarmy, które są aktualnie aktywne.</string>
@@ -398,8 +395,6 @@
 	<string name="description_setting_import_export">Importuj lub eksportuj wszystkie zapisane dane</string>
 	<string name="description_toggle_alarms_with_airplane_mode_on">Wyłączenie wszystkich alarmów z powodu zmiany trybu samolotowego.</string>
 	<string name="description_toggle_alarms_with_airplane_mode_off">Włączenie wszystkich alarmów z powodu zmiany trybu samolotowego.</string>
-	<string name="description_use_new_screen_true">Skorzystaj z nowego ekranu alarmu, na którym możesz włączyć drzemkę lub wyłączyć alarm, przesuwając palcem.</string>
-	<string name="description_use_new_screen_false">Nie korzystaj z nowego ekranu alarmu. Użyj oryginalnego ekranu z prostymi przyciskami do drzemki lub wyłączenia alarmu.</string>
 	<string name="description_alarm_screen_show_alarm_name_true">Pokaż nazwę alarmu na ekranie alarmu.</string>
 	<string name="description_alarm_screen_show_alarm_name_false">Nie pokazuj nazwy alarmu.</string>
 	<string name="description_alarm_screen_show_current_date_and_time_true">Wyświetla aktualną datę i godzinę na ekranie alarmu.</string>
@@ -471,10 +466,7 @@
 	<string name="cd_request_permission_schedule_exact_alarm">Prośba o zaplanowanie dokładnych alarmów.</string>
 	<string name="cd_request_permission_system_alert_window">Poproś o pozwolenie na wyświetlanie aplikacji nad innymi aplikacjami.</string>
 	<string name="cd_whats_new">Lista nowości w tej wersji aplikacji.</string>
-	<string name="cd_alarm_slider_arrow">Kierunek przesuwania palcem.</string>
 	<string name="cd_dismiss_alarm">Wyłącz alarm.</string>
-	<string name="cd_snooze_alarm">Wyłącz drzemkę.</string>
-	<string name="cd_current_alarm_media_playing">Aktualnie odtwarzany alarm multimedialny.</string>
 	<string name="cd_skip_next_alarm">Pomiń następny alarm.</string>
 	<string name="cd_delete_alarm_after_dismissed">Usuń alarm po jego odrzuceniu.</string>
 	<string name="cd_clock_widget_alarm_icon">Następny alarm</string>

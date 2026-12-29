@@ -306,7 +306,6 @@
 	<string name="title_style">Stil</string>
 	<string name="title_tweaks">İnce Ayarlar</string>
 	<string name="title_misc">Çeşitli</string>
-	<string name="title_new_screen">Yeni ekran</string>
 	<string name="title_show_alarm_name">Alarm adını göster</string>
 	<string name="title_show_current_date_and_time">Geçerli tarih ve saati göster</string>
 	<string name="title_show_music_info">Müzik bilgilerini göster</string>
@@ -343,9 +342,7 @@
 	<string name="description_onboarding_how_to_copy_and_delete">Alarmı kopyalamak için sağa, silmek için sola kaydırın.</string>
 	<string name="description_onboarding_how_to_get_more_options">Genişletilmiş bir alarmda neredeyse herhangi bir düğmeye uzun süre basarak daha fazla seçeneğe erişebilirsiniz. Hatta "Sonraki alarmı atla" gibi seçeneklere erişmek için alarm kartında bile deneyebilirsiniz.</string>
 	<string name="description_onboarding_how_to_change_appearance">Ayarlar > Görünüm bölümüne giderek tüm özelleştirme seçeneklerini bulabilir ve uygulamanın istediğiniz gibi görünmesini sağlayabilirsiniz.</string>
-	<string name="description_slide_to_snooze">Erteleme düğmesine kaydırın</string>
 	<string name="description_slide_to_dismiss">Kapatmak için kaydırın</string>
-	<string name="description_alarm_activity">Alarmı kapatmak için NFC etiketini tarayın.</string>
 	<string name="description_no_notification">Bildirimleri gösterme.</string>
 	<string name="description_upcoming_reminder">Yakında aktif hale gelecek olan alarmlar için hatırlatma.</string>
 	<string name="description_active_alarm">Şu anda aktif olan alarmlar.</string>
@@ -398,8 +395,6 @@
 	<string name="description_setting_import_export">Kaydedilmiş tüm verilerinizi içe veya dışa aktarın.</string>
 	<string name="description_toggle_alarms_with_airplane_mode_on">Uçak modu değişikliği nedeniyle tüm alarmlar devre dışı bırakılıyor.</string>
 	<string name="description_toggle_alarms_with_airplane_mode_off">Uçak modu değişikliği nedeniyle tüm alarmlar etkinleştiriliyor.</string>
-	<string name="description_use_new_screen_true">Alarmı ertelemek veya kapatmak için kaydırma hareketi yapabileceğiniz yeni alarm ekranını kullanın.</string>
-	<string name="description_use_new_screen_false">Yeni alarm ekranını kullanmayın. Alarmı ertelemek veya kapatmak için basit düğmelere sahip orijinal ekranı kullanın.</string>
 	<string name="description_alarm_screen_show_alarm_name_true">Alarm ekranında alarm adını göster.</string>
 	<string name="description_alarm_screen_show_alarm_name_false">Alarm adını göstermeyin.</string>
 	<string name="description_alarm_screen_show_current_date_and_time_true">Alarm ekranında geçerli tarih ve saati göster.</string>
@@ -471,10 +466,7 @@
 	<string name="cd_request_permission_schedule_exact_alarm">Kesin alarm saatlerini planlama talebi.</string>
 	<string name="cd_request_permission_system_alert_window">Uygulamayı diğer uygulamaların üzerinde görüntülemek için izin isteyin.</string>
 	<string name="cd_whats_new">Uygulamanın bu sürümünde yeni olan öğelerin listesi.</string>
-	<string name="cd_alarm_slider_arrow">Parmak hareketinizi yönlendirmek için.</string>
 	<string name="cd_dismiss_alarm">Alarmı kapatın.</string>
-	<string name="cd_snooze_alarm">Alarmı ertele.</string>
-	<string name="cd_current_alarm_media_playing">Şu anda oynatılan alarm medyası.</string>
 	<string name="cd_skip_next_alarm">Sonraki alarmı atla.</string>
 	<string name="cd_delete_alarm_after_dismissed">Alarm kapatıldıktan sonra silin.</string>
 	<string name="cd_clock_widget_alarm_icon">Sonraki alarm</string>

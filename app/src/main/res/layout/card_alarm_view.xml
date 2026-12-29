@@ -53,7 +53,7 @@
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
 					android:layout_marginStart="@dimen/nudge"
-					android:fontFamily="sans-serif-medium"
+					android:fontFamily="@font/text_medium"
 					android:textSize="@dimen/tsz_normal"
 					/>
 			</LinearLayout> <!-- Time -->
@@ -306,7 +306,7 @@
 				<include layout="@layout/nac_day_of_week" />
 			</LinearLayout>
 
-			<!-- Repeat, Vibrate, NFC, Flashlight -->
+			<!-- Repeat, Vibrate, NFC, QR, Flashlight -->
 			<LinearLayout
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
@@ -348,6 +348,17 @@
 					app:icon="@drawable/nfc_32"
 					/>
 
+				<!-- QR -->
+				<com.google.android.material.button.MaterialButton
+					style="@style/My.Alarm.ToggleButtons"
+					android:id="@+id/nac_qr"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_weight="1"
+					android:text="@string/title_alarm_qr"
+					app:icon="@drawable/qr_code_32"
+					/>
+
 				<!-- Flashlight -->
 				<com.google.android.material.button.MaterialButton
 					style="@style/My.Alarm.ToggleButtons"
@@ -358,7 +369,7 @@
 					android:text="@string/action_alarm_option_flashlight"
 					app:icon="@drawable/flashlight_on_32"
 					/>
-			</LinearLayout> <!-- Repeat, Vibrate, NFC, Flashlight -->
+			</LinearLayout> <!-- Repeat, Vibrate, NFC, QR, Flashlight -->
 
 			<!-- Media -->
 			<com.google.android.material.button.MaterialButton
@@ -432,7 +443,7 @@
 						android:layout_width="wrap_content"
 						android:layout_height="wrap_content"
 						android:layout_marginHorizontal="@dimen/tiny"
-						android:fontFamily="sans-serif-medium"
+						android:fontFamily="@font/text_medium"
 						android:textColor="@color/white_dull"
 						android:textSize="@dimen/tsz_caption"
 						android:text="@string/title_options"

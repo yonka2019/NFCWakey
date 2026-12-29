@@ -530,10 +530,8 @@ open class NacScanNfcTagDialog
 	 */
 	override fun setupExtraButtons(alarm: NacAlarm)
 	{
-		// Get the views
+		// Get the button
 		val useAnyButton: MaterialButton = dialog!!.findViewById(R.id.use_any_nfc_tag_button)
-		val cancelButton: MaterialButton = dialog!!.findViewById(R.id.cancel_button)
-		val parentView: LinearLayout = useAnyButton.parent as LinearLayout
 
 		// Get the visibility. If the alarm does not have any NFC tags set, then it
 		// does not need to be shown
@@ -547,12 +545,6 @@ open class NacScanNfcTagDialog
 		{
 			return
 		}
-
-		// Swap views
-		parentView.removeView(cancelButton)
-		parentView.removeView(useAnyButton)
-		parentView.addView(useAnyButton)
-		parentView.addView(cancelButton)
 
 		// Setup the button
 		setupSecondaryButton(useAnyButton, listener = { onUseAnyNfcTagClicked(alarm) })

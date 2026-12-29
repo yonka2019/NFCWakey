@@ -116,7 +116,7 @@ open class NacBaseCardTouchHelperCallback<T: NacAlarm>(
 	 */
 	override fun getMovementFlags(rv: RecyclerView, vh: RecyclerView.ViewHolder): Int
 	{
-		return makeMovementFlags(0, LEFT or RIGHT)
+		return makeMovementFlags(0, if (getCardHolder(vh).canSwipe) LEFT or RIGHT else 0)
 	}
 
 	/**

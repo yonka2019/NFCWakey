@@ -36,6 +36,8 @@ import com.sudox.nfcwakey.nfc.getNfcTagsForDismissing
 import com.sudox.nfcwakey.nfc.shouldUseNfc
 import com.sudox.nfcwakey.nfc.toNfcIdList
 import com.sudox.nfcwakey.nfc.toNfcIdString
+import com.sudox.nfcwakey.qr.NacQrScanDialog
+import com.sudox.nfcwakey.qr.matchesQr
 import com.sudox.nfcwakey.shared.NacSharedPreferences
 import com.sudox.nfcwakey.statistics.NacAlarmStatisticRepository
 import com.sudox.nfcwakey.statistics.calcWakeStreak
@@ -45,6 +47,7 @@ import com.sudox.nfcwakey.system.bindToService
 import com.sudox.nfcwakey.system.broadcasts.shutdown.NacShutdownBroadcastReceiver
 import com.sudox.nfcwakey.system.enableActivityAlias
 import com.sudox.nfcwakey.system.getAlarm
+import com.sudox.nfcwakey.system.media.NacAudioAttributes
 import com.sudox.nfcwakey.system.registerMyReceiver
 import com.sudox.nfcwakey.system.registerMyShutdownBroadcastReceiver
 import com.sudox.nfcwakey.system.unregisterMyReceiver
@@ -135,6 +138,11 @@ class NacActiveAlarmActivity
 	private var wasKeyguardDismissRequested: Boolean = false
 
 	/**
+	 * Whether the camera does not work, so the QR code cannot be scanned.
+	 */
+	private var isCameraBroken: Boolean = false
+
+	/**
 	 * Shutdown broadcast receiver.
 	 */
 	private val shutdownBroadcastReceiver: NacShutdownBroadcastReceiver = NacShutdownBroadcastReceiver()
@@ -187,6 +195,14 @@ class NacActiveAlarmActivity
 			{
 				// Dismiss the alarm service
 				service?.dismiss()
+			}
+
+			/**
+			 * QR code should be scanned.
+			 */
+			override fun onScanQr()
+			{
+				showQrScanner()
 			}
 
 		}
@@ -313,12 +329,17 @@ class NacActiveAlarmActivity
 
 		// Set the alarm from the bundle
 		setAlarm(savedInstanceState)
+		isCameraBroken = savedInstanceState?.getBoolean(CAMERA_BROKEN_BUNDLE_NAME) == true
 
 		// Setup
 		requestWindowFeature(Window.FEATURE_NO_TITLE)
 		enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
 		setupAlarmScreen()
 		setupScreenOn()
+
+		// The volume buttons change the volume of the alarm, not of the media. The service
+		// watches it to dismiss or snooze
+		volumeControlStream = NacAudioAttributes(this, alarm).stream
 		onBackPressedDispatcher.addCallback(this, onBackPressedCallback)
 
 		// Register device unlocked receiver
@@ -507,6 +528,8 @@ class NacActiveAlarmActivity
 		// Super
 		super.onSaveInstanceState(outState)
 
+		outState.putBoolean(CAMERA_BROKEN_BUNDLE_NAME, isCameraBroken)
+
 		// Save the alarm to the save instance state
 		if (alarm != null)
 		{
@@ -601,24 +624,8 @@ class NacActiveAlarmActivity
 	 */
 	private fun setupAlarmScreen()
 	{
-		// New alarm screen
-		if (sharedPreferences.shouldUseNewAlarmScreen)
-		{
-			// Set the screen view
-			setContentView(R.layout.act_alarm_new)
-
-			// Set the layout handler
-			layoutHandler = NacSwipeLayoutHandler(this, alarm, onAlarmActionListener)
-		}
-		// Original alarm screen
-		else
-		{
-			// Set the screen view
-			setContentView(R.layout.act_alarm)
-
-			// Set the layout handler
-			layoutHandler = NacOriginalLayoutHandler(this, alarm, onAlarmActionListener)
-		}
+		setContentView(R.layout.act_alarm)
+		layoutHandler = NacActiveAlarmLayoutHandler(this, alarm, onAlarmActionListener, isCameraBroken)
 	}
 
 	/**
@@ -747,6 +754,49 @@ class NacActiveAlarmActivity
 	}
 
 	/**
+	 * Show the camera to scan a QR code.
+	 */
+	private fun showQrScanner()
+	{
+		// Already shown
+		if (supportFragmentManager.isStateSaved
+			|| (supportFragmentManager.findFragmentByTag(NacQrScanDialog.TAG) != null))
+		{
+			return
+		}
+
+		val dialog = NacQrScanDialog()
+
+		dialog.onQrScanListener = object : NacQrScanDialog.OnQrScanListener
+		{
+			override fun onQrScanned(value: String): String?
+			{
+				if (alarm?.matchesQr(value) != true)
+				{
+					NacLog.i("Wrong QR code scanned")
+					return getString(R.string.message_qr_wrong)
+				}
+
+				NacLog.i("Dismissing the active alarm service with QR")
+				NacActiveAlarmService.dismissAlarmService(this@NacActiveAlarmActivity, alarm)
+				return null
+			}
+
+			override fun onCameraBroken()
+			{
+				NacLog.w("Showing the normal dismiss button since the camera does not work")
+				quickToast(this@NacActiveAlarmActivity, R.string.message_qr_camera_broken)
+
+				// Build the screen again, now with the dismiss button
+				isCameraBroken = true
+				recreate()
+			}
+		}
+
+		dialog.show(supportFragmentManager, NacQrScanDialog.TAG)
+	}
+
+	/**
 	 * Start NFC.
 	 */
 	private fun startNfc()
@@ -816,6 +866,11 @@ class NacActiveAlarmActivity
 
 	companion object
 	{
+
+		/**
+		 * Name of the flag that the camera does not work.
+		 */
+		private const val CAMERA_BROKEN_BUNDLE_NAME = "NacCameraBrokenBundle"
 
 		/**
 		 * Stop the activity action.

@@ -98,6 +98,11 @@ class NacAlarmStatisticRepository @Inject constructor(
 	suspend fun deleteAllCreated(): Int = alarmCreatedStatisticDao.deleteAll()
 
 	/**
+	 * Delete the newest created alarm statistic.
+	 */
+	suspend fun deleteLastCreated(): Int = alarmCreatedStatisticDao.deleteLast()
+
+	/**
 	 * Delete all rows from the deleted alarm statistics table.
 	 *
 	 * @return The number of rows in the deleted alarm statistics table.

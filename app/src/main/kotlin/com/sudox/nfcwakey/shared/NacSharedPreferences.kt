@@ -57,6 +57,33 @@ internal fun isOldDefaultColor(key: String, value: Int): Boolean
 }
 
 /**
+ * Read a line of an exported CSV file: key, type and value. The value can have commas.
+ *
+ * @return Null when the line is damaged, or has a type this version does not know.
+ */
+internal fun parseCsvLine(line: String): Triple<String, String, String>?
+{
+	val parts = line.split(",", limit = 3)
+
+	if ((parts.size != 3) || parts[0].isEmpty())
+	{
+		return null
+	}
+
+	val (key, type, value) = parts
+	val isValid = when (type)
+	{
+		"Boolean" -> value.toBooleanStrictOrNull() != null
+		"Int" -> value.toIntOrNull() != null
+		"Float" -> value.toFloatOrNull() != null
+		"Long", "String" -> true
+		else -> false
+	}
+
+	return if (isValid) Triple(key, type, value) else null
+}
+
+/**
  * Container for the values of each preference.
  */
 class NacSharedPreferences(context: Context)
@@ -1376,6 +1403,12 @@ class NacSharedPreferences(context: Context)
 		}
 
 	/**
+	 * Index of the look of the alarm screen.
+	 */
+	val alarmScreen: Int
+		get() = instance.getInt(resources.getString(R.string.key_alarm_screen), 0)
+
+	/**
 	 * Whether the display next alarm should show time remaining for the next alarm.
 	 */
 	val nextAlarmFormat: Int
@@ -2062,24 +2095,6 @@ class NacSharedPreferences(context: Context)
 		}
 
 	/**
-	 * Whether to use the new alarm screen or not.
-	 */
-	var shouldUseNewAlarmScreen: Boolean
-		get()
-		{
-			val key = resources.getString(R.string.key_use_new_alarm_screen)
-			val defaultValue = resources.getBoolean(R.bool.default_use_new_alarm_screen)
-
-			return instance.getBoolean(key, defaultValue)
-		}
-		set(value)
-		{
-			val key = resources.getString(R.string.key_use_new_alarm_screen)
-
-			saveBoolean(key, value)
-		}
-
-	/**
 	 * Whether NFC is required or not for an alarm.
 	 */
 	var shouldUseNfc: Boolean
@@ -2096,6 +2111,20 @@ class NacSharedPreferences(context: Context)
 
 			saveBoolean(key, value)
 		}
+
+	/**
+	 * Whether a new alarm uses QR or not.
+	 */
+	var shouldUseQr: Boolean
+		get() = instance.getBoolean(resources.getString(R.string.key_default_alarm_qr_should_use_qr), false)
+		set(value) = saveBoolean(resources.getString(R.string.key_default_alarm_qr_should_use_qr), value)
+
+	/**
+	 * Keys of the codes that can dismiss a new alarm, separated by a comma.
+	 */
+	var qrCodeKeys: String
+		get() = instance.getString(resources.getString(R.string.key_default_alarm_qr_code_keys), "") ?: ""
+		set(value) = saveString(resources.getString(R.string.key_default_alarm_qr_code_keys), value)
 
 	/**
 	 * Whether NFC tags should be dismissed in order or not.
@@ -2614,10 +2643,15 @@ class NacSharedPreferences(context: Context)
 	}
 
 	/**
-	 * Copy shared preferences from a CSV file.
+	 * Copy shared preferences from a CSV file. Damaged lines are skipped.
+	 *
+	 * @return The number of lines that could be read.
 	 */
-	fun copyFromCsv(context: Context, file: File)
+	fun copyFromCsv(context: Context, file: File): Int
 	{
+		// Number of lines that could be read
+		var count = 0
+
 		// List of keys to ignore
 		val ignoreList = getCsvKeysToIgnore()
 
@@ -2631,9 +2665,11 @@ class NacSharedPreferences(context: Context)
 				// Read each line in the file
 				while (true)
 				{
-					// Read the key, type, and value from the line
+					// Read the key, type, and value from the line. The value can have commas
 					val line = reader.readLine() ?: break
-					val (key, type, value) = line.split(",")
+					val (key, type, value) = parseCsvLine(line) ?: continue
+
+					count++
 
 					// Check if key is in the ignore list
 					if (key in ignoreList)
@@ -2645,7 +2681,7 @@ class NacSharedPreferences(context: Context)
 					when (type)
 					{
 						"Boolean" -> saveBoolean(key, value.toBoolean())
-						"Float"   -> {}
+						"Float"   -> saveFloat(key, value.toFloat())
 						"Int"     ->
 						{
 							val number = value.toInt()
@@ -2665,6 +2701,8 @@ class NacSharedPreferences(context: Context)
 			}
 
 		}
+
+		return count
 	}
 
 	/**

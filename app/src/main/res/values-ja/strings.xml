@@ -306,7 +306,6 @@
 	<string name="title_style">スタイル</string>
 	<string name="title_tweaks">微調整</string>
 	<string name="title_misc">その他</string>
-	<string name="title_new_screen">新しい画面</string>
 	<string name="title_show_alarm_name">アラーム名を表示する</string>
 	<string name="title_show_current_date_and_time">現在の日付と時刻を表示します</string>
 	<string name="title_show_music_info">ショーの音楽情報</string>
@@ -343,9 +342,7 @@
 	<string name="description_onboarding_how_to_copy_and_delete">アラームを右にスワイプするとコピー、左にスワイプすると削除できます。</string>
 	<string name="description_onboarding_how_to_get_more_options">拡張アラームのほぼすべてのボタンを長押しすると、より多くのオプションにアクセスできます。アラームカードで試してみると、「次のアラームをスキップ」などのオプションが表示されます。</string>
 	<string name="description_onboarding_how_to_change_appearance">設定＞外観に移動すると、すべてのカスタマイズオプションが表示され、アプリを思い通りに表示させることができます。</string>
-	<string name="description_slide_to_snooze">スワイプしてスヌーズ</string>
 	<string name="description_slide_to_dismiss">スライドして閉じる</string>
-	<string name="description_alarm_activity">NFCタグをスキャンしてアラームを解除してください。</string>
 	<string name="description_no_notification">通知を表示しない。</string>
 	<string name="description_upcoming_reminder">まもなく作動するアラームに関するリマインダーです。</string>
 	<string name="description_active_alarm">現在作動中のアラーム。</string>
@@ -398,8 +395,6 @@
 	<string name="description_setting_import_export">保存したすべてのデータをインポートまたはエクスポートする</string>
 	<string name="description_toggle_alarms_with_airplane_mode_on">機内モード変更に伴い、すべてのアラームを無効にします。</string>
 	<string name="description_toggle_alarms_with_airplane_mode_off">機内モード変更に伴うすべてのアラームを有効にします。</string>
-	<string name="description_use_new_screen_true">新しいアラーム画面では、スワイプ操作でアラームをスヌーズしたり解除したりできます。</string>
-	<string name="description_use_new_screen_false">新しいアラーム画面は使用しないでください。アラームのスヌーズや解除には、シンプルなボタンを備えた従来の画面を使用してください。</string>
 	<string name="description_alarm_screen_show_alarm_name_true">アラーム画面にアラーム名を表示する。</string>
 	<string name="description_alarm_screen_show_alarm_name_false">アラーム名を表示しないでください。</string>
 	<string name="description_alarm_screen_show_current_date_and_time_true">アラーム画面に現在の日時を表示する。</string>
@@ -471,10 +466,7 @@
 	<string name="cd_request_permission_schedule_exact_alarm">正確なアラーム時刻を設定するようリクエストします。</string>
 	<string name="cd_request_permission_system_alert_window">他のアプリの上にアプリを表示する許可を要求します。</string>
 	<string name="cd_whats_new">このバージョンのアプリで新しく追加されたアイテムの一覧です。</string>
-	<string name="cd_alarm_slider_arrow">指をスワイプする方向。</string>
 	<string name="cd_dismiss_alarm">警報を解除してください。</string>
-	<string name="cd_snooze_alarm">アラームをスヌーズする。</string>
-	<string name="cd_current_alarm_media_playing">現在再生中のアラームメディア。</string>
 	<string name="cd_skip_next_alarm">次のアラームをスキップします。</string>
 	<string name="cd_delete_alarm_after_dismissed">アラームを解除したら削除してください。</string>
 	<string name="cd_clock_widget_alarm_icon">次のアラーム</string>

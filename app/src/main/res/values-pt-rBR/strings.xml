@@ -306,7 +306,6 @@
 	<string name="title_style">Estilo</string>
 	<string name="title_tweaks">Ajustes</string>
 	<string name="title_misc">Variado</string>
-	<string name="title_new_screen">Nova tela</string>
 	<string name="title_show_alarm_name">Mostrar nome do alarme</string>
 	<string name="title_show_current_date_and_time">Mostrar data e hora atuais</string>
 	<string name="title_show_music_info">Mostrar informações da música</string>
@@ -343,9 +342,7 @@
 	<string name="description_onboarding_how_to_copy_and_delete">Deslize um alarme para a direita para copiar e para a esquerda para excluir.</string>
 	<string name="description_onboarding_how_to_get_more_options">Pressione e segure quase qualquer botão em um alarme expandido para acessar mais opções. Você pode até experimentar em um cartão de alarme para obter opções como "Pular o próximo alarme" e muito mais.</string>
 	<string name="description_onboarding_how_to_change_appearance">Acesse Configurações > Aparência para encontrar todas as opções de personalização e deixar o aplicativo com a aparência que você deseja.</string>
-	<string name="description_slide_to_snooze">Deslize para adiar</string>
 	<string name="description_slide_to_dismiss">Deslize para descartar</string>
-	<string name="description_alarm_activity">Escaneie a etiqueta NFC para ignorar o alarme.</string>
 	<string name="description_no_notification">Não mostrar notificações.</string>
 	<string name="description_upcoming_reminder">Lembrete para os próximos alarmes que estão prestes a serem ativados.</string>
 	<string name="description_active_alarm">Alarmes que estão ativos no momento.</string>
@@ -398,8 +395,6 @@
 	<string name="description_setting_import_export">Importe ou exporte todos os seus dados salvos</string>
 	<string name="description_toggle_alarms_with_airplane_mode_on">Desativando todos os alarmes devido à mudança para o modo avião.</string>
 	<string name="description_toggle_alarms_with_airplane_mode_off">Ativar todos os alarmes devido à mudança para o modo avião.</string>
-	<string name="description_use_new_screen_true">Use a nova tela de alarme, onde você desliza para adiar ou ignorar o alarme.</string>
-	<string name="description_use_new_screen_false">Não use a nova tela de alarme. Use a tela original com botões simples para adiar ou dispensar o alarme.</string>
 	<string name="description_alarm_screen_show_alarm_name_true">Mostrar o nome do alarme na tela de alarme.</string>
 	<string name="description_alarm_screen_show_alarm_name_false">Não mostrar o nome do alarme.</string>
 	<string name="description_alarm_screen_show_current_date_and_time_true">Exiba a data e a hora atuais na tela de alarme.</string>
@@ -471,10 +466,7 @@
 	<string name="cd_request_permission_schedule_exact_alarm">Solicitar agendamento de alarmes exatos.</string>
 	<string name="cd_request_permission_system_alert_window">Solicitar permissão para exibir o aplicativo sobre outros aplicativos.</string>
 	<string name="cd_whats_new">Lista de itens novos nesta versão do aplicativo.</string>
-	<string name="cd_alarm_slider_arrow">Direção para deslizar o dedo.</string>
 	<string name="cd_dismiss_alarm">Ignore o alarme.</string>
-	<string name="cd_snooze_alarm">Adie o alarme.</string>
-	<string name="cd_current_alarm_media_playing">A mídia de alarme atual que está sendo reproduzida.</string>
 	<string name="cd_skip_next_alarm">Pular próximo alarme.</string>
 	<string name="cd_delete_alarm_after_dismissed">Excluir alarme após ele ser descartado.</string>
 	<string name="cd_clock_widget_alarm_icon">Próximo alarme</string>

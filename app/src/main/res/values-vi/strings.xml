@@ -306,7 +306,6 @@
 	<string name="title_style">Phong cách</string>
 	<string name="title_tweaks">Tinh chỉnh</string>
 	<string name="title_misc">Khác</string>
-	<string name="title_new_screen">Màn hình mới</string>
 	<string name="title_show_alarm_name">Hiển thị tên cảnh báo</string>
 	<string name="title_show_current_date_and_time">Hiển thị ngày và giờ hiện tại</string>
 	<string name="title_show_music_info">Hiển thị thông tin âm nhạc</string>
@@ -343,9 +342,7 @@
 	<string name="description_onboarding_how_to_copy_and_delete">Vuốt báo thức sang phải để sao chép và sang trái để xóa.</string>
 	<string name="description_onboarding_how_to_get_more_options">Nhấn giữ vào hầu hết mọi nút trong cửa sổ báo thức mở rộng để truy cập thêm tùy chọn. Bạn thậm chí có thể thử trên thẻ báo thức để có các tùy chọn như "Bỏ qua báo thức tiếp theo" và nhiều hơn nữa.</string>
 	<string name="description_onboarding_how_to_change_appearance">Vào Cài đặt > Giao diện để tìm tất cả các tùy chọn tùy chỉnh và thiết lập giao diện ứng dụng theo ý muốn của bạn.</string>
-	<string name="description_slide_to_snooze">Trượt để báo lại</string>
 	<string name="description_slide_to_dismiss">Trượt để loại bỏ</string>
-	<string name="description_alarm_activity">Quét thẻ NFC để loại bỏ cảnh báo.</string>
 	<string name="description_no_notification">Không hiển thị thông báo.</string>
 	<string name="description_upcoming_reminder">Lời nhắc về các báo thức sắp hoạt động.</string>
 	<string name="description_active_alarm">Báo động hiện đang hoạt động.</string>
@@ -396,10 +393,8 @@
 	<string name="description_setting_manage_nfc_tags">Xóa hoặc đổi tên các thẻ NFC đã lưu</string>
 	<string name="description_setting_support">Hỗ trợ sẽ được đánh giá rất cao, nhưng không có áp lực! Ứng dụng này sẽ luôn miễn phí</string>
 	<string name="description_setting_import_export">Nhập hoặc xuất tất cả dữ liệu đã lưu của bạn</string>
-	<string name="description_use_new_screen_true">Sử dụng màn hình báo thức mới, nơi bạn vuốt để báo lại hoặc loại bỏ báo thức.</string>
 	<string name="description_toggle_alarms_with_airplane_mode_on">Tắt tất cả báo thức do chuyển sang chế độ máy bay.</string>
 	<string name="description_toggle_alarms_with_airplane_mode_off">Kích hoạt tất cả các cảnh báo do thay đổi chế độ máy bay.</string>
-	<string name="description_use_new_screen_false">Không sử dụng màn hình báo động mới. Sử dụng màn hình gốc với các nút đơn giản để báo lại hoặc tắt báo thức.</string>
 	<string name="description_alarm_screen_show_alarm_name_true">Hiển thị tên cảnh báo trên màn hình cảnh báo.</string>
 	<string name="description_alarm_screen_show_alarm_name_false">Không hiển thị tên cảnh báo.\n</string>
 	<string name="description_alarm_screen_show_current_date_and_time_true">Hiển thị ngày giờ hiện tại trên màn hình báo thức.</string>
@@ -471,10 +466,7 @@
 	<string name="cd_request_permission_schedule_exact_alarm">Yêu cầu lên lịch báo động chính xác.</string>
 	<string name="cd_request_permission_system_alert_window">Yêu cầu cấp quyền hiển thị ứng dụng lên trên các ứng dụng khác.</string>
 	<string name="cd_whats_new">Danh sách các mục mới trong phiên bản ứng dụng này.</string>
-	<string name="cd_alarm_slider_arrow">Hướng để vuốt ngón tay của bạn.</string>
 	<string name="cd_dismiss_alarm">Loại bỏ báo động.</string>
-	<string name="cd_snooze_alarm">Báo lại báo thức.</string>
-	<string name="cd_current_alarm_media_playing">Phương tiện báo động hiện tại đang phát.</string>
 	<string name="cd_skip_next_alarm">Bỏ qua báo thức tiếp theo.</string>
 	<string name="cd_delete_alarm_after_dismissed">Xóa báo thức sau khi nó đã tắt.</string>
 	<string name="cd_clock_widget_alarm_icon">Báo động tiếp theo</string>

@@ -70,6 +70,9 @@
 			android:id="@+id/action_nacMainSettingFragment_to_nacNfcTagSettingFragment"
 			app:destination="@id/nacNfcTagSettingFragment" />
 		<action
+			android:id="@+id/action_nacMainSettingFragment_to_nacQrCodeSettingFragment"
+			app:destination="@id/nacQrCodeSettingFragment" />
+		<action
 			android:id="@+id/action_nacMainSettingFragment_to_nacAboutSettingFragment"
 			app:destination="@id/nacAboutSettingFragment" />
 		<action
@@ -92,6 +95,10 @@
 		android:id="@+id/nacNfcTagSettingFragment"
 		android:name="com.sudox.nfcwakey.settings.nfc.NacNfcTagSettingFragment"
 		android:label="@string/title_setting_manage_nfc_tags" />
+	<fragment
+		android:id="@+id/nacQrCodeSettingFragment"
+		android:name="com.sudox.nfcwakey.settings.qr.NacQrCodeSettingFragment"
+		android:label="@string/title_setting_manage_qr_codes" />
 	<fragment
 		android:id="@+id/nacStatisticsFragment"
 		android:name="com.sudox.nfcwakey.statistics.NacStatisticsFragment"

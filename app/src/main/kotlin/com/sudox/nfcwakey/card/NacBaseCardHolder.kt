@@ -38,6 +38,12 @@ abstract class NacBaseCardHolder<T: NacAlarm>(val root: View)
 	val deleteSwipeView: RelativeLayout? = root.findViewById(R.id.nac_swipe_delete)
 
 	/**
+	 * Whether the card can be swiped now. Not while a slider on it is touched.
+	 */
+	var canSwipe: Boolean = true
+		protected set
+
+	/**
 	 * Hide the swipe views.
 	 */
 	protected fun hideSwipeViews()

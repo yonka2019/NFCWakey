@@ -181,12 +181,10 @@
 	<com.sudox.nfcwakey.settings.preference.NacPreferenceCategory
 		android:title="@string/title_alarm_screen">
 
-		<com.sudox.nfcwakey.settings.preference.NacSwitchPreference
-			android:title="@string/title_new_screen"
-			android:key="@string/key_use_new_alarm_screen"
-			android:summaryOn="@string/description_use_new_screen_true"
-			android:summaryOff="@string/description_use_new_screen_false"
-			android:defaultValue="@bool/default_use_new_alarm_screen"
+		<com.sudox.nfcwakey.alarm.options.alarmscreen.NacAlarmScreenPreference
+			android:title="@string/title_look"
+			android:key="@string/key_alarm_screen"
+			android:defaultValue="0"
 			app:allowDividerAbove="false"
 			app:allowDividerBelow="false"
 			/>

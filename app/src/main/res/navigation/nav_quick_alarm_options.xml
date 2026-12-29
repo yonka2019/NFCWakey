@@ -21,6 +21,10 @@
         android:name="com.sudox.nfcwakey.alarm.options.sinric.NacSinricDialog"
         android:label="NacSinricDialog" />
     <dialog
+        android:id="@+id/nacQrDialog2"
+        android:name="com.sudox.nfcwakey.alarm.options.qr.NacQrDialog"
+        android:label="NacQrDialog" />
+    <dialog
         android:id="@+id/nacScanNfcTagDialog2"
         android:name="com.sudox.nfcwakey.alarm.options.nfc.NacScanNfcTagDialog"
         android:label="NacScanNfcTagDialog" >

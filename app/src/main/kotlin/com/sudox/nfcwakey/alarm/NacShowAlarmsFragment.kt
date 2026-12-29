@@ -1,8 +1,10 @@
 package com.sudox.nfcwakey.alarm
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
 import android.provider.AlarmClock
@@ -10,11 +12,14 @@ import android.view.LayoutInflater
 import android.view.MenuInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.OptIn
+import androidx.core.content.ContextCompat
 import androidx.core.view.MenuCompat
 import androidx.core.view.get
 import androidx.core.view.isNotEmpty
 import androidx.core.view.size
+import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -69,6 +74,7 @@ import com.sudox.nfcwakey.card.NacCardLayoutManager
 import com.sudox.nfcwakey.log.NacLog
 import com.sudox.nfcwakey.main.NacMainActivity
 import com.sudox.nfcwakey.nfc.NacNfcTagViewModel
+import com.sudox.nfcwakey.qr.needsQr
 import com.sudox.nfcwakey.shared.NacSharedPreferences
 import com.sudox.nfcwakey.statistics.NacAlarmStatisticViewModel
 import com.sudox.nfcwakey.system.NacBundle.BUNDLE_INTENT_ACTION
@@ -119,6 +125,12 @@ class NacShowAlarmsFragment
 	 * NFC tag view model.
 	 */
 	private val nfcTagViewModel: NacNfcTagViewModel by viewModels()
+
+	/**
+	 * Ask for the camera, to scan QR codes. When denied, the scanner asks again.
+	 */
+	private val requestCamera =
+		registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
 	/**
 	 * Shared preferences.
@@ -178,6 +190,17 @@ class NacShowAlarmsFragment
 	 * the alarm that resulted from the copy.
 	 */
 	private var recentlyCopiedAlarmIds: Pair<Long, Long>? = null
+
+	/**
+	 * The IDs of alarms that were deleted here. They must not be scheduled again, for example
+	 * by a dialog that is still open.
+	 */
+	private val deletedAlarmIds: MutableSet<Long> = HashSet()
+
+	/**
+	 * The ID of the alarm that was added with the add button and is not shown yet.
+	 */
+	private var newAlarmId: Long? = null
 
 	/**
 	 * Handler to refresh next alarm message.
@@ -287,8 +310,23 @@ class NacShowAlarmsFragment
 	}
 
 	/**
-	 * Setup the app version if it is not already setup.
+	 * Remove an alarm that was just added, since its time dialog was canceled.
 	 */
+	private fun cancelNewAlarm(alarm: NacAlarm)
+	{
+		NacLog.i("Canceling new alarm")
+
+		deletedAlarmIds.add(alarm.id)
+		alarmViewModel.expandedAlarmIds.remove(alarm.id)
+		alarmViewModel.delete(alarm)
+		statisticViewModel.deleteLastCreated()
+
+		context?.let {
+			NacScheduler.cancel(it, alarm)
+			refreshAllWidgets(it)
+		}
+	}
+
 	/**
 	 * Copy an alarm and add it to the database.
 	 *
@@ -321,6 +359,12 @@ class NacShowAlarmsFragment
 
 		// Get the local media path
 		val localMediaPath = alarm.localMediaPath
+
+		deletedAlarmIds.add(alarm.id)
+
+		// The time dialog of a new copy can already be open when Undo is tapped
+		(parentFragmentManager.findFragmentByTag(NacDateAndTimePickerDialog.TAG) as? DialogFragment)
+			?.dismissAllowingStateLoss()
 
 		// Delete the alarm, save the stats, and cancel the alarm
 		alarmViewModel.delete(alarm)
@@ -439,11 +483,17 @@ class NacShowAlarmsFragment
 		alarmViewModel.recyclerViewState = recyclerView.layoutManager?.onSaveInstanceState()
 		alarmViewModel.sortOrderedAlarmIds = alarmCardAdapter.currentList.map { it.id }
 
-		// Clear the alarm options dialogs
-		var i = 0
-		while (navController.popBackStack() && i < 3)
+		// Clear the alarm options dialogs. The QR dialog stays, because asking for the camera,
+		// sharing and printing also pause this page
+		val isQrDialogShown = navController.currentDestination?.id in setOf(R.id.nacQrDialog, R.id.nacQrDialog2)
+
+		if (!isQrDialogShown || requireActivity().isChangingConfigurations)
 		{
-			i++
+			var i = 0
+			while (navController.popBackStack() && i < 3)
+			{
+				i++
+			}
 		}
 
 		// Dismiss the snackbar
@@ -652,6 +702,7 @@ class NacShowAlarmsFragment
 	private fun restoreAlarm(alarm: NacAlarm)
 	{
 		NacLog.i("Restoring alarm")
+		deletedAlarmIds.remove(alarm.id)
 		addAlarm(alarm, R.string.message_alarm_restore)
 	}
 
@@ -818,8 +869,8 @@ class NacShowAlarmsFragment
 			// Dismiss
 			card.onCardDismissClickedListener = OnCardDismissClickedListener { _, alarm ->
 
-				// Alarm uses NFC
-				if (alarm.shouldUseNfc)
+				// Alarm uses NFC or QR
+				if (alarm.shouldUseNfc || alarm.needsQr(context))
 				{
 					// Start the alarm service
 					NacLog.i("Starting active alarm service so user can dismiss alarm")
@@ -869,6 +920,14 @@ class NacShowAlarmsFragment
 				lifecycleScope.launch {
 					alarm.toastNfc(context, nfcTagViewModel.getAllNfcTags())
 				}
+			}
+
+			// QR
+			card.onCardUseQrChangedListener = NacAlarmCardHolder.OnCardUseQrChangedListener { _, alarm ->
+				NacLog.i("Saving shouldUseQr=${alarm.shouldUseQr}")
+				updateAlarm(alarm)
+				quickToast(context, if (alarm.shouldUseQr) R.string.message_qr_required else R.string.message_qr_optional)
+				requestCameraForQr(alarm)
 			}
 
 			// Flashlight
@@ -1002,6 +1061,8 @@ class NacShowAlarmsFragment
 
 						// Refresh the views
 						card.refreshRepeatOptionViews()
+						card.refreshQrButton()
+						requestCameraForQr(a)
 
 					}
 
@@ -1018,6 +1079,8 @@ class NacShowAlarmsFragment
 						updateAlarm(a)
 						card.refreshRepeatOptionViews()
 						card.refreshSinricButton()
+						card.refreshQrButton()
+						requestCameraForQr(a)
 					}
 
 			}
@@ -1168,6 +1231,7 @@ class NacShowAlarmsFragment
 			// Add the alarm. When it is added, it will be scrolled to and interacted with
 			addAlarm(alarm) {
 				recentlyAddedAlarmIds.add(alarm.id)
+				newAlarmId = alarm.id
 			}
 		}
 	}
@@ -1542,8 +1606,13 @@ class NacShowAlarmsFragment
 		{
 			NacLog.i("Showing and expanding new alarm")
 
+			// Cancel only removes an alarm of the add button. A copied alarm, or one from
+			// the Sleep page, already has its time
+			val isNew = (alarm.id == newAlarmId)
+			newAlarmId = null
+
 			card.expand {
-				showTimeDialog(card, alarm)
+				showTimeDialog(card, alarm, isNew = isNew)
 				recyclerView.smoothScrollToPosition(card.bindingAdapterPosition+2)
 			}
 		}
@@ -1592,8 +1661,14 @@ class NacShowAlarmsFragment
 	/**
 	 * Show the time picker dialog.
 	 */
-	private fun showTimeDialog(card: NacAlarmCardHolder, alarm: NacAlarm)
+	private fun showTimeDialog(card: NacAlarmCardHolder, alarm: NacAlarm, isNew: Boolean = false)
 	{
+		// Undo was tapped before the dialog opened
+		if (alarm.id in deletedAlarmIds)
+		{
+			return
+		}
+
 		// Ensure that the dialog can be shown to avoid the exception:
 		// IllegalStateException: Can not perform this action after onSaveInstanceState
 		if (parentFragmentManager.isStateSaved)
@@ -1668,8 +1743,26 @@ class NacShowAlarmsFragment
 				updateAllAlarmReferences(card, alarm)
 				card.refreshTimeViews()
 
+			},
+			onCanceledListener = {
+				if (isNew)
+				{
+					cancelNewAlarm(alarm)
+				}
 			})
 			.show(parentFragmentManager, NacDateAndTimePickerDialog.TAG)
+	}
+
+	/**
+	 * Ask for the camera when an alarm starts to use QR, not when it already rings.
+	 */
+	private fun requestCameraForQr(alarm: NacAlarm)
+	{
+		if (alarm.shouldUseQr && (ContextCompat.checkSelfPermission(requireContext(),
+				Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED))
+		{
+			requestCamera.launch(Manifest.permission.CAMERA)
+		}
 	}
 
 	/**
@@ -1677,6 +1770,12 @@ class NacShowAlarmsFragment
 	 */
 	private fun updateAlarm(alarm: NacAlarm)
 	{
+		// Scheduling an alarm that is not in the list anymore makes it ring anyway
+		if (alarm.id in deletedAlarmIds)
+		{
+			return
+		}
+
 		// Update the alarm
 		alarmViewModel.update(alarm)
 

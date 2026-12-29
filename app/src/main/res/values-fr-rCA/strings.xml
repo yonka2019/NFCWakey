@@ -306,7 +306,6 @@
 	<string name="title_style">Style</string>
 	<string name="title_tweaks">Ajustements</string>
 	<string name="title_misc">Divers</string>
-	<string name="title_new_screen">Nouvel écran</string>
 	<string name="title_show_alarm_name">Afficher le nom de l\'alarme</string>
 	<string name="title_show_current_date_and_time">Afficher la date et l\'heure actuelles</string>
 	<string name="title_show_music_info">Afficher les informations musicales</string>
@@ -343,9 +342,7 @@
 	<string name="description_onboarding_how_to_copy_and_delete">Faites glisser une alarme vers la droite pour la copier et vers la gauche pour la supprimer.</string>
 	<string name="description_onboarding_how_to_get_more_options">Appuyez longuement sur presque n\'importe quel bouton d\'une alarme étendue pour accéder à plus d\'options. Vous pouvez même essayer sur une carte d\'alarme pour obtenir des options comme «Passer l\'alarme suivante» et plus encore.</string>
 	<string name="description_onboarding_how_to_change_appearance">Allez dans Paramètres > Apparence pour trouver toutes les options de personnalisation et donner à l\'application l\'apparence que vous souhaitez.</string>
-	<string name="description_slide_to_snooze">Glissez pour faire la grasse matinée</string>
 	<string name="description_slide_to_dismiss">Faites glisser pour fermer</string>
-	<string name="description_alarm_activity">Numériser l\'étiquette NFC pour désactiver l\'alarme.</string>
 	<string name="description_no_notification">Ne pas afficher les notifications.</string>
 	<string name="description_upcoming_reminder">Rappel concernant les alarmes à venir qui vont se déclencher.</string>
 	<string name="description_active_alarm">Alarmes présentement actives.</string>
@@ -398,8 +395,6 @@
 	<string name="description_setting_import_export">Importez ou exportez toutes vos données enregistrées</string>
 	<string name="description_toggle_alarms_with_airplane_mode_on">Désactivation de toutes les alarmes suite au passage en mode avion.</string>
 	<string name="description_toggle_alarms_with_airplane_mode_off">Activation de toutes les alarmes suite au changement de mode avion.</string>
-	<string name="description_use_new_screen_true">Utilisez le nouvel écran d\'alarme, où vous pouvez glisser votre doigt pour reporter ou annuler l\'alarme.</string>
-	<string name="description_use_new_screen_false">N’utilisez pas le nouvel écran d’alarme. Utilisez l’écran d’origine avec ses boutons simples pour reporter ou éteindre l’alarme.</string>
 	<string name="description_alarm_screen_show_alarm_name_true">Afficher le nom de l\'alarme sur l\'écran d\'alarme.</string>
 	<string name="description_alarm_screen_show_alarm_name_false">Ne pas afficher le nom de l\'alarme.</string>
 	<string name="description_alarm_screen_show_current_date_and_time_true">Afficher la date et l\'heure actuelles sur l\'écran de l\'alarme.</string>
@@ -471,10 +466,7 @@
 	<string name="cd_request_permission_schedule_exact_alarm">Demande de programmation d\'alarmes précises.</string>
 	<string name="cd_request_permission_system_alert_window">Demander la permission d\'afficher l\'application par-dessus les autres applications.</string>
 	<string name="cd_whats_new">Liste des nouveautés de cette version de l\'application.</string>
-	<string name="cd_alarm_slider_arrow">Indication pour faire glisser votre doigt.</string>
 	<string name="cd_dismiss_alarm">Désactivez l\'alarme.</string>
-	<string name="cd_snooze_alarm">Repousser le réveil.</string>
-	<string name="cd_current_alarm_media_playing">Les médias d\'alerte présentement diffusés.</string>
 	<string name="cd_skip_next_alarm">Ignorer la prochaine alarme.</string>
 	<string name="cd_delete_alarm_after_dismissed">Supprimer l\'alarme une fois qu\'elle est désactivée.</string>
 	<string name="cd_clock_widget_alarm_icon">Prochaine alarme</string>

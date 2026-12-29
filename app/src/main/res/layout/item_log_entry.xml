@@ -23,7 +23,7 @@
 			android:id="@+id/log_entry_title"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:fontFamily="sans-serif-medium"
+			android:fontFamily="@font/text_medium"
 			android:textColor="@color/white"
 			android:textSize="@dimen/tsz_small"
 			/>

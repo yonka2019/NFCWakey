@@ -112,6 +112,16 @@ class NacAlarmStatisticViewModel @Inject constructor(
 	}
 
 	/**
+	 * Delete the newest created statistic, for a new alarm that was canceled.
+	 */
+	fun deleteLastCreated()
+	{
+		viewModelScope.launch {
+			statisticRepository.deleteLastCreated()
+		}
+	}
+
+	/**
 	 * Load everything the statistics screen shows.
 	 *
 	 * @param currentAlarms Number of alarms there are now.

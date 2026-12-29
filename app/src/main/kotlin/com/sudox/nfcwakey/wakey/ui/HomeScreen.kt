@@ -43,7 +43,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import android.text.format.DateFormat
-import com.sudox.nfcwakey.wakey.ui.theme.Digits
+import com.sudox.nfcwakey.wakey.ui.theme.Rubik
 import com.sudox.nfcwakey.wakey.ui.theme.MoonLight
 import com.sudox.nfcwakey.wakey.ui.theme.NightSky
 import java.time.ZonedDateTime
@@ -192,7 +192,7 @@ private fun FavoriteBox(label: String, onClick: () -> Unit) {
                 modifier = Modifier.size(20.dp),
             )
             Spacer(Modifier.size(8.dp))
-            Text(label, style = MaterialTheme.typography.titleMedium, fontFamily = Digits)
+            Text(label, style = MaterialTheme.typography.titleMedium, fontFamily = Rubik)
         }
     }
 }

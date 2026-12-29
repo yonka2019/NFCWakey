@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import com.google.android.material.button.MaterialButton
 import com.sudox.nfcwakey.R
 import com.sudox.nfcwakey.view.dialog.NacBottomSheetDialogFragment
@@ -29,6 +30,12 @@ class NacDeleteNfcTagDialog
 	var onDeleteNfcTagListener: OnDeleteNfcTagListener? = null
 
 	/**
+	 * Texts, so that this dialog can delete other things too.
+	 */
+	var titleId: Int = R.string.title_delete_nfc_tag
+	var messageId: Int = R.string.message_delete_nfc_tag
+
+	/**
 	 * Called when the dialog view is created.
 	 */
 	override fun onCreateView(
@@ -51,6 +58,10 @@ class NacDeleteNfcTagDialog
 		// Get the views
 		val deleteButton: MaterialButton = view.findViewById(R.id.delete_nfc_tag)
 		val cancelButton: MaterialButton = view.findViewById(R.id.cancel_nfc_tag)
+
+		// Setup the texts
+		view.findViewById<TextView>(R.id.delete_title).setText(titleId)
+		view.findViewById<TextView>(R.id.delete_message).setText(messageId)
 
 		// Setup the delete button
 		setupPrimaryButton(deleteButton, listener = {

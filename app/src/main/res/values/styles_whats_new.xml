@@ -12,7 +12,7 @@
 	<!-- Title -->
 	<style name="My.WhatsNew.Title" parent="Widget.TextView.Primary">
 		<item name="android:paddingBottom">@dimen/nudge</item>
-		<item name="android:fontFamily">sans-serif-medium</item>
+		<item name="android:fontFamily">@font/text_medium</item>
 		<item name="android:textSize">@dimen/tsz_xlarge</item>
 	</style>
 

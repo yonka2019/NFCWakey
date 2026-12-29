@@ -306,7 +306,6 @@
 	<string name="title_style">Stile</string>
 	<string name="title_tweaks">Modifiche</string>
 	<string name="title_misc">Varie</string>
-	<string name="title_new_screen">Nuovo schermo</string>
 	<string name="title_show_alarm_name">Mostra il nome dell\'allarme</string>
 	<string name="title_show_current_date_and_time">Mostra la data e l\'ora attuali</string>
 	<string name="title_show_music_info">Mostra le informazioni musicali</string>
@@ -343,9 +342,7 @@
 	<string name="description_onboarding_how_to_copy_and_delete">Scorri verso destra per copiare una sveglia e verso sinistra per eliminarla.</string>
 	<string name="description_onboarding_how_to_get_more_options">Tieni premuto a lungo su quasi qualsiasi pulsante in una sveglia espansa per accedere a ulteriori opzioni. Puoi anche provare su una scheda sveglia per ottenere opzioni come "Salta la prossima sveglia" e altro ancora.</string>
 	<string name="description_onboarding_how_to_change_appearance">Vai su Impostazioni > Aspetto per trovare tutte le opzioni di personalizzazione e dare all\'app l\'aspetto che desideri.</string>
-	<string name="description_slide_to_snooze">Scorri per posticipare</string>
 	<string name="description_slide_to_dismiss">Scorri per chiudere</string>
-	<string name="description_alarm_activity">Scansiona il tag NFC per disattivare l\'allarme.</string>
 	<string name="description_no_notification">Non mostrare le notifiche.</string>
 	<string name="description_upcoming_reminder">Promemoria per le sveglie imminenti che stanno per attivarsi.</string>
 	<string name="description_active_alarm">Allarmi attualmente attivi.</string>
@@ -398,8 +395,6 @@
 	<string name="description_setting_import_export">Importa o esporta tutti i tuoi dati salvati</string>
 	<string name="description_toggle_alarms_with_airplane_mode_on">Disattivazione di tutti gli allarmi a causa del cambio di modalità aereo.</string>
 	<string name="description_toggle_alarms_with_airplane_mode_off">Attivazione di tutti gli allarmi a seguito del cambio di modalità aereo.</string>
-	<string name="description_use_new_screen_true">Utilizza la nuova schermata della sveglia, dove puoi scorrere il dito per posticipare o disattivare la sveglia.</string>
-	<string name="description_use_new_screen_false">Non utilizzare la nuova schermata della sveglia. Utilizza la schermata originale con i semplici pulsanti per posticipare o disattivare la sveglia.</string>
 	<string name="description_alarm_screen_show_alarm_name_true">Visualizza il nome dell\'allarme nella schermata degli allarmi.</string>
 	<string name="description_alarm_screen_show_alarm_name_false">Non mostrare il nome dell\'allarme.</string>
 	<string name="description_alarm_screen_show_current_date_and_time_true">Visualizza la data e l\'ora correnti nella schermata della sveglia.</string>
@@ -471,10 +466,7 @@
 	<string name="cd_request_permission_schedule_exact_alarm">Richiesta di programmazione di sveglie precise.</string>
 	<string name="cd_request_permission_system_alert_window">Richiedi l\'autorizzazione per visualizzare l\'app sopra altre app.</string>
 	<string name="cd_whats_new">Elenco delle novità introdotte in questa versione dell\'app.</string>
-	<string name="cd_alarm_slider_arrow">Indicazioni su come far scorrere il dito.</string>
 	<string name="cd_dismiss_alarm">Disattiva l\'allarme.</string>
-	<string name="cd_snooze_alarm">Rimanda la sveglia.</string>
-	<string name="cd_current_alarm_media_playing">Il segnale di allarme attualmente in riproduzione.</string>
 	<string name="cd_skip_next_alarm">Saltate la prossima sveglia.</string>
 	<string name="cd_delete_alarm_after_dismissed">Elimina l\'allarme dopo averlo disattivato.</string>
 	<string name="cd_clock_widget_alarm_icon">Prossimo allarme</string>

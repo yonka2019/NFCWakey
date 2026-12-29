@@ -98,6 +98,22 @@ open class NacVibrateOptionsDialog
 	}
 
 	/**
+	 * Dialog is not visible anymore, also after back or a tap outside.
+	 */
+	override fun onStop()
+	{
+		// Super
+		super.onStop()
+
+		// Stop the preview
+		if (::vibrator.isInitialized)
+		{
+			vibrator.cleanup()
+			dialog?.findViewById<MaterialButton>(R.id.preview_button)?.setText(R.string.action_preview)
+		}
+	}
+
+	/**
 	 * Called when the cancel button is clicked.
 	 */
 	override fun onCancelClicked(alarm: NacAlarm)

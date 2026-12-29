@@ -5,10 +5,11 @@ Based on [NFC Alarm Clock](https://github.com/gabeg805/NFC-Alarm-Clock) by Gabri
 Customizable and feature-rich alarm clock app that allows you to:
 
 * Customize the colors of your alarms
-* Customize what is shown in the alarm screen
+* 6 alarm screens, and what is shown on them (Settings › Appearance)
 * Swipe to copy/delete an alarm
 * Play your own music to wake up
 * Use an NFC tag/card to dismiss an alarm
+* Scan a QR code or product barcode to dismiss an alarm
 * Gradually increase the volume when an alarm goes off
 * Restrict the volume when an alarm goes off
 * Use text-to-speech to say the time and/or the name of the alarm when it goes off
@@ -30,6 +31,21 @@ New package (`com.sudox.nfcwakey`) = separate app. Your alarms do not move by th
 2. This app: **Settings › Import/Export › Import**.
 3. Enter the Sinric Pro App Secret again (never exported). Timers are not imported.
 4. Turn off or uninstall the old app, or both will ring.
+
+# QR code dismiss
+
+1. Alarm card › **QR** (long press: choose codes).
+2. **Scan a code** (any QR or product barcode), or **Create a QR code** and print it.
+3. Alarm rings → **Scan QR**. Works on a locked phone.
+
+* Default for new alarms: Settings › **General** › default alarm card › **QR**.
+* Several codes chosen → any one stops the alarm. NFC on too → either one.
+* QR codes made in the app also work with the phone's camera app (phone unlocked). Product barcodes: only with **Scan QR**.
+* No camera permission, or camera off → no way around it. Allow it when asked.
+* Camera broken → the normal dismiss button shows up, also when NFC is on.
+* Settings › **Manage QR codes**: print, rename, delete.
+* Links use [yonka2019.github.io](https://github.com/yonka2019/yonka2019.github.io). Site down → **Scan QR** still works.
+* Code: `app/src/main/kotlin/com/sudox/nfcwakey/qr/`.
 
 # Streak and time to get up
 
@@ -79,8 +95,8 @@ A set time before an alarm, the app turns your Sinric Pro switch on for 10 secon
 # Design
 
 * Dark only. Pages, tabs and sheets are pure black. Surfaces: `black` (page), `gray_dark` (cards), `gray` (dialogs, menus), `gray_light` (inputs, buttons).
-* One accent: the theme color (default `accent`, blue `#4DA3FF`). The sunrise colors are only on the alarm screen.
-* Clock digits and big numbers, except on the alarm cards: [IBM Plex Sans](https://github.com/IBM/plex) light (SIL Open Font License 1.1, `docs/licenses/IBM-Plex-OFL.txt`). Texts: Roboto.
+* One accent: the theme color (default `accent`, blue `#4DA3FF`). The colors of the pictures are only on the alarm screens.
+* All texts and digits, except on the home screen widget: [Rubik](https://github.com/googlefonts/rubik) (SIL Open Font License 1.1, `docs/licenses/Rubik-OFL.txt`).
 * Second color: green `#54AD90`, default of the alarm name, AM and PM (Settings › Appearance).
 * Sleep tab buttons: navy `#1D2238`.
 * Off state of days, icons and buttons: `off`, gray `#8E8E93`.

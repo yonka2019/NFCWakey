@@ -14,6 +14,7 @@ import androidx.media3.common.util.UnstableApi
 import com.sudox.nfcwakey.R
 import com.sudox.nfcwakey.alarm.db.NacAlarm
 import com.sudox.nfcwakey.nfc.NacNfc
+import com.sudox.nfcwakey.qr.needsQr
 import com.sudox.nfcwakey.shared.NacSharedPreferences
 import com.sudox.nfcwakey.system.NacCalendar
 import com.sudox.nfcwakey.view.notification.NacBaseNotificationBuilder
@@ -105,23 +106,6 @@ class NacActiveAlarmNotification(
 		}
 
 	/**
-	 * The pending intent to use when dismissing the alarm.
-	 */
-	private val dismissPendingIntent: PendingIntent
-		@OptIn(UnstableApi::class)
-		get()
-		{
-			// Create an intent to dismiss the active alarm service
-			val intent = NacActiveAlarmService.getDismissIntent(context, alarm)
-
-			// Determine the pending intent flags
-			val flags = PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE
-
-			// Create the pending intent
-			return PendingIntent.getService(context, 0, intent, flags)
-		}
-
-	/**
 	 * The pending intent to use when snoozing.
 	 */
 	private val snoozePendingIntent: PendingIntent
@@ -178,10 +162,11 @@ class NacActiveAlarmNotification(
 				// Check if NFC does not need to be used to dismiss the alarm
 				// Note: This evaluates to False on the emulator because the emulator
 				// is unable to use NFC
-				if (!NacNfc.exists(context) || !shouldUseNfc)
+				if ((!NacNfc.exists(context) || !shouldUseNfc) && (alarm?.needsQr(context) != true))
 				{
-					// Add the dismiss button to the notification
-					addAction(R.drawable.dismiss, R.string.action_alarm_dismiss, dismissPendingIntent)
+					// Add the dismiss button to the notification. It opens the alarm screen,
+					// where dismiss is a hold or a slide, not one tap
+					addAction(R.drawable.dismiss, R.string.action_alarm_dismiss, contentPendingIntent)
 				}
 
 				// Check if battery saver option is disabled

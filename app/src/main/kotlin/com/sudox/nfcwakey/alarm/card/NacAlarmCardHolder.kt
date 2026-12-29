@@ -3,8 +3,10 @@ package com.sudox.nfcwakey.alarm.card
 import android.animation.Animator
 import android.animation.AnimatorInflater
 import android.animation.ObjectAnimator
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.ColorStateList
+import android.view.MotionEvent
 import android.view.View
 import android.view.View.MeasureSpec
 import android.view.View.OnCreateContextMenuListener
@@ -30,6 +32,8 @@ import com.sudox.nfcwakey.alarm.options.sinric.NacSinric
 import com.sudox.nfcwakey.card.NacBaseCardHolder
 import com.sudox.nfcwakey.card.NacHeightAnimator
 import com.sudox.nfcwakey.log.NacLog
+import com.sudox.nfcwakey.qr.hasCamera
+import com.sudox.nfcwakey.qr.qrCodeKeyList
 import com.sudox.nfcwakey.system.toDayString
 import com.sudox.nfcwakey.view.dayofweek.NacDayOfWeek
 import com.sudox.nfcwakey.view.dayofweek.NacDayOfWeek.OnWeekChangedListener
@@ -178,6 +182,14 @@ class NacAlarmCardHolder(root: View)
 	}
 
 	/**
+	 * Listener for when a card will use QR or not is changed.
+	 */
+	fun interface OnCardUseQrChangedListener
+	{
+		fun onCardUseQrChanged(card: NacAlarmCardHolder, alarm: NacAlarm)
+	}
+
+	/**
 	 * Listener for when a card will use NFC or not is changed.
 	 */
 	fun interface OnCardUseNfcChangedListener
@@ -303,6 +315,11 @@ class NacAlarmCardHolder(root: View)
 	 * NFC button.
 	 */
 	private val nfcButton: MaterialButton = root.findViewById(R.id.nac_nfc)
+
+	/**
+	 * QR button.
+	 */
+	val qrButton: MaterialButton = root.findViewById(R.id.nac_qr)
 
 	/**
 	 * Flashlight button.
@@ -463,6 +480,11 @@ class NacAlarmCardHolder(root: View)
 	 * Listener for when a card will use NFC or not is changed.
 	 */
 	var onCardUseNfcChangedListener: OnCardUseNfcChangedListener? = null
+
+	/**
+	 * Listener for when a card will use QR or not is changed.
+	 */
+	var onCardUseQrChangedListener: OnCardUseQrChangedListener? = null
 
 	/**
 	 * Listener for when a card will repeat or not is changed.
@@ -954,6 +976,12 @@ class NacAlarmCardHolder(root: View)
 			nfcButton.visibility = View.GONE
 		}
 
+		// QR
+		if (!hasCamera(context))
+		{
+			qrButton.visibility = View.GONE
+		}
+
 		// Flashlight
 		if (!sharedPreferences.shouldShowFlashlightButton)
 		{
@@ -1000,6 +1028,7 @@ class NacAlarmCardHolder(root: View)
 		repeatButton.setupRippleColor(sharedPreferences)
 		vibrateButton.setupRippleColor(sharedPreferences)
 		nfcButton.setupRippleColor(sharedPreferences)
+		qrButton.setupRippleColor(sharedPreferences)
 		flashlightButton.setupRippleColor(sharedPreferences)
 		mediaButton.setupRippleColor(sharedPreferences)
 		volumeSeekBar.setupProgressAndThumbColor(sharedPreferences)
@@ -1029,6 +1058,7 @@ class NacAlarmCardHolder(root: View)
 		setupVibrateButtonLongClickListener()
 		setupNfcButtonListener()
 		setupNfcButtonLongClickListener()
+		setupQrButtonListeners()
 		setupFlashlightButtonListener()
 		setupFlashlightButtonLongClickListener()
 		setupSinricButtonListener()
@@ -1059,6 +1089,7 @@ class NacAlarmCardHolder(root: View)
 		setRepeatButton()
 		setVibrateButton()
 		setNfcButton()
+		refreshQrButton()
 		setFlashlightButton()
 		refreshSinricButton()
 		setMediaButton()
@@ -1359,8 +1390,15 @@ class NacAlarmCardHolder(root: View)
 		}
 		else
 		{
-			// Get the message and alpha of the alarm
-			message = context.resources.getString(R.string.description_media)
+			// Say it when the alarm will not make any sound
+			val messageId = when
+			{
+				alarm!!.mediaPath.isNotEmpty() || alarm!!.shouldUseTts -> R.string.description_media
+				alarm!!.shouldVibrate -> R.string.message_no_sound_vibrates
+				else -> R.string.message_no_sound
+			}
+
+			message = context.resources.getString(messageId)
 			alpha = OFF_ALPHA
 		}
 
@@ -1444,6 +1482,17 @@ class NacAlarmCardHolder(root: View)
 		{
 			// Set the new alpha
 			nameButton.alpha = alpha
+		}
+	}
+
+	/**
+	 * Set the QR button to its proper settings.
+	 */
+	fun refreshQrButton()
+	{
+		if (qrButton.isChecked != alarm!!.shouldUseQr)
+		{
+			qrButton.isChecked = alarm!!.shouldUseQr
 		}
 	}
 
@@ -1687,6 +1736,7 @@ class NacAlarmCardHolder(root: View)
 			repeatButton.text = context.resources.getString(R.string.title_alarm_repeat)
 			vibrateButton.text = context.resources.getString(R.string.title_alarm_vibrate)
 			nfcButton.text = context.resources.getString(R.string.title_alarm_nfc)
+			qrButton.text = context.resources.getString(R.string.title_alarm_qr)
 			flashlightButton.text = context.resources.getString(R.string.action_alarm_option_flashlight)
 			dismissOptionsButton.text = context.resources.getString(R.string.action_alarm_dismiss)
 			snoozeOptionsButton.text = context.resources.getString(R.string.action_alarm_snooze)
@@ -1698,6 +1748,7 @@ class NacAlarmCardHolder(root: View)
 			repeatButton.text = ""
 			vibrateButton.text = ""
 			nfcButton.text = ""
+			qrButton.text = ""
 			flashlightButton.text = ""
 			dismissOptionsButton.text = ""
 			snoozeOptionsButton.text = ""
@@ -2028,6 +2079,51 @@ class NacAlarmCardHolder(root: View)
 	}
 
 	/**
+	 * Setup the listeners for the QR button.
+	 */
+	private fun setupQrButtonListeners()
+	{
+		// Show the codes to choose from
+		val showCodes = {
+			onCardButtonLongClickedListener?.onCardButtonLongClicked(this, alarm!!, R.id.nacQrDialog2)
+		}
+
+		qrButton.setOnClickListener { view ->
+
+			// Alarm cannot be modified
+			if (!checkCanModifyAlarm(view))
+			{
+				refreshQrButton()
+			}
+			// There is no code to scan yet
+			else if (alarm!!.qrCodeKeyList.isEmpty())
+			{
+				refreshQrButton()
+				showCodes()
+			}
+			// Toggle
+			else
+			{
+				alarm!!.shouldSkipNextAlarm = false
+				alarm!!.shouldUseQr = !alarm!!.shouldUseQr
+				setSummarySkipNextAlarmIcon()
+				onCardUseQrChangedListener?.onCardUseQrChanged(this, alarm!!)
+			}
+
+		}
+
+		qrButton.setOnLongClickListener {
+
+			if (checkCanModifyAlarm(it))
+			{
+				showCodes()
+			}
+
+			true
+		}
+	}
+
+	/**
 	 * Setup the listener for the NFC button.
 	 */
 	private fun setupNfcButtonListener()
@@ -2232,6 +2328,9 @@ class NacAlarmCardHolder(root: View)
 				// Toggle the vibrate button
 				alarm!!.toggleVibrate()
 
+				// The note about no sound depends on it
+				setMediaButton()
+
 				// Setup the skip icon
 				setSummarySkipNextAlarmIcon()
 
@@ -2270,8 +2369,20 @@ class NacAlarmCardHolder(root: View)
 	/**
 	 * Setup the listener for when the volume slider is changed.
 	 */
+	@SuppressLint("ClickableViewAccessibility")
 	private fun setupVolumeSeekBarListener()
 	{
+		// Moving the slider must not swipe the card, that copies or deletes the alarm
+		volumeSeekBar.setOnTouchListener { _, event ->
+			when (event.actionMasked)
+			{
+				MotionEvent.ACTION_DOWN -> canSwipe = false
+				MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> canSwipe = true
+			}
+
+			false
+		}
+
 		// Set the listener
 		volumeSeekBar.setOnSeekBarChangeListener(object: OnSeekBarChangeListener {
 

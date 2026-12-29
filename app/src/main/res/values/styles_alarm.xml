@@ -3,8 +3,7 @@
 
 	<!-- Time on the card -->
 	<style name="My.Alarm.Time" parent="Widget.TextView.Primary">
-		<item name="android:fontFamily">sans-serif-light</item>
-		<item name="android:fontFeatureSettings">tnum</item>
+		<item name="android:fontFamily">@font/digits</item>
 		<item name="android:letterSpacing">-0.02</item>
 	</style>
 
@@ -78,46 +77,17 @@
 		<item name="android:minHeight">40dp</item>
 		<item name="android:paddingStart">14dp</item>
 		<item name="android:paddingEnd">18dp</item>
-		<item name="android:fontFamily">sans-serif-medium</item>
+		<item name="android:fontFamily">@font/text_medium</item>
 		<item name="android:textColor">@color/white</item>
 		<item name="android:textSize">@dimen/tsz_normal</item>
 	</style>
 
-	<style name="My.Alarm.Active.ScanNfc" parent="">
-		<item name="android:ellipsize">end</item>
-		<item name="android:gravity">center_horizontal</item>
-		<item name="android:maxLines">2</item>
-		<item name="android:shadowColor">#993C1432</item>
-		<item name="android:shadowDy">1</item>
-		<item name="android:shadowRadius">10</item>
-		<item name="android:textColor">@color/white</item>
-	</style>
-
-	<style name="My.Alarm.Active.Hint" parent="">
-		<item name="android:gravity">center_horizontal</item>
-		<item name="android:textColor">@color/white_dull</item>
-		<item name="android:textSize">15sp</item>
-	</style>
-
-	<style name="My.Alarm.Active.Caption" parent="">
-		<item name="android:textColor">@color/white_dull</item>
-		<item name="android:textSize">@dimen/tsz_caption</item>
-	</style>
-
 	<!-- Ringing alarm: buttons -->
-	<style name="My.Alarm.Active.SnoozeDismissButton" parent="">
-		<item name="android:layout_width">@dimen/ringing_button</item>
-		<item name="android:layout_height">@dimen/ringing_button</item>
-		<item name="android:background">@drawable/round_action_button</item>
-	</style>
-
-	<style name="My.Alarm.Active.WideButton" parent="Widget.Material3.Button">
-		<item name="android:layout_height">72dp</item>
-		<item name="android:layout_marginStart">@dimen/large</item>
-		<item name="android:layout_marginEnd">@dimen/large</item>
-		<item name="android:insetTop">@dimen/nudge</item>
-		<item name="android:insetBottom">@dimen/nudge</item>
+	<style name="My.Alarm.Active.Button" parent="Widget.Material3.Button">
+		<item name="android:insetTop">@dimen/zero</item>
+		<item name="android:insetBottom">@dimen/zero</item>
 		<item name="android:textSize">@dimen/tsz_medium</item>
+		<item name="cornerRadius">32dp</item>
 	</style>
 
 </resources>

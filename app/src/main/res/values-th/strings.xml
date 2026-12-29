@@ -306,7 +306,6 @@
 	<string name="title_style">สไตล์</string>
 	<string name="title_tweaks">การปรับแต่ง</string>
 	<string name="title_misc">เบ็ดเตล็ด</string>
-	<string name="title_new_screen">หน้าจอใหม่</string>
 	<string name="title_show_alarm_name">แสดงชื่อการแจ้งเตือน</string>
 	<string name="title_show_current_date_and_time">แสดงวันที่และเวลาปัจจุบัน</string>
 	<string name="title_show_music_info">แสดงข้อมูลเพลง</string>
@@ -343,9 +342,7 @@
 	<string name="description_onboarding_how_to_copy_and_delete">ปัดนาฬิกาปลุกไปทางขวาเพื่อคัดลอก และปัดไปทางซ้ายเพื่อลบ</string>
 	<string name="description_onboarding_how_to_get_more_options">กดปุ่มใดก็ได้ในนาฬิกาปลุกแบบขยายค้างไว้เพื่อเข้าถึงตัวเลือกเพิ่มเติม คุณยังสามารถลองใช้กับบัตรนาฬิกาปลุกเพื่อดูตัวเลือกต่างๆ เช่น "ข้ามนาฬิกาปลุกครั้งถัดไป" และอื่นๆ ได้อีกด้วย</string>
 	<string name="description_onboarding_how_to_change_appearance">ไปที่ การตั้งค่า > ลักษณะที่ปรากฏ เพื่อค้นหาตัวเลือกการปรับแต่งทั้งหมด และปรับแต่งแอปให้มีลักษณะตามที่คุณต้องการ</string>
-	<string name="description_slide_to_snooze">เลื่อนเพื่อเลื่อนปลุก</string>
 	<string name="description_slide_to_dismiss">เลื่อนเพื่อปิด</string>
-	<string name="description_alarm_activity">สแกนแท็ก NFC เพื่อปิดเสียงเตือน</string>
 	<string name="description_no_notification">อย่าแสดงการแจ้งเตือน</string>
 	<string name="description_upcoming_reminder">แจ้งเตือนสำหรับนาฬิกาปลุกที่จะเริ่มทำงานในเร็วๆ นี้</string>
 	<string name="description_active_alarm">สัญญาณเตือนภัยที่กำลังทำงานอยู่</string>
@@ -398,8 +395,6 @@
 	<string name="description_setting_import_export">นำเข้าหรือส่งออกข้อมูลที่คุณบันทึกไว้ทั้งหมด</string>
 	<string name="description_toggle_alarms_with_airplane_mode_on">ปิดสัญญาณเตือนทั้งหมดเนื่องจากการเปลี่ยนโหมดเครื่องบิน</string>
 	<string name="description_toggle_alarms_with_airplane_mode_off">เปิดใช้งานสัญญาณเตือนทั้งหมดเนื่องจากการเปลี่ยนโหมดเครื่องบิน</string>
-	<string name="description_use_new_screen_true">ใช้หน้าจอนาฬิกาปลุกแบบใหม่ ที่คุณสามารถปัดนิ้วเพื่อเลื่อนเวลาปลุกหรือปิดนาฬิกาปลุกได้</string>
-	<string name="description_use_new_screen_false">อย่าใช้หน้าจอตั้งปลุกแบบใหม่ ให้ใช้หน้าจอเดิมที่มีปุ่มกดง่ายๆ สำหรับเลื่อนปลุกหรือปิดการปลุกแทน</string>
 	<string name="description_alarm_screen_show_alarm_name_true">แสดงชื่อสัญญาณเตือนในหน้าจอสัญญาณเตือน</string>
 	<string name="description_alarm_screen_show_alarm_name_false">อย่าแสดงชื่อสัญญาณเตือน</string>
 	<string name="description_alarm_screen_show_current_date_and_time_true">แสดงวันที่และเวลาปัจจุบันในหน้าจอตั้งปลุก</string>
@@ -471,10 +466,7 @@
 	<string name="cd_request_permission_schedule_exact_alarm">ขอให้ตั้งค่าการแจ้งเตือนอย่างแม่นยำ</string>
 	<string name="cd_request_permission_system_alert_window">ขออนุญาตแสดงแอปนี้ทับแอปอื่นๆ</string>
 	<string name="cd_whats_new">รายการสิ่งที่เพิ่มเข้ามาใหม่ในแอปเวอร์ชันนี้</string>
-	<string name="cd_alarm_slider_arrow">ทิศทางการปัดนิ้วของคุณ</string>
 	<string name="cd_dismiss_alarm">ปิดสัญญาณเตือน</string>
-	<string name="cd_snooze_alarm">เลื่อนนาฬิกาปลุก</string>
-	<string name="cd_current_alarm_media_playing">สื่อเตือนภัยที่กำลังเล่นอยู่ขณะนี้</string>
 	<string name="cd_skip_next_alarm">ข้ามการตั้งปลุกครั้งถัดไป</string>
 	<string name="cd_delete_alarm_after_dismissed">ลบการแจ้งเตือนหลังจากปิดการแจ้งเตือนแล้ว</string>
 	<string name="cd_clock_widget_alarm_icon">สัญญาณเตือนถัดไป</string>

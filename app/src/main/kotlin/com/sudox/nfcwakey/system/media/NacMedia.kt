@@ -13,6 +13,8 @@ import androidx.core.net.toUri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import com.sudox.nfcwakey.R
+import com.sudox.nfcwakey.alarm.db.NacAlarm
+import com.sudox.nfcwakey.alarm.options.sinric.NacSinricRunLog
 import com.sudox.nfcwakey.log.NacLog
 import com.sudox.nfcwakey.system.file.NacFileTree.Companion.getFiles
 import com.sudox.nfcwakey.system.file.basename
@@ -24,6 +26,9 @@ import com.sudox.nfcwakey.system.media.NacMedia.TYPE_DIRECTORY
 import com.sudox.nfcwakey.system.media.NacMedia.TYPE_FILE
 import com.sudox.nfcwakey.system.media.NacMedia.TYPE_NONE
 import com.sudox.nfcwakey.system.media.NacMedia.TYPE_RINGTONE
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
@@ -315,8 +320,9 @@ fun copyMediaToDeviceEncryptedStorage(
 	val srcUri = path.toUri()
 	val dstFile = File(localMediaPath)
 
-	// Check if the file already exists or if the media is a type that should not be copied
-	if (dstFile.exists() || (!type.isMediaFile() && !type.isMediaRingtone()))
+	// Check if the file already exists or if the media is a type that should not be copied.
+	// An empty file is a copy that failed
+	if ((dstFile.length() > 0) || (!type.isMediaFile() && !type.isMediaRingtone()))
 	{
 		// Do nothing
 		return
@@ -324,6 +330,50 @@ fun copyMediaToDeviceEncryptedStorage(
 
 	// Copy the file
 	copyMediaToDeviceEncryptedStorage(deviceContext, srcUri, dstFile.name)
+
+	// Do not keep an empty file, it would be played as silence
+	if (dstFile.isFile && (dstFile.length() == 0L))
+	{
+		dstFile.delete()
+	}
+}
+
+/**
+ * Get the files in the local files/ directory that are media. The Sinric Pro log is there
+ * too.
+ */
+fun getLocalMediaFiles(deviceContext: Context): List<File>
+{
+	return deviceContext.filesDir.listFiles()
+		?.filter { it.isFile && !it.name.startsWith(NacSinricRunLog.FILE_NAME) }
+		?: emptyList()
+}
+
+/**
+ * Copy the media of the alarms that is missing in device encrypted storage, for example
+ * after an import. Without the copy, an alarm is silent after a reboot until the first
+ * unlock.
+ */
+suspend fun copyMissingMediaToDeviceEncryptedStorage(context: Context, alarms: List<NacAlarm>)
+{
+	withContext(Dispatchers.IO) {
+		alarms.filter { it.mediaPath.isNotEmpty() }.forEach { alarm ->
+			try
+			{
+				copyMediaToDeviceEncryptedStorage(context, alarm.mediaPath, alarm.mediaArtist,
+					alarm.mediaTitle, alarm.mediaType)
+			}
+			catch (e: CancellationException)
+			{
+				throw e
+			}
+			catch (e: Exception)
+			{
+				// No permission for the file, or a name that cannot be saved
+				NacLog.w("Unable to copy the media of an alarm. ${e.message}")
+			}
+		}
+	}
 }
 
 /**
@@ -335,11 +385,37 @@ fun copyMediaToDeviceEncryptedStorage(
  */
 fun findFirstValidLocalMedia(deviceContext: Context, localUri: Uri): Uri?
 {
-	val uri = deviceContext.filesDir.listFiles()
-		?.map { it.path.toUri() }
-		?.find { (it.compareTo(localUri) != 0) && it.isMediaValid(deviceContext) }
+	val uri = getLocalMediaFiles(deviceContext)
+		.filter { it.length() > 0 }
+		.map { it.path.toUri() }
+		.find { (it.compareTo(localUri) != 0) && it.isMediaValid(deviceContext) }
 
 	return uri
+}
+
+/**
+ * Find the alarm sound of the phone, for an alarm with a sound that cannot be played.
+ */
+fun findPhoneAlarmSound(context: Context): Uri?
+{
+	// Android keeps the first one readable before the first unlock, but not the normal
+	// Settings.System.DEFAULT_ALARM_ALERT_URI
+	val sounds = sequenceOf("content://settings/system/alarm_alert_cache".toUri(),
+		RingtoneManager.getActualDefaultRingtoneUri(context, RingtoneManager.TYPE_ALARM)) +
+		sequenceOf("/product/media/audio/alarms", "/system/media/audio/alarms")
+			.flatMap { File(it).listFiles().orEmpty().asSequence() }
+			.map { Uri.fromFile(it) }
+
+	return sounds.filterNotNull().firstOrNull { uri ->
+		try
+		{
+			context.contentResolver.openInputStream(uri).use { (it?.read() ?: -1) >= 0 }
+		}
+		catch (_: Exception)
+		{
+			false
+		}
+	}
 }
 
 /**

@@ -1,5 +1,6 @@
 package com.sudox.nfcwakey.alarm.options.dateandtime
 
+import android.content.DialogInterface
 import android.os.Bundle
 import android.text.format.DateFormat
 import android.view.LayoutInflater
@@ -125,6 +126,11 @@ class NacDateAndTimePickerDialog
 	var onTimeSelectedListener: OnTimeSelectedListener? = null
 
 	/**
+	 * Listener for when the dialog is canceled, with the button, back or a tap outside.
+	 */
+	var onCanceledListener: (() -> Unit)? = null
+
+	/**
 	 * Whether to show the title or not.
 	 */
 	var shouldShowTitle: Boolean = false
@@ -154,6 +160,17 @@ class NacDateAndTimePickerDialog
 			// Today
 			System.currentTimeMillis() - 1000
 		}
+	}
+
+	/**
+	 * Dialog is canceled.
+	 */
+	override fun onCancel(dialog: DialogInterface)
+	{
+		// Super
+		super.onCancel(dialog)
+
+		onCanceledListener?.invoke()
 	}
 
 	/**
@@ -301,7 +318,7 @@ class NacDateAndTimePickerDialog
 
 		// Setup the cancel button
 		cancelButton.setOnClickListener {
-			dismiss()
+			dialog?.cancel()
 		}
 
 		// Setup the clear button
@@ -422,6 +439,7 @@ class NacDateAndTimePickerDialog
 			onTimeClearedListener: (TimePicker) -> Unit = {},
 			onDateAndTimeSelectedListener: (DatePicker, TimePicker, Int, Int, Int, Int, Int) -> Unit = { _, _, _, _, _, _, _ -> },
 			onTimeSelectedListener: (TimePicker, Int, Int) -> Unit = { _, _, _ -> },
+			onCanceledListener: () -> Unit = {},
 		): NacDateAndTimePickerDialog
 		{
 
@@ -430,6 +448,9 @@ class NacDateAndTimePickerDialog
 
 			// Add the alarm to the dialog
 			dialog.arguments = alarm.toBundle()
+
+			// Set the canceled listener
+			dialog.onCanceledListener = onCanceledListener
 
 			// Set the show title listener
 			dialog.onShowTitleListener = object: OnShowTitleListener {

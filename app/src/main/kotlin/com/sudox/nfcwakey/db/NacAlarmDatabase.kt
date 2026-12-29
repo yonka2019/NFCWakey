@@ -13,6 +13,7 @@ import androidx.room.RenameColumn
 import androidx.room.Room.databaseBuilder
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import androidx.room.withTransaction
 import androidx.room.migration.AutoMigrationSpec
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.sudox.nfcwakey.alarm.db.NacAlarm
@@ -37,6 +38,8 @@ import com.sudox.nfcwakey.db.NacOldDatabase.Companion.read
 import com.sudox.nfcwakey.log.NacLog
 import com.sudox.nfcwakey.nfc.db.NacNfcTag
 import com.sudox.nfcwakey.nfc.db.NacNfcTagDao
+import com.sudox.nfcwakey.qr.db.NacQrCode
+import com.sudox.nfcwakey.qr.db.NacQrCodeDao
 import com.sudox.nfcwakey.shared.NacSharedPreferences
 import com.sudox.nfcwakey.statistics.db.NacAlarmCreatedStatistic
 import com.sudox.nfcwakey.statistics.db.NacAlarmCreatedStatisticDao
@@ -136,7 +139,7 @@ fun NacAlarm.updateMediaFromDb(
 /**
  * Store alarms in a Room database.
  */
-@Database(version = 54,
+@Database(version = 55,
 	entities = [
 		NacAlarm::class,
 		NacAlarmCreatedStatistic::class,
@@ -144,7 +147,8 @@ fun NacAlarm.updateMediaFromDb(
 		NacAlarmDismissedStatistic::class,
 		NacAlarmMissedStatistic::class,
 		NacAlarmSnoozedStatistic::class,
-		NacNfcTag::class],
+		NacNfcTag::class,
+		NacQrCode::class],
 	autoMigrations = [
 		AutoMigration(from = 1,  to = 2),
 		AutoMigration(from = 2,  to = 3, spec = ClearAllStatisticsMigration::class),
@@ -199,6 +203,7 @@ fun NacAlarm.updateMediaFromDb(
 		AutoMigration(from = 51, to = 52),
 		AutoMigration(from = 52, to = 53, spec = RemoveGoogleHomeAddSinricMigration::class),
 		AutoMigration(from = 53, to = 54, spec = RemoveTimersMigration::class),
+		AutoMigration(from = 54, to = 55),
 	]
 )
 @TypeConverters(NacAlarmTypeConverters::class, NacStatisticTypeConverters::class)
@@ -240,6 +245,11 @@ abstract class NacAlarmDatabase
 	 * Store NFC tags in the database.
 	 */
 	abstract fun nfcTagDao(): NacNfcTagDao
+
+	/**
+	 * Store QR codes in the database.
+	 */
+	abstract fun qrCodeDao(): NacQrCodeDao
 
 	/**
 	 * Added default snooze and auto dismiss settings to all alarms, since they will now
@@ -785,29 +795,42 @@ abstract class NacAlarmDatabase
 			// because the file does not exist on this device
 			var clearedMediaNum = 0
 
-			// Copy all the alarms
-			clearedMediaNum += copyAlarmsFromDb(context, db, importDb, allMediaFiles, allRingtones)
+			try
+			{
+				// All or nothing, the import can be damaged
+				db.withTransaction {
 
-			// Copy created statistics
-			copyCreatedStatisticsFromDb(db, importDb)
+					// Copy all the alarms
+					clearedMediaNum += copyAlarmsFromDb(context, db, importDb, allMediaFiles, allRingtones)
 
-			// Copy deleted statistics
-			copyDeletedStatisticsFromDb(db, importDb)
+					// Copy created statistics
+					copyCreatedStatisticsFromDb(db, importDb)
 
-			// Copy dismissed statistics
-			copyDismissedStatisticsFromDb(db, importDb)
+					// Copy deleted statistics
+					copyDeletedStatisticsFromDb(db, importDb)
 
-			// Copy missed statistics
-			copyMissedStatisticsFromDb(db, importDb)
+					// Copy dismissed statistics
+					copyDismissedStatisticsFromDb(db, importDb)
 
-			// Copy snoozed statistics
-			copySnoozedStatisticsFromDb(db, importDb)
+					// Copy missed statistics
+					copyMissedStatisticsFromDb(db, importDb)
 
-			// Copy NFC tags
-			copyNfcTagsFromDb(db, importDb)
+					// Copy snoozed statistics
+					copySnoozedStatisticsFromDb(db, importDb)
 
-			// Close the import database
-			importDb.close()
+					// Copy NFC tags
+					copyNfcTagsFromDb(db, importDb)
+
+					// Copy QR codes. Codes that are already saved are skipped
+					importDb.qrCodeDao().getAll().forEach { db.qrCodeDao().insert(it.copy(id = 0)) }
+
+				}
+			}
+			finally
+			{
+				// Close the import database
+				importDb.close()
+			}
 
 			NacLog.i("Closed database after import from other database")
 
@@ -1121,6 +1144,15 @@ class NacAlarmDatabaseModule
 	fun provideNfcTagDao(db: NacAlarmDatabase) : NacNfcTagDao
 	{
 		return db.nfcTagDao()
+	}
+
+	/**
+	 * Provide the QR code DAO.
+	 */
+	@Provides
+	fun provideQrCodeDao(db: NacAlarmDatabase) : NacQrCodeDao
+	{
+		return db.qrCodeDao()
 	}
 
 }

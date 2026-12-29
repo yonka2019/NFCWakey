@@ -53,7 +53,7 @@ import com.sudox.nfcwakey.wakey.core.Quality
 import com.sudox.nfcwakey.wakey.core.SleepMath
 import com.sudox.nfcwakey.wakey.core.SleepOption
 import com.sudox.nfcwakey.wakey.core.WakeySettings
-import com.sudox.nfcwakey.wakey.ui.theme.Digits
+import com.sudox.nfcwakey.wakey.ui.theme.Rubik
 import com.sudox.nfcwakey.wakey.ui.theme.NightButton
 import com.sudox.nfcwakey.wakey.ui.theme.NightGray
 import com.sudox.nfcwakey.wakey.ui.theme.NightSky
@@ -335,7 +335,7 @@ private fun CycleRing(cycles: Float, parts: Int, color: Color) {
             number,
             // Has to fit in the ring, so it does not grow with the font size of the phone
             fontSize = with(LocalDensity.current) { (if (number.length < 3) 20.dp else 17.dp).toSp() },
-            fontFamily = Digits,
+            fontFamily = Rubik,
             color = MaterialTheme.colorScheme.onBackground,
         )
     }

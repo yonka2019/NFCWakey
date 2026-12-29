@@ -26,6 +26,12 @@ interface NacAlarmCreatedStatisticDao
 	suspend fun deleteAll(): Int
 
 	/**
+	 * Delete the newest row from the table.
+	 */
+	@Query("DELETE FROM alarm_created_statistic WHERE id = (SELECT MAX(id) FROM alarm_created_statistic)")
+	suspend fun deleteLast(): Int
+
+	/**
 	 * Get the date when the first alarm was created.
 	 *
 	 * @return The date when the first alarm was created.

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:gravity="center_vertical"
+	android:orientation="horizontal"
+	android:paddingTop="@dimen/small"
+	android:paddingBottom="@dimen/small"
+	android:paddingStart="@dimen/small"
+	android:paddingEnd="@dimen/zero">
+
+	<LinearLayout
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_weight="1"
+		android:orientation="vertical">
+
+		<TextView
+			android:id="@+id/qr_code_name"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:ellipsize="end"
+			android:fontFamily="@font/text_medium"
+			android:maxLines="1"
+			android:textSize="@dimen/tsz_medium"
+			/>
+
+		<TextView
+			android:id="@+id/qr_code_value"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:ellipsize="end"
+			android:maxLines="1"
+			android:textColor="@color/white_dull"
+			android:textSize="@dimen/tsz_caption"
+			/>
+	</LinearLayout>
+
+	<com.google.android.material.button.MaterialButton
+		android:id="@+id/qr_code_show"
+		android:layout_width="@dimen/touch"
+		android:layout_height="@dimen/touch"
+		android:background="@android:color/transparent"
+		android:contentDescription="@string/action_print"
+		app:iconGravity="textStart"
+		app:iconPadding="@dimen/zero"
+		app:iconSize="@dimen/isz_normal"
+		app:iconTint="@color/white"
+		app:icon="@drawable/qr_code_32"
+		/>
+
+	<com.google.android.material.button.MaterialButton
+		android:id="@+id/qr_code_delete"
+		android:layout_width="@dimen/touch"
+		android:layout_height="@dimen/touch"
+		android:background="@android:color/transparent"
+		android:contentDescription="@string/title_delete_qr"
+		app:iconGravity="textStart"
+		app:iconPadding="@dimen/zero"
+		app:iconSize="@dimen/isz_normal"
+		app:iconTint="@color/white"
+		app:icon="@drawable/delete"
+		/>
+
+	<com.google.android.material.button.MaterialButton
+		android:id="@+id/qr_code_rename"
+		android:layout_width="@dimen/touch"
+		android:layout_height="@dimen/touch"
+		android:background="@android:color/transparent"
+		android:contentDescription="@string/title_rename_qr"
+		app:iconGravity="textStart"
+		app:iconPadding="@dimen/zero"
+		app:iconSize="@dimen/isz_normal"
+		app:iconTint="@color/white"
+		app:icon="@drawable/edit"
+		/>
+
+</LinearLayout>

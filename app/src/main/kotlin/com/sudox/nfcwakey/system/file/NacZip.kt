@@ -5,6 +5,7 @@ import java.io.BufferedOutputStream
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import java.util.zip.ZipEntry
@@ -21,33 +22,42 @@ fun unzipFile(
 {
 	val unzippedFiles = mutableListOf<String>()
 
-	// Open the zip file
-	ZipInputStream(BufferedInputStream(inputStream)).use { zipInput ->
+	try
+	{
+		// Open the zip file
+		ZipInputStream(BufferedInputStream(inputStream)).use { zipInput ->
 
-		// Iterate over each entry in the zip file
-		while (true)
-		{
-			val zipEntry = zipInput.nextEntry ?: break
-			val file = File("${outputDirectory.path}/${zipEntry.name}")
-
-			// Check for a zip path traversal vulnerability where if a zip entry contains
-			// path traversal characters ("../"), then it could potentially unzip files to
-			// an unintended and potentially dangerous directory
-			if (!file.canonicalPath.startsWith(outputDirectory.canonicalPath))
+			// Iterate over each entry in the zip file
+			while (true)
 			{
-				continue
-			}
+				val zipEntry = zipInput.nextEntry ?: break
+				val file = File("${outputDirectory.path}/${zipEntry.name}")
 
-			// Unzip the entry and copy its data to the specified path
-			BufferedOutputStream(FileOutputStream(file.path)).use { outputStream ->
-				zipInput.copyTo(outputStream, 1024)
-			}
+				// Check for a zip path traversal vulnerability where if a zip entry contains
+				// path traversal characters ("../"), then it could potentially unzip files to
+				// an unintended and potentially dangerous directory
+				if (!file.canonicalPath.startsWith(outputDirectory.canonicalPath))
+				{
+					continue
+				}
 
-			// Add the path of the unzipped file to the list
-			unzippedFiles.add(file.path)
+				// Add the path of the unzipped file to the list
+				unzippedFiles.add(file.path)
+
+				// Unzip the entry and copy its data to the specified path
+				BufferedOutputStream(FileOutputStream(file.path)).use { outputStream ->
+					zipInput.copyTo(outputStream, 1024)
+				}
+
+			}
 
 		}
-
+	}
+	catch (e: IOException)
+	{
+		// The zip is damaged. Do not leave a part of it here
+		unzippedFiles.forEach { File(it).delete() }
+		throw e
 	}
 
 	return unzippedFiles

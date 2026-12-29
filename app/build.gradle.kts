@@ -39,8 +39,8 @@ android {
 		// 26: Wakey (Sleep tab) uses java.time
 		minSdk = 26
 		targetSdk = 36
-		versionCode = 681
-		versionName = "13.0.11"
+		versionCode = 687
+		versionName = "13.1.1"
 	}
 
 	// Configuration for signing the app on release builds. The keystore.properties file must exist
@@ -186,7 +186,6 @@ dependencies {
 	implementation("androidx.media3:media3-common:1.11.0")
 	implementation("androidx.preference:preference-ktx:1.2.1")
 	implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
-	implementation("androidx.dynamicanimation:dynamicanimation:1.1.0")
 	implementation("androidx.navigation:navigation-fragment-ktx:2.9.8")
 	implementation("androidx.navigation:navigation-ui-ktx:2.9.8")
 
@@ -199,6 +198,13 @@ dependencies {
 	implementation("androidx.activity:activity-compose:1.9.3")
 	implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.0")
 	implementation("androidx.datastore:datastore-preferences:1.1.7")
+
+	// Scan and create QR codes
+	implementation("androidx.camera:camera-camera2:1.6.2")
+	implementation("androidx.camera:camera-lifecycle:1.6.2")
+	implementation("androidx.camera:camera-view:1.6.2")
+	implementation("com.google.zxing:core:3.5.4")
+	implementation("androidx.print:print:1.0.0")
 	testImplementation("junit:junit:4.13.2")
 
 	// Room database (Any later requires API > 34

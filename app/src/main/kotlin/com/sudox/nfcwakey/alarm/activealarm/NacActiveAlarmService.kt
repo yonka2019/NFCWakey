@@ -27,6 +27,7 @@ import com.sudox.nfcwakey.alarm.options.volume.NacVolumeManager
 import com.sudox.nfcwakey.log.NacLog
 import com.sudox.nfcwakey.nfc.NacDisableNfcJustScannedFlagService
 import com.sudox.nfcwakey.nfc.toNfcIdList
+import com.sudox.nfcwakey.qr.needsQr
 import com.sudox.nfcwakey.shared.NacSharedPreferences
 import com.sudox.nfcwakey.statistics.NacAlarmStatisticRepository
 import com.sudox.nfcwakey.statistics.calcTimeToDismiss
@@ -764,6 +765,11 @@ class NacActiveAlarmService
 					{
 						NacLog.e("Unable to dismiss NFC alarm with a volume press")
 						quickToast(this, R.string.error_message_unable_to_volume_dismiss_nfc_alarm)
+					}
+					// Unable to dismiss QR alarm with volume press
+					else if (alarm!!.needsQr(this))
+					{
+						quickToast(this, R.string.message_qr_required)
 					}
 					// Dismiss regular alarm with volume press
 					else

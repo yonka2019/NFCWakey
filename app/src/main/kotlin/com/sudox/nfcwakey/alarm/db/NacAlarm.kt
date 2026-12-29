@@ -246,6 +246,18 @@ open class NacAlarm()
 	var currentNfcTagsNeededToDismiss: String = ""
 
 	/**
+	 * Whether a saved QR code can dismiss the alarm or not.
+	 */
+	@ColumnInfo(name = "should_use_qr", defaultValue = "0")
+	var shouldUseQr: Boolean = false
+
+	/**
+	 * Keys of the codes that can dismiss the alarm, separated by a comma.
+	 */
+	@ColumnInfo(name = "qr_code_keys", defaultValue = "")
+	var qrCodeKeys: String = ""
+
+	/**
 	 * Whether the alarm should use the flashlight or not.
 	 */
 	@ColumnInfo(name = "should_use_flashlight", defaultValue = "0")
@@ -666,6 +678,10 @@ open class NacAlarm()
 		shouldUseNfcTagDismissOrder = input.readInt() != 0
 		nfcTagDismissOrder = input.readInt()
 		currentNfcTagsNeededToDismiss = input.readString() ?: ""
+
+		// QR
+		shouldUseQr = input.readInt() != 0
+		qrCodeKeys = input.readString() ?: ""
 
 		// Flashlight
 		shouldUseFlashlight = input.readInt() != 0
@@ -1143,6 +1159,10 @@ open class NacAlarm()
 		alarm.nfcTagDismissOrder = nfcTagDismissOrder
 		alarm.currentNfcTagsNeededToDismiss = currentNfcTagsNeededToDismiss
 
+		// QR
+		alarm.shouldUseQr = shouldUseQr
+		alarm.qrCodeKeys = qrCodeKeys
+
 		// Flashlight
 		alarm.shouldUseFlashlight = shouldUseFlashlight
 		alarm.flashlightStrengthLevel = flashlightStrengthLevel
@@ -1358,6 +1378,8 @@ open class NacAlarm()
 			&& (shouldUseNfcTagDismissOrder == alarm.shouldUseNfcTagDismissOrder)
 			&& (nfcTagDismissOrder == alarm.nfcTagDismissOrder)
 			&& (currentNfcTagsNeededToDismiss == alarm.currentNfcTagsNeededToDismiss)
+			&& (shouldUseQr == alarm.shouldUseQr)
+			&& (qrCodeKeys == alarm.qrCodeKeys)
 			&& (shouldUseFlashlight == alarm.shouldUseFlashlight)
 			&& (flashlightStrengthLevel == alarm.flashlightStrengthLevel)
 			&& (graduallyIncreaseFlashlightStrengthLevelWaitTime == alarm.graduallyIncreaseFlashlightStrengthLevelWaitTime)
@@ -1469,6 +1491,8 @@ open class NacAlarm()
 			+ shouldUseNfcTagDismissOrder.hashCode()
 			+ nfcTagDismissOrder
 			+ currentNfcTagsNeededToDismiss.hashCode()
+			+ shouldUseQr.hashCode()
+			+ qrCodeKeys.hashCode()
 			+ shouldUseFlashlight.hashCode()
 			+ flashlightStrengthLevel
 			+ graduallyIncreaseFlashlightStrengthLevelWaitTime
@@ -1562,6 +1586,7 @@ open class NacAlarm()
 		println("Should NFC Dismiss Ord: $shouldUseNfcTagDismissOrder")
 		println("Nfc Tag Dismiss Order : $nfcTagDismissOrder")
 		println("Current Nfc Tag Needed: $currentNfcTagsNeededToDismiss")
+		println("Use QR                : $shouldUseQr")
 		println("Use Flashlight        : $shouldUseFlashlight")
 		println("Flashlight Strength   : $flashlightStrengthLevel")
 		println("Grad Inc Flash        : $graduallyIncreaseFlashlightStrengthLevelWaitTime")
@@ -2003,6 +2028,10 @@ open class NacAlarm()
 		output.writeInt(nfcTagDismissOrder)
 		output.writeString(currentNfcTagsNeededToDismiss)
 
+		// QR
+		output.writeInt(if (shouldUseQr) 1 else 0)
+		output.writeString(qrCodeKeys)
+
 		// Flashlight
 		output.writeInt(if (shouldUseFlashlight) 1 else 0)
 		output.writeInt(flashlightStrengthLevel)
@@ -2143,6 +2172,10 @@ open class NacAlarm()
 			alarm.shouldUseNfcTagDismissOrder = shared.shouldUseNfcTagDismissOrder
 			alarm.nfcTagDismissOrder = shared.nfcTagDismissOrder
 			alarm.currentNfcTagsNeededToDismiss = ""
+
+			// QR
+			alarm.shouldUseQr = shared.shouldUseQr
+			alarm.qrCodeKeys = shared.qrCodeKeys
 
 			// Flashlight
 			alarm.shouldUseFlashlight = shared.shouldUseFlashlight

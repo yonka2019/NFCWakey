@@ -13,6 +13,7 @@
 	<!-- Title -->
 	<TextView
 		style="@style/Widget.AlarmOptionDialog.Title"
+		android:id="@+id/rename_title"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:text="@string/title_rename_nfc_tag"
@@ -21,6 +22,7 @@
 	<!-- Description -->
 	<TextView
 		style="@style/Widget.AlarmOptionDialog.Description"
+		android:id="@+id/rename_message"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:text="@string/message_rename_nfc_tag"

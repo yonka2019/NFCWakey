@@ -101,6 +101,22 @@ open class NacFlashlightOptionsDialog
 	}
 
 	/**
+	 * Dialog is not visible anymore, also after back or a tap outside.
+	 */
+	override fun onStop()
+	{
+		// Super
+		super.onStop()
+
+		// Stop the preview
+		if (::flashlight.isInitialized)
+		{
+			flashlight.cleanup()
+			dialog?.findViewById<MaterialButton>(R.id.preview_button)?.setText(R.string.action_preview)
+		}
+	}
+
+	/**
 	 * Setup whether the blink flashlight on/off container can be used or not.
 	 */
 	private fun setBlinkFlashlightUsability()

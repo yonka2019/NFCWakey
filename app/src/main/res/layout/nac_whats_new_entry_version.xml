@@ -13,7 +13,7 @@
 		android:layout_height="wrap_content"
 		android:layout_marginTop="@dimen/medium"
 		android:layout_marginBottom="@dimen/tiny"
-		android:fontFamily="sans-serif-medium"
+		android:fontFamily="@font/text_medium"
 		android:text=""
 		/>
 

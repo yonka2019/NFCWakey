@@ -22,6 +22,8 @@ This information is stored locally, only visible to the _Application_, and is ne
 
 **Sinric Pro** is optional and off until the _User_ enters its keys. The _Application_ then connects to `ws.sinric.pro` and sends the App Key, the Device ID and the switch state (on or off). No alarm data is sent.
 
+**Camera** is optional and only used to read QR codes and barcodes that dismiss an alarm. Pictures are never saved or sent. The content of the codes stays on the phone.
+
 The _Application_ never accesses or saves Sensitive Personal Information.
 
 If a _User_ chooses to store any _PSI_ in the _Application_, the _User_ is responsible for complying with any regulatory controls regarding that data.

@@ -27,7 +27,7 @@
 		android:layout_toEndOf="@id/copy_icon"
 		android:layout_marginStart="@dimen/normal"
 		android:layout_centerVertical="true"
-		android:fontFamily="sans-serif-medium"
+		android:fontFamily="@font/text_medium"
 		android:textColor="@color/white"
 		android:textSize="@dimen/tsz_medium"
 		android:text="@string/action_alarm_copy"
