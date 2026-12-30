@@ -685,13 +685,14 @@
 	<string name="title_delete_qr" tools:ignore="MissingTranslation">Delete QR code</string>
 	<string name="message_delete_qr" tools:ignore="MissingTranslation">Alarms that only use this code will not need QR anymore.</string>
 	<string name="title_setting_manage_qr_codes" tools:ignore="MissingTranslation">Manage QR codes</string>
-	<string name="description_setting_manage_qr_codes" tools:ignore="MissingTranslation">Print, rename or delete saved codes</string>
+	<string name="description_setting_manage_qr_codes" tools:ignore="MissingTranslation">Add, print, rename or delete codes</string>
 	<string name="cd_add_nfc_tag" tools:ignore="MissingTranslation">Add NFC tag</string>
 	<string name="title_name_nfc_tag" tools:ignore="MissingTranslation">Name the tag</string>
 	<string name="message_add_nfc_tag" tools:ignore="MissingTranslation">Hold the tag to the back of the phone.</string>
 	<string name="message_nfc_tag_empty" tools:ignore="MissingTranslation">No tags yet. Tap + to add one.</string>
 	<string name="message_nfc_tag_already_saved" tools:ignore="MissingTranslation">Already saved: %1$s</string>
-	<string name="message_qr_empty" tools:ignore="MissingTranslation">No codes yet. Tap QR on an alarm.</string>
+	<string name="cd_add_qr_code" tools:ignore="MissingTranslation">Add QR code</string>
+	<string name="message_qr_empty" tools:ignore="MissingTranslation">No codes yet. Tap + to add one.</string>
 	<string name="message_qr_made_here" tools:ignore="MissingTranslation">Made in this app</string>
 	<string name="message_qr_scan" tools:ignore="MissingTranslation">Point the camera at the code</string>
 	<string name="message_no_sound" tools:ignore="MissingTranslation">No sound</string>

@@ -43,7 +43,7 @@ New package (`com.sudox.nfcwakey`) = separate app. Your alarms do not move by th
 * QR codes made in the app also work with the phone's camera app (phone unlocked). Product barcodes: only with **Scan QR**.
 * No camera permission, or camera off → no way around it. Allow it when asked.
 * Camera broken → the normal dismiss button shows up, also when NFC is on.
-* Settings › **Manage QR codes**: print, rename, delete.
+* Settings › **Manage QR codes**: add (**+**), print, rename, delete.
 * Links use [yonka2019.github.io](https://github.com/yonka2019/yonka2019.github.io). Site down → **Scan QR** still works.
 * Code: `app/src/main/kotlin/com/sudox/nfcwakey/qr/`.
 

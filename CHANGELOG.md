@@ -1,5 +1,10 @@
 # Changelog
 
+## [v13.4.0] : 2026-12-30
+
+- Added: scan or create a code in Settings › **Manage QR codes** (**+**).
+- Fixed: rotating the phone while renaming a QR code left a dialog that did not save. It now closes.
+
 ## [v13.3.0] : 2026-12-30
 
 - Added: add an NFC tag in Settings › **Manage NFC tags** (**+**).

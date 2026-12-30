@@ -5,24 +5,34 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.appcompat.widget.PopupMenu
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
+import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.sudox.nfcwakey.R
 import com.sudox.nfcwakey.alarm.options.nfc.NacDeleteNfcTagDialog
 import com.sudox.nfcwakey.alarm.options.nfc.NacRenameNfcTagDialog
 import com.sudox.nfcwakey.qr.NacQrCodeViewModel
+import com.sudox.nfcwakey.qr.NacQrScanDialog
 import com.sudox.nfcwakey.qr.NacQrShowDialog
 import com.sudox.nfcwakey.qr.db.NacQrCode
 import com.sudox.nfcwakey.qr.isAppQr
+import com.sudox.nfcwakey.qr.newQrValue
+import com.sudox.nfcwakey.qr.normalizeQrValue
 import com.sudox.nfcwakey.shared.NacSharedPreferences
+import com.sudox.nfcwakey.view.quickToast
+import com.sudox.nfcwakey.view.setupThemeColor
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 
 /**
  * Manage QR codes fragment.
@@ -38,6 +48,11 @@ class NacQrCodeSettingFragment
 	private val qrCodeViewModel: NacQrCodeViewModel by viewModels()
 
 	/**
+	 * Saved codes.
+	 */
+	private var codes: List<NacQrCode> = emptyList()
+
+	/**
 	 * View is created.
 	 */
 	override fun onViewCreated(root: View, savedInstanceState: Bundle?)
@@ -45,17 +60,109 @@ class NacQrCodeSettingFragment
 		// Super
 		super.onViewCreated(root, savedInstanceState)
 
+		// The name dialog loses its listener when the screen is rotated, so close it
+		if (savedInstanceState != null)
+		{
+			(childFragmentManager.findFragmentByTag(NacRenameNfcTagDialog.TAG) as? DialogFragment)?.dismiss()
+		}
+
+		val sharedPreferences = NacSharedPreferences(requireContext())
+		val addButton: FloatingActionButton = root.findViewById(R.id.qr_code_add)
 		val list: RecyclerView = root.findViewById(R.id.qr_code_list)
 		val emptyView: View = root.findViewById(R.id.qr_code_empty)
-		val codeAdapter = CodeAdapter(NacSharedPreferences(requireContext()).themeColor)
+		val codeAdapter = CodeAdapter(sharedPreferences.themeColor)
 
 		list.adapter = codeAdapter
 		list.layoutManager = LinearLayoutManager(requireContext())
 		list.addItemDecoration(DividerItemDecoration(requireContext(), LinearLayoutManager.VERTICAL))
 
+		addButton.setupThemeColor(sharedPreferences)
+		addButton.setOnClickListener { showAddMenu(it) }
+
 		qrCodeViewModel.allCodes.observe(viewLifecycleOwner) {
+			codes = it
 			codeAdapter.submitList(it)
 			emptyView.isVisible = it.isEmpty()
+		}
+	}
+
+	/**
+	 * Choose how to add a code.
+	 */
+	private fun showAddMenu(anchor: View)
+	{
+		val menu = PopupMenu(requireContext(), anchor)
+
+		menu.menu.add(R.string.action_qr_scan_new).setOnMenuItemClickListener {
+			scan()
+			true
+		}
+		menu.menu.add(R.string.action_qr_create).setOnMenuItemClickListener {
+			askForName { name -> save(NacQrCode(name = name, value = newQrValue()), shouldShow = true) }
+			true
+		}
+		menu.show()
+	}
+
+	/**
+	 * Scan a new code.
+	 */
+	private fun scan()
+	{
+		val dialog = NacQrScanDialog()
+
+		dialog.onQrScanListener = object : NacQrScanDialog.OnQrScanListener
+		{
+			override fun onQrScanned(value: String): String?
+			{
+				val normalized = normalizeQrValue(value)
+				val savedCode = codes.find { it.value == normalized }
+
+				// Keep scanning when the code is already saved
+				if (savedCode != null)
+				{
+					return getString(R.string.message_nfc_tag_already_saved, savedCode.name)
+				}
+
+				askForName { name -> save(NacQrCode(name = name, value = normalized)) }
+				return null
+			}
+
+			override fun onCameraBroken()
+			{
+				context?.let { quickToast(it, R.string.message_qr_camera_broken) }
+			}
+		}
+
+		dialog.show(childFragmentManager, NacQrScanDialog.TAG)
+	}
+
+	/**
+	 * Ask for the name of a new code.
+	 */
+	private fun askForName(onName: (String) -> Unit)
+	{
+		val dialog = NacRenameNfcTagDialog()
+
+		dialog.titleId = R.string.title_name_qr
+		dialog.messageId = R.string.message_name_qr
+		dialog.usedNames = codes.map { it.name }
+		dialog.onRenameNfcTagListener = NacRenameNfcTagDialog.OnRenameNfcTagListener { onName(it) }
+		dialog.show(childFragmentManager, NacRenameNfcTagDialog.TAG)
+	}
+
+	/**
+	 * Save a new code. The list updates by itself.
+	 */
+	private fun save(code: NacQrCode, shouldShow: Boolean = false)
+	{
+		viewLifecycleOwner.lifecycleScope.launch {
+			qrCodeViewModel.insert(code)
+
+			if (shouldShow && !childFragmentManager.isStateSaved)
+			{
+				NacQrShowDialog.show(childFragmentManager, code)
+			}
 		}
 	}
 

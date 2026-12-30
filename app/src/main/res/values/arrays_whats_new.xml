@@ -2,6 +2,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<string-array name="whats_new_items" tools:ignore="InconsistentArrays">
+		<item>13.4.0</item>
+		<item>Scan or create a QR code in Settings, &lt;b>Manage QR codes&lt;/b>.</item>
 		<item>13.3.0</item>
 		<item>Add an NFC tag in Settings, &lt;b>Manage NFC tags&lt;/b>.</item>
 		<item>Decrease each snooze by &lt;b>seconds&lt;/b> too. The shortest snooze is now 1 second, not 1 minute.</item>
