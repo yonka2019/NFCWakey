@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:orientation="vertical"
+	android:paddingTop="@dimen/normal"
+	android:paddingBottom="@dimen/normal"
+	android:paddingStart="?dialogPreferredPadding"
+	android:paddingEnd="?dialogPreferredPadding">
+
+	<!-- Title -->
+	<TextView
+		style="@style/Widget.AlarmOptionDialog.Title"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:text="@string/title_scan_nfc_tag"
+		/>
+
+	<!-- Description -->
+	<TextView
+		style="@style/Widget.AlarmOptionDialog.Description"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:text="@string/message_add_nfc_tag"
+		/>
+
+	<!-- Image to indicate that the user should scan an NFC tag -->
+	<ImageView
+		android:layout_width="@dimen/isz_focus"
+		android:layout_height="@dimen/isz_focus"
+		android:layout_marginTop="@dimen/normal"
+		android:layout_marginBottom="@dimen/normal"
+		android:layout_gravity="center"
+		android:importantForAccessibility="no"
+		android:src="@drawable/tap_and_play"
+		/>
+
+	<!-- Cancel -->
+	<com.google.android.material.button.MaterialButton
+		android:id="@+id/cancel_nfc_tag"
+		android:layout_width="match_parent"
+		android:layout_height="@dimen/touch"
+		android:backgroundTint="@color/gray_light"
+		android:textColor="@color/white"
+		android:text="@string/action_cancel"
+		/>
+
+</LinearLayout>

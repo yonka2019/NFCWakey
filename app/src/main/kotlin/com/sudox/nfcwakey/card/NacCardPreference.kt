@@ -93,6 +93,14 @@ class NacCardPreference @JvmOverloads constructor(
 	}
 
 	/**
+	 * Listener for when the NFC tags should be shown.
+	 */
+	fun interface OnCardNfcTagsClickedListener
+	{
+		fun onCardNfcTagsClicked(alarm: NacAlarm)
+	}
+
+	/**
 	 * Listener for when the QR codes should be shown.
 	 */
 	fun interface OnCardQrCodesClickedListener
@@ -134,6 +142,11 @@ class NacCardPreference @JvmOverloads constructor(
 	 * Listener for when QR is turned on or off.
 	 */
 	var onCardUseQrChangedListener: OnCardUseQrChangedListener? = null
+
+	/**
+	 * Listener for when the NFC tags should be shown.
+	 */
+	var onCardNfcTagsClickedListener: OnCardNfcTagsClickedListener? = null
 
 	/**
 	 * Listener for when the QR codes should be shown.
@@ -220,9 +233,10 @@ class NacCardPreference @JvmOverloads constructor(
 
 		// The long click of the other buttons does nothing here
 		card.onCardButtonLongClickedListener = NacAlarmCardHolder.OnCardButtonLongClickedListener { _, a, destinationId ->
-			if (destinationId == R.id.nacQrDialog2)
+			when (destinationId)
 			{
-				onCardQrCodesClickedListener?.onCardQrCodesClicked(a)
+				R.id.nacScanNfcTagDialog2 -> onCardNfcTagsClickedListener?.onCardNfcTagsClicked(a)
+				R.id.nacQrDialog2 -> onCardQrCodesClickedListener?.onCardQrCodesClicked(a)
 			}
 		}
 

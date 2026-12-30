@@ -179,12 +179,13 @@ open class NacScanNfcTagDialog
 	}
 
 	/**
-	 * Fragment is started.
+	 * Fragment is resumed. This is after the main activity set its own reader mode, which
+	 * it does each time it resumes.
 	 */
-	override fun onStart()
+	override fun onResume()
 	{
 		// Super
-		super.onStart()
+		super.onResume()
 
 		// Check if NFC is not on the device or not enabled
 		if (!NacNfc.isEnabled(activity))
@@ -199,12 +200,12 @@ open class NacScanNfcTagDialog
 	}
 
 	/**
-	 * Fragment is stopped.
+	 * Fragment is paused.
 	 */
-	override fun onStop()
+	override fun onPause()
 	{
 		// Super
-		super.onStop()
+		super.onPause()
 
 		// Check if NFC is not on the device or not enabled
 		if (!NacNfc.isEnabled(activity))

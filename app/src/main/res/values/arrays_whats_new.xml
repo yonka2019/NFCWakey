@@ -2,6 +2,13 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<string-array name="whats_new_items" tools:ignore="InconsistentArrays">
+		<item>13.3.0</item>
+		<item>Add an NFC tag in Settings, &lt;b>Manage NFC tags&lt;/b>.</item>
+		<item>Decrease each snooze by &lt;b>seconds&lt;/b> too. The shortest snooze is now 1 second, not 1 minute.</item>
+		<item>Hold &lt;b>NFC&lt;/b> on the default alarm to choose its tags.</item>
+		<item>Fixed: &lt;b>silent alarm&lt;/b> when its sound folder was deleted or renamed.</item>
+		<item>Fixed: &lt;b>Set alarm&lt;/b> from another app added the same alarm again.</item>
+		<item>Fixed: a deleted NFC tag stayed on the default alarm.</item>
 		<item>13.2.0</item>
 		<item>&lt;b>Preview&lt;/b> an alarm screen before you pick it, in Settings, Appearance, &lt;b>Look&lt;/b>.</item>
 		<item>13.1.1</item>

@@ -8,7 +8,7 @@ Customizable and feature-rich alarm clock app that allows you to:
 * 6 alarm screens with a preview, and what is shown on them (Settings › Appearance)
 * Swipe to copy/delete an alarm
 * Play your own music to wake up
-* Use an NFC tag/card to dismiss an alarm
+* Use an NFC tag/card to dismiss an alarm. Add, rename, delete tags: Settings › **Manage NFC tags**
 * Scan a QR code or product barcode to dismiss an alarm
 * Gradually increase the volume when an alarm goes off
 * Restrict the volume when an alarm goes off
@@ -56,7 +56,7 @@ New package (`com.sudox.nfcwakey`) = separate app. Your alarms do not move by th
 # Shrinking snooze
 
 * Alarm › **Snooze** › **Decrease each snooze by**. Default: off.
-* Example: 10 min, decrease 3 → 10, 7, 4, 1, 1. Never under 1 minute. **Max snoozes** still applies.
+* Minutes and seconds. Example: 1 min, decrease 15 s → 60, 45, 30, 15, 1 s. Never under 1 second (Android rings again after about 5 seconds at the earliest). **Max snoozes** still applies.
 
 # Sinric Pro trigger
 

@@ -1963,24 +1963,6 @@ class NacSharedPreferences(context: Context)
 		}
 
 	/**
-	 * Whether the Manage NFC Tags preference should be visible or not.
-	 */
-	var shouldShowManageNfcTagsPreference: Boolean
-		get()
-		{
-			val key = resources.getString(R.string.key_settings_should_show_manage_nfc_tags)
-			val defaultValue = false
-
-			return instance.getBoolean(key, defaultValue)
-		}
-		set(value)
-		{
-			val key = resources.getString(R.string.key_settings_should_show_manage_nfc_tags)
-
-			saveBoolean(key, value)
-		}
-
-	/**
 	 * Whether to show music information or not.
 	 */
 	var shouldShowMusicInfo: Boolean

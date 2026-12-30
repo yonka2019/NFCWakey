@@ -84,6 +84,7 @@
 		<!-- Main activity -->
 		<activity
 			android:name=".main.NacMainActivity"
+			android:launchMode="singleTop"
 			android:theme="@style/AppTheme.NoActionBar"
 			android:windowSoftInputMode="stateAlwaysHidden"
 			android:exported="true">

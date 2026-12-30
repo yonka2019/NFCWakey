@@ -3,7 +3,7 @@ package com.sudox.nfcwakey.alarm.db
 /**
  * Shortest snooze that a decrease can lead to. [Units: sec]
  */
-const val MIN_DECREASED_SNOOZE = 60
+const val MIN_DECREASED_SNOOZE = 1
 
 /**
  * Calculate how long the next snooze is, when each snooze is shorter than the last.

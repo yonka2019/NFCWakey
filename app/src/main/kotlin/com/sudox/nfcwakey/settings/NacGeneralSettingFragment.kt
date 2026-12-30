@@ -100,6 +100,8 @@ class NacGeneralSettingFragment
 		// Super
 		super.onViewCreated(view, savedInstanceState)
 
+		closeDialogsAfterRotation(savedInstanceState)
+
 		// Set the observer for the media picker
 		findNavController().currentBackStackEntry
 			?.savedStateHandle
@@ -150,6 +152,25 @@ class NacGeneralSettingFragment
 				}
 
 			}
+	}
+
+	/**
+	 * Fragment is paused.
+	 */
+	override fun onPause()
+	{
+		// Super
+		super.onPause()
+
+		// Close the alarm option dialogs on a rotation. This page would not get their result
+		if (requireActivity().isChangingConfigurations)
+		{
+			var i = 0
+			while (navController.popBackStack() && i < 3)
+			{
+				i++
+			}
+		}
 	}
 
 	/**
@@ -208,6 +229,28 @@ class NacGeneralSettingFragment
 			NacSinricService.startTest(context)
 			toast(context, R.string.message_sinric_testing)
 			true
+		}
+	}
+
+	/**
+	 * Save the NFC tags of the default alarm.
+	 */
+	private fun saveDefaultNfc(pref: NacCardPreference, alarm: NacAlarm)
+	{
+		NacLog.i("Saving default alarm NFC options")
+
+		sharedPreferences!!.nfcTagId = alarm.nfcTagId
+		sharedPreferences!!.shouldUseNfcTagDismissOrder = alarm.shouldUseNfcTagDismissOrder
+		sharedPreferences!!.nfcTagDismissOrder = alarm.nfcTagDismissOrder
+
+		// Update the default alarm card
+		pref.card.alarm?.nfcTagId = alarm.nfcTagId
+		pref.card.alarm?.shouldUseNfcTagDismissOrder = alarm.shouldUseNfcTagDismissOrder
+		pref.card.alarm?.nfcTagDismissOrder = alarm.nfcTagDismissOrder
+
+		// A new tag could have been saved
+		lifecycleScope.launch {
+			pref.allNfcTags = nfcTagViewModel.getAllNfcTags()
 		}
 	}
 
@@ -286,6 +329,7 @@ class NacGeneralSettingFragment
 					sharedPreferences!!.name = it
 
 					// Refresh the views
+					pref.card.alarm?.name = it
 					pref.card.refreshNameViews()
 
 				})
@@ -351,13 +395,19 @@ class NacGeneralSettingFragment
 			quickToast(requireContext(), if (alarm.shouldUseQr) R.string.message_qr_required else R.string.message_qr_optional)
 		}
 
+		// NFC tags
+		pref.onCardNfcTagsClickedListener = NacCardPreference.OnCardNfcTagsClickedListener { alarm ->
+			NacAlarmOptionsDialog.quickNavigate(navController, R.id.nacScanNfcTagDialog2, alarm)
+				?.observe(this) { a -> saveDefaultNfc(pref, a) }
+		}
+
 		// QR codes
 		pref.onCardQrCodesClickedListener = NacCardPreference.OnCardQrCodesClickedListener { alarm ->
 			NacAlarmOptionsDialog.quickNavigate(navController, R.id.nacQrDialog2, alarm)
 				?.observe(this) { a -> saveDefaultQr(pref, a) }
 		}
 
-		// TODO: Repeat, vibrate, NFC, and flashlight long click listener
+		// TODO: Repeat, vibrate, and flashlight long click listener
 
 		// Alarm options
 		pref.onCardAlarmOptionsClickedListener = NacCardPreference.OnCardAlarmOptionsClickedListener { alarm ->
@@ -409,12 +459,7 @@ class NacGeneralSettingFragment
 						}
 
 						// NFC
-						R.id.nacScanNfcTagDialog -> {
-							NacLog.i("Saving default alarm NFC options")
-							sharedPreferences!!.nfcTagId = a.nfcTagId
-							sharedPreferences!!.shouldUseNfcTagDismissOrder = a.shouldUseNfcTagDismissOrder
-							sharedPreferences!!.nfcTagDismissOrder = a.nfcTagDismissOrder
-						}
+						R.id.nacScanNfcTagDialog -> saveDefaultNfc(pref, a)
 
 						// QR
 						R.id.nacQrDialog -> saveDefaultQr(pref, a)

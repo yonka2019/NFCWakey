@@ -10,21 +10,25 @@ class NacSnoozeLengthTest
 	fun offKeepsEverySnoozeTheSame() = assertEquals(600, calcSnoozeLength(600, 0, 5))
 
 	@Test
-	fun eachSnoozeIsShorterUntilOneMinute()
+	fun eachSnoozeIsShorterUntilOneSecond()
 	{
 		val lengths = (0..5).map { calcSnoozeLength(600, 180, it) }
 
-		assertEquals(listOf(600, 420, 240, 60, 60, 60), lengths)
+		assertEquals(listOf(600, 420, 240, 60, 1, 1), lengths)
 	}
 
 	@Test
-	fun manySnoozesStayAtOneMinute() = assertEquals(60, calcSnoozeLength(600, 180, 50))
+	fun manySnoozesStayAtOneSecond() = assertEquals(1, calcSnoozeLength(600, 180, 50))
 
 	@Test
-	fun snoozeUnderOneMinuteIsKept() = assertEquals(30, calcSnoozeLength(30, 60, 3))
+	fun decreaseCanBeSeconds() =
+		assertEquals(listOf(60, 45, 30, 15, 1), calcSnoozeLengths(60, 15, 5))
 
 	@Test
-	fun bigDecreaseGoesStraightToOneMinute() = assertEquals(60, calcSnoozeLength(600, 1800, 1))
+	fun decreaseCanBeOneSecond() = assertEquals(57, calcSnoozeLength(60, 1, 3))
+
+	@Test
+	fun bigDecreaseGoesStraightToOneSecond() = assertEquals(1, calcSnoozeLength(600, 1800, 1))
 
 	@Test
 	fun allLengthsStopAtTheMaxNumberOfSnoozes()

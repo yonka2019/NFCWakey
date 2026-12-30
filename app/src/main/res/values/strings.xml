@@ -410,7 +410,7 @@
 	<string name="word_off" tools:ignore="MissingTranslation">Off</string>
 	<string name="unit_minute_short" tools:ignore="MissingTranslation">%1$d min</string>
 	<string name="unit_second_short" tools:ignore="MissingTranslation">%1$d s</string>
-	<string name="description_snooze_options_decrease" tools:ignore="MissingTranslation">Never under 1 minute.</string>
+	<string name="description_snooze_options_decrease" tools:ignore="MissingTranslation">0 = off. Never under 1 second.</string>
 
 	<!-- Descriptions -->
 	<string name="description_onboarding_welcome">Welcome to the most customizable alarm clock app you have ever used</string>
@@ -469,7 +469,7 @@
 	<string name="description_setting_appearance">Customize how the app looks</string>
 	<string name="description_setting_about">Information about the app</string>
 	<string name="description_setting_help">Let me know about any issues or suggestions</string>
-	<string name="description_setting_manage_nfc_tags">Delete or rename saved NFC tags</string>
+	<string name="description_setting_manage_nfc_tags">Add, rename or delete NFC tags</string>
 	<string name="description_setting_support">Support would be greatly appreciated, but no pressure! This app will always be free</string>
 	<string name="description_setting_import_export">Import or export all your saved data</string>
 	<string name="description_toggle_alarms_with_airplane_mode_on">Disabling all alarms due to airplane mode change.</string>
@@ -686,6 +686,11 @@
 	<string name="message_delete_qr" tools:ignore="MissingTranslation">Alarms that only use this code will not need QR anymore.</string>
 	<string name="title_setting_manage_qr_codes" tools:ignore="MissingTranslation">Manage QR codes</string>
 	<string name="description_setting_manage_qr_codes" tools:ignore="MissingTranslation">Print, rename or delete saved codes</string>
+	<string name="cd_add_nfc_tag" tools:ignore="MissingTranslation">Add NFC tag</string>
+	<string name="title_name_nfc_tag" tools:ignore="MissingTranslation">Name the tag</string>
+	<string name="message_add_nfc_tag" tools:ignore="MissingTranslation">Hold the tag to the back of the phone.</string>
+	<string name="message_nfc_tag_empty" tools:ignore="MissingTranslation">No tags yet. Tap + to add one.</string>
+	<string name="message_nfc_tag_already_saved" tools:ignore="MissingTranslation">Already saved: %1$s</string>
 	<string name="message_qr_empty" tools:ignore="MissingTranslation">No codes yet. Tap QR on an alarm.</string>
 	<string name="message_qr_made_here" tools:ignore="MissingTranslation">Made in this app</string>
 	<string name="message_qr_scan" tools:ignore="MissingTranslation">Point the camera at the code</string>

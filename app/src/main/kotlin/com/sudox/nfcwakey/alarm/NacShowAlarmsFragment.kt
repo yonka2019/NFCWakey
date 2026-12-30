@@ -1373,12 +1373,6 @@ class NacShowAlarmsFragment
 			}
 
 		}
-
-		// Set the shared preference whether to show the Manage NFC tags preference or not. It
-		// will be shown if there are NFC tags to manage
-		nfcTagViewModel.allNfcTags.observe(viewLifecycleOwner) {
-			sharedPreferences.shouldShowManageNfcTagsPreference = it.isNotEmpty()
-		}
 	}
 
 	/**

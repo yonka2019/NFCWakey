@@ -241,26 +241,25 @@ class NacSnoozeOptionsDialog
 	private fun setupSnoozeDecrease(default: Int)
 	{
 		// Get the views
-		val inputLayout: TextInputLayout = dialog!!.findViewById(R.id.snooze_decrease_input_layout)
-		val autoCompleteTextView: MaterialAutoCompleteTextView = dialog!!.findViewById(R.id.snooze_decrease_dropdown_menu)
+		val minutesInputLayout: TextInputLayout = dialog!!.findViewById(R.id.snooze_decrease_minutes_input_layout)
+		val minutesAutoCompleteTextView: MaterialAutoCompleteTextView = dialog!!.findViewById(R.id.snooze_decrease_minutes_dropdown_menu)
+		val secondsInputLayout: TextInputLayout = dialog!!.findViewById(R.id.snooze_decrease_seconds_input_layout)
+		val secondsAutoCompleteTextView: MaterialAutoCompleteTextView = dialog!!.findViewById(R.id.snooze_decrease_seconds_dropdown_menu)
 
-		// Setup the input layout
-		inputLayout.setupInputLayoutColor(requireContext(), sharedPreferences)
-
-		// Build the items for the dropdown menu. Off, 1-30 minutes
-		val allItems = Array(MAX_DECREASE_MINUTES + 1) { i ->
-			if (i == 0) getString(R.string.word_off) else getString(R.string.unit_minute_short, i)
-		}
-
-		// Set the default selected item in the text view
-		autoCompleteTextView.setSimpleItems(allItems)
-		autoCompleteTextView.setTextFromIndex((default / 60).coerceIn(0, MAX_DECREASE_MINUTES))
-
-		// Set the textview listener
-		autoCompleteTextView.onItemClickListener = AdapterView.OnItemClickListener { _, _, position, _ ->
-			selectedSnoozeDecrease = position * 60
-			updateBars()
-		}
+		// Setup the minutes and seconds. 0-30 minutes. Both 0 is off
+		setupMinutesAndSecondsOption(
+			minutesInputLayout,
+			secondsInputLayout,
+			minutesAutoCompleteTextView,
+			secondsAutoCompleteTextView,
+			numMinutes = MAX_DECREASE_MINUTES + 1,
+			shouldUseShortUnits = true,
+			canBeZero = true,
+			startIndices = Pair((default / 60).coerceIn(0, MAX_DECREASE_MINUTES), default % 60),
+			onTimeChanged = { minIndex, secIndex ->
+				selectedSnoozeDecrease = minIndex * 60 + secIndex
+				updateBars()
+			})
 	}
 
 	/**
@@ -356,7 +355,7 @@ class NacSnoozeOptionsDialog
 	{
 
 		/**
-		 * Most that each snooze can get shorter by. [Units: min]
+		 * Most minutes that each snooze can get shorter by.
 		 */
 		private const val MAX_DECREASE_MINUTES = 30
 

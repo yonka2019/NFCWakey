@@ -7,6 +7,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.preference.Preference
 import com.sudox.nfcwakey.R
 import com.sudox.nfcwakey.log.NacLog
+import com.sudox.nfcwakey.nfc.NacNfc
 import com.sudox.nfcwakey.qr.hasCamera
 import com.sudox.nfcwakey.settings.importexport.NacExportService
 import com.sudox.nfcwakey.settings.importexport.NacImportExportDialog
@@ -48,8 +49,9 @@ class NacMainSettingFragment
 		// Inflate the XML file and add the hierarchy to the current preference
 		addPreferencesFromResource(R.xml.main_preferences)
 
-		// Setup the manage NFC tags preference
-		setupManageNfcTags()
+		// NFC tags need NFC
+		findPreference<Preference>(getString(R.string.key_settings_manage_nfc_tags))
+			?.isVisible = NacNfc.exists(requireContext())
 
 		// QR codes need a camera
 		findPreference<Preference>(getString(R.string.key_settings_manage_qr_codes))
@@ -162,20 +164,6 @@ class NacMainSettingFragment
 		{
 			preferenceScreen.getPreference(i).icon?.mutate()?.setTint(sharedPreferences!!.themeColor)
 		}
-	}
-
-	/**
-	 * Setup the Manage NFC tags preference.
-	 */
-	private fun setupManageNfcTags()
-	{
-		// Prepare the preference
-		val preference = findPreference<Preference>(getString(R.string.key_settings_manage_nfc_tags))
-
-		// Set whether to show the managee NFC tags preference
-		preference?.isVisible = sharedPreferences?.shouldShowManageNfcTagsPreference == true
-
-		NacLog.i("Determining whether to show manage NFC tags preference. visible=${preference?.isVisible}")
 	}
 
 }

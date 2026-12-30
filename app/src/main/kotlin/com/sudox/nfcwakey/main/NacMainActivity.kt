@@ -442,6 +442,15 @@ class NacMainActivity
 		// Move the shared preference to device protected storage
 		NacSharedPreferences.moveToDeviceProtectedStorage(this)
 
+		// The alarm of a SET_ALARM intent was already added, but Android can give the same
+		// intent again, e.g. when the app is opened from the recent apps
+		if ((intent.action == AlarmClock.ACTION_SET_ALARM)
+			&& ((savedInstanceState?.getBoolean(KEY_IS_SET_ALARM_DONE) == true)
+				|| ((intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0)))
+		{
+			intent.action = null
+		}
+
 		// Set the content view
 		setContentView(R.layout.act_main)
 
@@ -534,6 +543,17 @@ class NacMainActivity
 	}
 
 	/**
+	 * Save whether the alarm of a SET_ALARM intent was added.
+	 */
+	override fun onSaveInstanceState(outState: Bundle)
+	{
+		// Super
+		super.onSaveInstanceState(outState)
+
+		outState.putBoolean(KEY_IS_SET_ALARM_DONE, intent.action != AlarmClock.ACTION_SET_ALARM)
+	}
+
+	/**
 	 * Activity is resumed.
 	 */
 	override fun onResume()
@@ -565,10 +585,12 @@ class NacMainActivity
 		// Determine which intent action to do
 		when (intent.action)
 		{
-			// Add alarm that was created from the SET_ALARM intent
+			// Add alarm that was created from the SET_ALARM intent. Only once, not each time
+			// the activity resumes
 			AlarmClock.ACTION_SET_ALARM ->
 			{
 				addAlarmFromSetAlarmIntent()
+				intent.action = null
 			}
 
 			// Show alarms
@@ -1058,6 +1080,11 @@ class NacMainActivity
 
 	companion object
 	{
+
+		/**
+		 * Whether the alarm of a SET_ALARM intent was added.
+		 */
+		private const val KEY_IS_SET_ALARM_DONE = "isSetAlarmDone"
 
 		/**
 		 * Create an intent that will be used to start the Main activity.

@@ -34,7 +34,6 @@
 		android:key="@string/key_settings_manage_nfc_tags"
 		android:title="@string/title_setting_manage_nfc_tags"
 		android:summary="@string/description_setting_manage_nfc_tags"
-		app:isPreferenceVisible="false"
 		/>
 
 	<!-- Manage QR codes -->

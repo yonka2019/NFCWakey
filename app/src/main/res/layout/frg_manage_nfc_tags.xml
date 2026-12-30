@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout
 	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 	android:layout_margin="@dimen/medium">
@@ -16,6 +17,32 @@
 		android:descendantFocusability="blocksDescendants"
 		android:paddingBottom="@dimen/isz_attention"
 		android:scrollbars="vertical"
+		/>
+
+	<!-- No NFC tags -->
+	<TextView
+		android:id="@+id/nfc_tag_empty"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_centerInParent="true"
+		android:gravity="center"
+		android:text="@string/message_nfc_tag_empty"
+		android:textColor="@color/white_dull"
+		android:textSize="@dimen/tsz_normal"
+		android:visibility="gone"
+		/>
+
+	<!-- Add an NFC tag -->
+	<com.google.android.material.floatingactionbutton.FloatingActionButton
+		android:id="@+id/nfc_tag_add"
+		android:contentDescription="@string/cd_add_nfc_tag"
+		android:layout_width="@dimen/isz_attention"
+		android:layout_height="@dimen/isz_attention"
+		android:layout_alignParentBottom="true"
+		android:layout_centerHorizontal="true"
+		android:layout_marginBottom="@dimen/normal"
+		android:src="@drawable/plus"
+		app:shapeAppearanceOverlay="@style/Shape.Circle"
 		/>
 
 </RelativeLayout>

@@ -1,6 +1,8 @@
 package com.sudox.nfcwakey.settings
 
 import android.content.Context
+import android.os.Bundle
+import androidx.fragment.app.DialogFragment
 import androidx.preference.PreferenceFragmentCompat
 import com.sudox.nfcwakey.shared.NacSharedPreferences
 
@@ -15,6 +17,18 @@ abstract class NacBaseSettingFragment
 	 * Shared preference store.
 	 */
 	protected var sharedPreferences: NacSharedPreferences? = null
+
+	/**
+	 * Close the open dialogs after a rotation. They lose their listeners, so OK would save
+	 * nothing.
+	 */
+	protected fun closeDialogsAfterRotation(savedInstanceState: Bundle?)
+	{
+		if (savedInstanceState != null)
+		{
+			childFragmentManager.fragments.filterIsInstance<DialogFragment>().forEach { it.dismiss() }
+		}
+	}
 
 	/**
 	 * Fragment is attached.

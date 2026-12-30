@@ -6,6 +6,7 @@ import android.net.Uri
 import androidx.core.net.toUri
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.Player.COMMAND_SET_REPEAT_MODE
 import androidx.media3.common.util.UnstableApi
@@ -14,6 +15,7 @@ import com.sudox.nfcwakey.R
 import com.sudox.nfcwakey.alarm.db.NacAlarm
 import com.sudox.nfcwakey.log.NacLog
 import com.sudox.nfcwakey.shared.NacSharedPreferences
+import com.sudox.nfcwakey.system.getDeviceProtectedStorageContext
 import com.sudox.nfcwakey.system.isUserUnlocked
 import com.sudox.nfcwakey.system.media.NacAudioAttributes
 import com.sudox.nfcwakey.system.media.NacMedia
@@ -111,6 +113,11 @@ class NacMediaPlayer(
 		private set
 
 	/**
+	 * Whether to play the alarm sound of the phone when the current sound cannot be played.
+	 */
+	private var canFallBackToPhoneSound: Boolean = false
+
+	/**
 	 * Whether to show toasts or not.
 	 */
 	var shouldShowToasts: Boolean = true
@@ -165,6 +172,22 @@ class NacMediaPlayer(
 	{
 		// Add the analytics listener for logging any issues
 		exoPlayer.addAnalyticsListener(NacMediaLogger())
+
+		// An alarm must not be silent, so use the alarm sound of the phone when a file is broken
+		exoPlayer.addListener(object : Player.Listener
+		{
+			override fun onPlayerError(error: PlaybackException)
+			{
+				if (canFallBackToPhoneSound)
+				{
+					// Only once, in case this sound cannot be played either
+					canFallBackToPhoneSound = false
+
+					NacLog.w("Unable to play the sound of the alarm. Using the alarm sound of the phone")
+					findPhoneAlarmSound(context)?.let { playUri(context, it) }
+				}
+			}
+		})
 
 		// Set the listener
 		if (listener != null)
@@ -295,6 +318,7 @@ class NacMediaPlayer(
 	fun playAlarm(context: Context, alarm: NacAlarm): List<MediaItem>
 	{
 		NacLog.i("Playing alarm with the media player")
+		canFallBackToPhoneSound = true
 
 		// TODO: Check if this is really necessary since playDirectory() shuffles the media items as well
 		//// Set shuffle mode (can be true or false) when playing a media directory
@@ -318,7 +342,8 @@ class NacMediaPlayer(
 
 			// Find a random song to play in the local files directory
 			// or, when there is none, the alarm sound of the phone. An alarm must not be silent
-			val uri = findFirstValidLocalMedia(context, alarm.localMediaPath.toUri())
+			val deviceContext = getDeviceProtectedStorageContext(context)
+			val uri = findFirstValidLocalMedia(deviceContext, alarm.localMediaPath.toUri())
 				?: findPhoneAlarmSound(context)
 
 			if (uri != null)

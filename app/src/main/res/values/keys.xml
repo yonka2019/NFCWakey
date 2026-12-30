@@ -154,7 +154,6 @@
 	<!-- Manage NFC tags -->
 	<string name="key_settings_manage_qr_codes">pref_screen_manage_qr_codes</string>
 	<string name="key_settings_manage_nfc_tags">pref_screen_manage_nfc_tags</string>
-	<string name="key_settings_should_show_manage_nfc_tags">pref_should_show_manage_nfc_tags</string>
 
 	<!-- About -->
 	<string name="key_settings_about">pref_screen_about</string>

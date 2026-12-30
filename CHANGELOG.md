@@ -1,5 +1,19 @@
 # Changelog
 
+## [v13.3.0] : 2026-12-30
+
+- Added: add an NFC tag in Settings › **Manage NFC tags** (**+**).
+- Changed: **Manage NFC tags** always shows on phones with NFC, also with no saved tags.
+- Added: **Decrease each snooze by** in seconds too, from 1 second.
+- Changed: a shrinking snooze stops at 1 second, not at 1 minute.
+- Added: long press **NFC** on the default alarm to choose its tags.
+- Fixed: a new name of the default alarm did not show until the page was opened again.
+- Fixed: alarm was silent when its sound folder was deleted or renamed. Now plays another sound or the phone's alarm sound.
+- Fixed: **Set alarm** from another app added the same alarm again and again.
+- Fixed: a deleted NFC tag stayed on the default alarm, so new alarms needed it.
+- Fixed: the NFC tag scan of an alarm stopped working after leaving the app and coming back.
+- Fixed: rotating the phone in a dialog of Settings › General or Appearance lost the choice. The dialog now closes.
+
 ## [v13.2.0] : 2026-12-29
 
 - Added: **Preview** in Settings › Appearance › **Look**: see an alarm screen in full size, without sound.

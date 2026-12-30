@@ -209,6 +209,7 @@ abstract class NacGenericAlarmOptionsDialog
 		numMinutes: Int,
 		startIndices: Pair<Int, Int>,
 		shouldUseShortUnits: Boolean = false,
+		canBeZero: Boolean = false,
 		onTimeChanged: (minIndex: Int, secIndex: Int) -> Unit
 	)
 	{
@@ -272,7 +273,7 @@ abstract class NacGenericAlarmOptionsDialog
 			minutesIndex = position
 
 			// Change the seconds dropdown if minutes are set to 0
-			if ((minutesIndex == 0) && (secondsIndex == 0))
+			if (!canBeZero && (minutesIndex == 0) && (secondsIndex == 0))
 			{
 				secondsIndex = 1
 				secondsAutoCompleteTextView.setTextFromIndex(secondsIndex)
@@ -290,7 +291,7 @@ abstract class NacGenericAlarmOptionsDialog
 			secondsIndex = position
 
 			// Change the minutes dropdown if seconds are set to 0
-			if ((minutesIndex == 0) && (secondsIndex == 0))
+			if (!canBeZero && (minutesIndex == 0) && (secondsIndex == 0))
 			{
 				minutesIndex = 1
 				minutesAutoCompleteTextView.setTextFromIndex(minutesIndex)

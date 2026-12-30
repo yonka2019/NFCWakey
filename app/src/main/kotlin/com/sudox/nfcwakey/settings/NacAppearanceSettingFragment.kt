@@ -1,6 +1,7 @@
 package com.sudox.nfcwakey.settings
 
 import android.os.Bundle
+import android.view.View
 import androidx.preference.Preference
 import androidx.preference.PreferenceManager
 import com.sudox.nfcwakey.R
@@ -57,6 +58,17 @@ class NacAppearanceSettingFragment
 		// Initialize the color settings
 		init()
 		setupAlarmScreen()
+	}
+
+	/**
+	 * Called after the view is created.
+	 */
+	override fun onViewCreated(view: View, savedInstanceState: Bundle?)
+	{
+		// Super
+		super.onViewCreated(view, savedInstanceState)
+
+		closeDialogsAfterRotation(savedInstanceState)
 	}
 
 	/**

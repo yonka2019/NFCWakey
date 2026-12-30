@@ -110,13 +110,29 @@
 
 		<com.google.android.material.textfield.TextInputLayout
 			style="@style/Widget.AlarmOptionDialog.InlineDropdown"
-			android:id="@+id/snooze_decrease_input_layout"
-			android:layout_width="@dimen/dropdown_medium"
+			android:id="@+id/snooze_decrease_minutes_input_layout"
+			android:layout_width="@dimen/dropdown_small"
 			android:layout_height="wrap_content">
 
 			<com.google.android.material.textfield.MaterialAutoCompleteTextView
 				style="@style/Widget.AlarmOptionDialog.InlineDropdownText"
-				android:id="@+id/snooze_decrease_dropdown_menu"
+				android:id="@+id/snooze_decrease_minutes_dropdown_menu"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:contentDescription="@string/title_snooze_options_decrease"
+				android:inputType="none"
+				/>
+		</com.google.android.material.textfield.TextInputLayout>
+
+		<com.google.android.material.textfield.TextInputLayout
+			style="@style/Widget.AlarmOptionDialog.InlineDropdown"
+			android:id="@+id/snooze_decrease_seconds_input_layout"
+			android:layout_width="@dimen/dropdown_small"
+			android:layout_height="wrap_content">
+
+			<com.google.android.material.textfield.MaterialAutoCompleteTextView
+				style="@style/Widget.AlarmOptionDialog.InlineDropdownText"
+				android:id="@+id/snooze_decrease_seconds_dropdown_menu"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
 				android:contentDescription="@string/title_snooze_options_decrease"
