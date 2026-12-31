@@ -1,7 +1,8 @@
-An alarm clock that gets you out of bed. Put an NFC tag in the bathroom: the alarm stops only when you scan it.
+An alarm clock that gets you out of bed. Put an NFC tag or a QR code in the bathroom: the alarm stops only when you scan it.
 
 <b>Wake up</b>
-• Dismiss with an NFC tag or card (optional, per alarm)
+• Dismiss with an NFC tag, QR code or product barcode (optional, per alarm)
+• Create and print QR codes in the app
 • Volume that rises slowly, and can't be turned down
 • Your own music, a whole folder, or a ringtone
 • Spoken time and alarm name
@@ -27,7 +28,7 @@ An alarm clock that gets you out of bed. Put an NFC tag in the bathroom: the ala
 • Optional: turn on a Sinric Pro switch before an alarm
 
 <b>Private</b>
-No ads, no tracking, no account. Alarms stay on your phone. Internet is used only for Sinric Pro, if you set it up.
+No ads, no tracking, no account. Alarms stay on your phone. The camera only reads codes. Internet is used only for Sinric Pro, if you set it up.
 
 Sleep times are estimates, not medical advice. The app is not a medical device.
 

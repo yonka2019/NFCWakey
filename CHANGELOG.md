@@ -1,5 +1,10 @@
 # Changelog
 
+## [v13.4.1] : 2026-12-31
+
+- Same app as 13.4.0, new build number.
+- Store description: QR codes and the camera are mentioned.
+
 ## [v13.4.0] : 2026-12-30
 
 - Added: scan or create a code in Settings › **Manage QR codes** (**+**).
