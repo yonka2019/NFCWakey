@@ -343,6 +343,7 @@ class NacActiveAlarmService
 
 		// Enable the activity alias so that tapping an NFC tag will open the main
 		// activity
+		isRunning = true
 		enableActivityAlias(this)
 
 		// Set the previous app version as the current version, if it is not set
@@ -364,6 +365,7 @@ class NacActiveAlarmService
 		NacLog.i("Destroying the active alarm service")
 
 		// Disable the activity alias so that tapping an NFC tag will not do anything
+		isRunning = false
 		disableActivityAlias(this)
 
 		// Skip the service, so just run the cleanup and return
@@ -886,6 +888,12 @@ class NacActiveAlarmService
 
 	companion object
 	{
+
+		/**
+		 * Whether an alarm is ringing. NFC tags are only handled outside the app while it is.
+		 */
+		var isRunning: Boolean = false
+			private set
 
 		/**
 		 * Action to start the service.

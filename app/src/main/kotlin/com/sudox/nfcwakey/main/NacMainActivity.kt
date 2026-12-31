@@ -274,6 +274,12 @@ class NacMainActivity
 					// Handler to dismiss the erroneous active alarm in the event that the
 					// service is not bound within 5 sec
 					activeAlarmServiceHandler.postDelayed({
+						// The alarm is really ringing. The app was only left before it was bound
+						if (NacActiveAlarmService.isRunning)
+						{
+							return@postDelayed
+						}
+
 						NacLog.w("Active alarm service was not bound after 5 sec. Starting the dismiss erroneous active alarm service")
 						NacDismissErroneousActiveAlarmService.startService(this@NacMainActivity, activeAlarm)
 					}, 5000)
@@ -469,8 +475,11 @@ class NacMainActivity
 		sharedPreferences.cardIsMeasured = false
 
 		// Disable the activity alias so that tapping an NFC tag will NOT open
-		// the main activity
-		disableActivityAlias(this)
+		// the main activity. A ringing alarm still needs it
+		if (!NacActiveAlarmService.isRunning)
+		{
+			disableActivityAlias(this)
+		}
 
 		// Setup UI
 		setupEdgeToEdge()

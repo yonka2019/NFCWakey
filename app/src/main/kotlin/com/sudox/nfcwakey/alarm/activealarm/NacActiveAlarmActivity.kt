@@ -391,8 +391,11 @@ class NacActiveAlarmActivity
 		// Stop scanning for NFC
 		NacNfc.stop(this)
 
-		// Re-enable the activity alias
-		enableActivityAlias(this)
+		// Re-enable the activity alias, unless the alarm is already done
+		if (NacActiveAlarmService.isRunning)
+		{
+			enableActivityAlias(this)
+		}
 
 		// Unregister the broadcast receivers
 		unregisterMyReceiver(this, shutdownBroadcastReceiver)

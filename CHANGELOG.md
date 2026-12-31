@@ -1,5 +1,9 @@
 # Changelog
 
+## [v13.4.2] : 2026-12-31
+
+- Fixed: leaving or opening the app while an alarm rings no longer stops NFC tags from working, and no longer dismisses the alarm by itself.
+
 ## [v13.4.1] : 2026-12-31
 
 - Same app as 13.4.0, new build number.
